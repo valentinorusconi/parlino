@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dev-dist/
+.env*
+*.pem
+data/
+*.sqlite*
+.taste-skill/
+.DS_Store
+playwright-report/
+test-results/
