@@ -1,0 +1,13 @@
+# Caddy obtains and renews the HTTPS certificate for DOMAIN automatically.
+{$DOMAIN} {
+	encode zstd gzip
+	# Browsers that have visited once use HTTPS for a year, even when a link says http://.
+	header Strict-Transport-Security "max-age=31536000"
+	# Caddy keeps the Host header and sets X-Forwarded-For to the client address.
+	reverse_proxy app:4317 {
+		transport http {
+			# Shorter than Node's 5-second idle timeout, so Caddy never reuses a connection the app is closing.
+			keepalive 4s
+		}
+	}
+}

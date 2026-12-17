@@ -1,0 +1,20 @@
+# Keep the build context small and free of local state and secrets.
+**/node_modules
+dist
+dev-dist
+data
+**/*.sqlite*
+**/.env*
+**/*.pem
+**/.DS_Store
+.git
+.taste-skill
+playwright-report
+test-results
+tasks
+deploy
+Dockerfile
+.dockerignore
+# The image only needs the server modules, not their tests.
+server/*.test.mjs
+server/testing.mjs

@@ -1,0 +1,64 @@
+# Parlino behind Caddy with automatic HTTPS. Step-by-step guide: README.md in this folder.
+# Settings come from deploy/.env (DOMAIN, VAPID_SUBJECT, TZ and optionally REGISTRATION, MAX_USERS, TRUST_PROXY).
+name: parlino
+
+services:
+  app:
+    build: ..
+    image: parlino:latest
+    restart: unless-stopped
+    environment:
+      # The browser talks HTTPS to Caddy; Caddy forwards to the app over the internal network.
+      SECURE_COOKIES: "1"
+      # Caddy appends the visitor's address to X-Forwarded-For. Use 2 behind a CDN, see README.md.
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      REGISTRATION: ${REGISTRATION:-open}
+      MAX_USERS: ${MAX_USERS:-1000}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      TZ: ${TZ:-Europe/Berlin}
+    volumes:
+      - app-data:/app/data
+    # Only /app/data (the volume) and /tmp (backups to standard output) are writable.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: local
+    # Never add "ports:" here: Docker's published ports bypass the firewall, and only Caddy
+    # may reach the app, or visitors could forge X-Forwarded-For.
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: local
+
+networks:
+  default:
+    # Docker 27+ assigns an IPv6 subnet, so visitors arriving over IPv6 keep their own address
+    # instead of all sharing the address of Docker's gateway (and one rate limit).
+    enable_ipv6: true
+
+volumes:
+  # Accounts, reports, reminders and the push key (SQLite). Back it up.
+  app-data:
+  # TLS certificates and keys.
+  caddy-data:
+  caddy-config:
