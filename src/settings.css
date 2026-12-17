@@ -1,0 +1,39 @@
+.product { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+.product p { margin-top: 6px; font-size: 15px; }
+.heart-line { justify-content: center; gap: 8px; }
+.heart-line .empty { filter: grayscale(1); opacity: .35; }
+.avatars { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatars button { padding: 4px; border: 2px solid var(--line); border-radius: 13px; }
+.avatars button[aria-pressed=true] { border-color: var(--brand); }
+input[role=switch] {
+  appearance: none; width: 46px; height: 26px; padding: 3px; border-radius: 20px; cursor: pointer;
+  margin: 3px 0; background: #b4bec6; flex-shrink: 0;
+}
+input[role=switch]::before { content: ''; display: block; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform .15s; }
+input[role=switch]:checked { background: var(--mint); }
+input[role=switch]:checked::before { transform: translateX(20px); }
+.restore { position: relative; overflow: hidden; }
+.restore input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.restore:focus-within { outline: 3px solid var(--sky); outline-offset: 4px; }
+.achievement svg { color: #ffbf1a; }
+.achievement .meter { margin-top: 8px; }
+.stat-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.stat-grid b { font-size: 22px; }
+.stat-grid .sub { font-size: 14px; }
+.user-head, .member, .panel { overflow-wrap: anywhere; }
+.list-item.member .member-tools { display: flex; flex: none; }
+.member div { min-width: 0; }
+.member-filters { flex-wrap: wrap; }
+.member-filters .row { margin-left: auto; gap: 6px; }
+@container center (max-width: 460px) {
+  .product { grid-template-columns: auto minmax(0,1fr); }
+  .product button { grid-column: 1 / -1; }
+  .member { flex-wrap: wrap; gap: 7px; }
+  .member-tools { width: 100%; justify-content: end; }
+  .stat-grid { gap: 14px 6px; }
+  .stat-grid .row { gap: 7px; }
+  .stat-grid svg { width: 27px; }
+  .stat-grid .sub { font-size: 13px; }
+  .user-head { gap: 6px; }
+  .user-head > img,.user-head > svg { width: 58px; height: 58px; }
+}

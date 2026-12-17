@@ -1,0 +1,127 @@
+.shell { --nav: clamp(220px, 18vw, 256px); padding-left: var(--nav); }
+.sidebar {
+  position: fixed; z-index: 9; top: 0; bottom: 0; left: 0;
+  width: var(--nav); overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+  padding: 26px 16px; border-right: 2px solid var(--line); background: white;
+}
+.logo {
+  display: flex; align-items: center; gap: 6px; color: #f56809; margin: 0 auto 28px;
+  font: 700 39px/1 'Fredoka Variable', sans-serif; letter-spacing: -.035em;
+  padding-right: 6px;
+}
+.logo img { width: 55px; height: 55px; }
+.nav-item {
+  display: flex; position: relative; align-items: center; gap: 16px; padding: 9px 15px;
+  border: 2px solid transparent; color: #525b66; font-size: 16px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .04em; min-height: 58px; border-radius: 15px;
+  text-align: left;
+}
+.nav-item:hover { background: var(--pale); }
+.nav-item[aria-current] { color: #b34b00; background: #fff4ec; border-color: #ffb567; }
+.nav-settings { margin-top: auto; font-size: 14px; gap: 12px; color: var(--muted); text-transform: none; }
+.reward-dot { border-radius: 50%; position: absolute; top: 5px; left: 39px; background: var(--red); width: 15px; height: 15px; border: 2px solid white; }
+/* 608px path + 64px gap + 354px status column = 1026px at full width. */
+.workspace {
+  width: min(calc(100% - clamp(52px, 8vw, 136px)), 1026px);
+  display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 354px);
+  gap: clamp(36px, 4.45vw, 64px); margin: 0 auto;
+}
+.workspace-center { container: center / inline-size; min-width: 0; padding-bottom: 72px; }
+.inside { padding-top: 36px; }
+.rail { position: sticky; top: 0; min-width: 0; }
+.stats {
+  display: flex; justify-content: space-between; align-items: center; height: 86px;
+  background: white; padding: 4px 0 0;
+}
+.stats button {
+  display: flex; align-items: center; gap: 8px; border-radius: 12px; padding: 7px 8px;
+  font-weight: 950; font-size: 19px; min-height: 46px;
+}
+.stats button:hover { background: var(--pale); }
+.fire { color: #df6203; }
+.gems { color: #0086c8; }
+.hearts { color: #f23850; }
+.rail-panels { display: grid; gap: 20px; padding-bottom: 24px; }
+.rail-panels .panel { padding: 20px 21px; }
+.rail-panels h2 { font-size: 21px; }
+.rail-panels .link { font-size: 13px; letter-spacing: .03em; }
+.rail-panels .spread { flex-wrap: wrap; }
+.rail-panels .quests { padding-bottom: 8px; }
+.quests > header { margin-bottom: 6px; }
+.quest {
+  display: flex; width: 100%; align-items: center; gap: 15px; text-align: left;
+  padding: 16px 0 12px; font-weight: 850; line-height: 1.3; font-size: 16px;
+}
+.quest:last-child { padding-bottom: 10px; }
+.quest + .quest { border-top: 2px solid #f1f3f5; }
+.quest:hover > svg { transform: rotate(-6deg); }
+.quest:hover { color: var(--link); }
+.quest-meter { display: flex; align-items: center; margin-top: 3px; }
+.quest-meter .meter { flex: 1; margin-right: -5px; height: 17px; }
+.quest-meter svg { z-index: 1; }
+.quest-meter span { color: #616b74; }
+.quest-meter .claimed { background: var(--mint); padding: 4px; color: white; border-radius: 50%; }
+.quest.earn .meter > span { color: #734700; }
+.quest.earn .quest-meter svg { animation: bob 1.8s ease-in-out infinite; }
+.league-card .row, .word .row { text-align: left; gap: 18px; margin-top: 17px; }
+.league-card p { color: var(--muted); font-weight: 700; line-height: 1.42; }
+.league-card .row:hover p { color: var(--link); }
+.league-1 { filter: grayscale(1); }
+.league-2 { filter: hue-rotate(18deg) saturate(1.7); }
+.league-3 { filter: hue-rotate(112deg); }
+.league-4 { filter: hue-rotate(175deg); }
+.word .icon-btn:not(.voice) { margin: -9px -10px -9px 0; }
+.word .voice { border: 2px solid var(--line); box-shadow: 0 2px var(--line); }
+.word .voice:active:not(:disabled) { box-shadow: none; transform: translateY(2px); }
+.word b { font-size: 21px; }
+.word p { font-size: 16px; }
+.rail-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px 18px; padding: 0 10px; }
+.rail-links button { color: #667380; font-size: 12px; font-weight: 900; letter-spacing: .03em; text-transform: uppercase; }
+.rail-links button:hover { color: var(--link); }
+.calendar { display: flex; gap: 2px; justify-content: space-between; color: var(--muted); font-size: 13px; font-weight: 850; text-align: center; }
+.calendar span { margin-top: 5px; display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; background: var(--pale); }
+.calendar .today span { background: #fff3e5; border: 2px solid #ffb567; color: #b55400; }
+@media(max-width: 1200px) {
+  .sidebar { padding-inline: 11px; }
+  .nav-item { gap: 12px; font-size: 15px; padding-inline: 12px; }
+  .nav-settings { font-size: 14px; }
+  .workspace { width: calc(100% - 56px); }
+  .rail-panels .panel { padding-inline: 17px; }
+  .rail-panels h2 { font-size: 20px; }
+  .rail-panels .link { font-size: 12px; }
+  .quest { gap: 11px; font-size: 15px; }
+}
+@media(max-width: 1080px) {
+  .shell { --nav: 90px; }
+  .nav-item { justify-content: center; padding: 6px; }
+  .nav-item span { display: none; }
+  .logo { padding: 0; font-size: 0; gap: 0; }
+}
+@media(max-width: 900px) {
+  .workspace { display: flex; flex-direction: column-reverse; gap: 0; width: min(calc(100% - 44px), 600px); }
+  .workspace-center, .rail { width: 100%; }
+  .rail { z-index: 6; top: 0; background: white; }
+  .stats { height: 60px; padding: 0; }
+  .inside { padding-top: 12px; }
+  .rail-panels { display: none; }
+}
+@media(max-width: 720px) {
+  .shell { padding: 0; }
+  .workspace { width: calc(100% - 32px); }
+  .workspace-center { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .sidebar {
+    border: 0; border-top: 2px solid var(--line); width: 100%; height: auto;
+    inset: auto 0 0; flex-direction: row; justify-content: space-around; gap: 2px;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  }
+  .sidebar .logo, .nav-settings, .nav-shop { display: none; }
+  .nav-item { min-height: 50px; flex: 0 1 56px; border-radius: 14px; }
+  .nav-item svg { width: 31px; }
+  .stats button { gap: 5px; font-size: 18.5px; padding: 5px; }
+  .stats button svg { width: 27px; }
+  .reward-dot { left: 65%; }
+}
+@media(max-width: 365px) {
+  .nav-ranglisten { display: none; }
+  .quest { gap: 7px; }
+}
