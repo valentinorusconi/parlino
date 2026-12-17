@@ -1,26 +1,61 @@
 let cancelPlayback: (() => void) | undefined
 type ClipIndex = Record<string, [file: string, start: number, end: number]>
-let index: ClipIndex | undefined
-const packs = new Map<string, Blob>()
 
-async function clipFor(text: string, signal: AbortSignal) {
-  if (!index) {
-    const response = await fetch('/voice/index.json', { signal })
-    if (!response.ok) return
-    index = await response.json() as ClipIndex
-  }
-  if (!Object.hasOwn(index, text)) return
+/** The speech pack of a course, with its cached files, and the locale for installed voices. */
+interface Selection {
+  course: string
+  locale: string
+  index?: ClipIndex
+  /** Until then the pack counts as missing, so speech starts with an installed voice right away. */
+  retryAt?: number
+  packs: Map<string, Blob>
+}
+let selected: Selection = { course: 'de-it', locale: 'it-IT', packs: new Map() }
+// Try a missing pack again when the connection comes back.
+if (typeof window !== 'undefined') window.addEventListener('online', () => { selected.retryAt = undefined })
+
+/**
+ * Speak the phrases of a course with its pack in /voice/<course>/ and fall back to installed
+ * voices for `locale`, e.g. selectVoice('en-es', 'es-MX'). Call it before speaking a course's
+ * phrases. Repeating the current selection does nothing. A change stops speech and releases the
+ * cached clips of the previous course.
+ */
+export function selectVoice(course: string, locale: string): void {
+  if (course === selected.course && locale === selected.locale) return
+  stopSpeech()
+  selected = { course, locale, packs: new Map() }
+}
+
+// Requests keep their own selection, so a late response never fills the cache of another course.
+async function clipFor(text: string, signal: AbortSignal, voice: Selection) {
+  if (!/^[a-z0-9-]+$/.test(voice.course)) return
+  const base = `/voice/${voice.course}/`
+  const index = voice.index ?? await loadIndex(base, signal, voice)
+  if (!index || !Object.hasOwn(index, text)) return
   const [file, start, end] = index[text]
   if (!/^[a-z0-9-]+$/.test(file)) return
-  let pack = packs.get(file)
+  let pack = voice.packs.get(file)
   if (!pack) {
-    const response = await fetch(`/voice/${file}.mp3`, { signal })
+    const response = await fetch(`${base}${file}.mp3`, { signal })
     if (!response.ok) return
     pack = await response.blob()
-    packs.set(file, pack)
+    voice.packs.set(file, pack)
   }
   // Each slice is a complete MP3, even on offline servers without range support.
   if (start >= 0 && end > start && end <= pack.size) return pack.slice(start, end, 'audio/mpeg')
+}
+
+// A course without a speech pack, or no connection: don't ask again for a few minutes.
+async function loadIndex(base: string, signal: AbortSignal, voice: Selection) {
+  if (Date.now() < (voice.retryAt ?? 0)) return
+  try {
+    const response = await fetch(`${base}index.json`, { signal })
+    if (response.ok) return voice.index = await response.json() as ClipIndex
+  } catch {
+    // Stopped by the learner or the playback timeout, not a missing pack.
+    if (signal.aborted) return
+  }
+  voice.retryAt = Date.now() + 5 * 60_000
 }
 
 function player() {
@@ -40,15 +75,18 @@ function engine() {
   }
 }
 
-function italianVoice(synth: SpeechSynthesis) {
+/** The best on-device voice for a locale like es-MX: same language required, same region preferred. */
+function localVoice(synth: SpeechSynthesis, locale: string) {
+  const [language, region] = locale.toLowerCase().split(/[-_]/)
   let best: SpeechSynthesisVoice | undefined
   let bestScore = -1
   try {
     for (const voice of synth.getVoices()) {
-      if (!voice.localService || !/^it(?:[-_]|$)/i.test(voice.lang)) continue
-      const italy = /^it[-_]it(?:[-_]|$)/i.test(voice.lang)
-      const enhanced = /premium|enhanced|natural|neural|migliorat|erweitert/i.test(voice.name)
-      const score = (italy ? 4 : 0) + (enhanced ? 2 : 0) + (voice.default ? 1 : 0)
+      const [lang, area] = voice.lang.toLowerCase().split(/[-_]/)
+      // Remote voices would send the phrase text to a speech service.
+      if (!voice.localService || !language || lang !== language) continue
+      const enhanced = /premium|enhanced|natural|neural|migliorat|erweitert|mejorad/i.test(voice.name)
+      const score = (region && area === region ? 4 : 0) + (enhanced ? 2 : 0) + (voice.default ? 1 : 0)
       if (score > bestScore) {
         best = voice
         bestScore = score
@@ -60,11 +98,11 @@ function italianVoice(synth: SpeechSynthesis) {
   return best
 }
 
-/** Can play the course pack or use an installed Italian voice. */
+/** Can play the course pack or use an installed voice for the selected locale. */
 export function hasSpeech(): boolean {
   if (player()) return true
   const synth = engine()
-  return !!synth && !!italianVoice(synth)
+  return !!synth && !!localVoice(synth, selected.locale)
 }
 
 export function stopSpeech(): void {
@@ -76,8 +114,9 @@ export function speak(text: string, slow = false): void {
   stopSpeech()
   text = text.trim().normalize('NFC')
   if (!text || typeof window === 'undefined') return
+  const voice = selected
   const audio = player()
-  if (!audio) return speakNative(text, slow)
+  if (!audio) return speakNative(text, slow, voice.locale)
 
   const request = new AbortController()
   const cancel = () => {
@@ -92,11 +131,11 @@ export function speak(text: string, slow = false): void {
   const fallback = () => {
     if (cancelPlayback !== cancel) return
     cancel()
-    speakNative(text, slow)
+    speakNative(text, slow, voice.locale)
   }
   cancelPlayback = cancel
   let timer = setTimeout(fallback, 6000)
-  void clipFor(text, request.signal).then(async clip => {
+  void clipFor(text, request.signal, voice).then(async clip => {
     if (request.signal.aborted) return
     if (!clip) return fallback()
     audio.onended = cancel
@@ -112,7 +151,7 @@ export function speak(text: string, slow = false): void {
   }).catch(fallback)
 }
 
-function speakNative(text: string, slow: boolean) {
+function speakNative(text: string, slow: boolean, locale: string) {
   const report = (reason: string) => {
     window.dispatchEvent(new CustomEvent('parlino:speech-error', { detail: { text, reason } }))
   }
@@ -178,7 +217,7 @@ function speakNative(text: string, slow: boolean) {
 
   const startIfReady = () => {
     if (cancelPlayback !== cancel || utterance) return
-    const voice = italianVoice(synth)
+    const voice = localVoice(synth, locale)
     if (!voice) return false
     synth.removeEventListener?.('voiceschanged', startIfReady)
     next(voice)

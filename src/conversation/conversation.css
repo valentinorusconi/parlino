@@ -1,16 +1,16 @@
 .conversation-page {
-  --conversation-ink: #394250;
-  --conversation-note: #596674;
-  --conversation-edge: #e4e7ea;
-  --conversation-orange: #ff821b;
-  --conversation-teal: #15ac8b;
-  --conversation-green: #056b59;
-  --conversation-mint: #e5f9f3;
+  --conversation-ink: var(--ink);
+  --conversation-note: var(--note);
+  --conversation-edge: var(--line);
+  --conversation-orange: var(--brand);
+  --conversation-teal: var(--mint);
+  --conversation-green: var(--mint-ink);
+  --conversation-mint: var(--mint-bg);
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
-  background: white;
+  background: var(--bg);
   color: var(--conversation-ink);
   font-size: 1rem;
   line-height: 1.4;
@@ -53,7 +53,7 @@
 }
 .conversation-page [tabindex="-1"]:focus { outline: none; }
 .conversation-page .conversation-press {
-  background: white;
+  background: var(--surface);
   padding: 12px 16px;
   min-height: 54px;
   border: 2px solid var(--conversation-edge);
@@ -71,15 +71,15 @@
 }
 .conversation-page button:disabled {
   border-color: var(--conversation-edge);
-  background: #f2f4f6;
+  background: var(--pale);
   color: var(--conversation-note);
   box-shadow: 0 3px 0 var(--conversation-edge);
   cursor: default;
 }
 .conversation-page button:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
 @media (hover: hover) {
-  .conversation-page button:hover:not(:disabled) { background: #f2f5f6; }
-  .conversation-page .conversation-press:hover:not(:disabled) { background: #fff7ef; border-color: var(--conversation-orange); }
+  .conversation-page button:hover:not(:disabled) { background: var(--pale); }
+  .conversation-page .conversation-press:hover:not(:disabled) { background: var(--current-bg); border-color: var(--conversation-orange); }
   .conversation-page .conversation-action:hover:not(:disabled) { background: #ff942e; }
 }
 
@@ -122,7 +122,7 @@
   border: 2px solid var(--conversation-edge);
   border-top: none;
   border-right: none;
-  background: white;
+  background: var(--bg);
   transform: rotate(45deg);
 }
 .conversation-audio { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px -8px -10px; }
@@ -138,13 +138,13 @@
   padding: 4px;
   margin: 0 auto;
   border-radius: 18px;
-  background: #f1f3f5;
+  background: var(--pale);
 }
 .conversation-modes button { color: var(--conversation-note); padding-inline: 16px; }
 .conversation-modes button[aria-pressed="true"] {
-  background: white;
+  background: var(--segment);
   color: var(--conversation-green);
-  box-shadow: 0 2px 0 #d2d9dc;
+  box-shadow: 0 2px 0 var(--line);
 }
 
 .conversation-chooser { width: min(100%, 816px); }
@@ -162,7 +162,7 @@
   min-height: 94px;
   font-size: 1.1875rem;
 }
-.conversation-scene svg:first-child { color: #cf5a00; fill: #ffe7cf; stroke-width: 2.2; }
+.conversation-scene svg:first-child { color: #cf5a00; fill: color-mix(in srgb, var(--brand) 20%, var(--surface)); stroke-width: 2.2; }
 .conversation-scene svg:last-child, .conversation-option svg { margin-left: auto; color: var(--conversation-note); }
 
 .conversation-chat {
@@ -190,7 +190,7 @@
 .conversation-thread { margin: 12px 0 16px; overflow-y: auto; scrollbar-width: thin; contain: size; }
 .conversation-messages { min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 8px; }
 .conversation-history { display: grid; gap: 12px; }
-.conversation-past, .conversation-sent { padding: 12px 16px; max-width: 85%; background: #f2f5f6; border-radius: 18px 18px 18px 4px; }
+.conversation-past, .conversation-sent { padding: 12px 16px; max-width: 85%; background: var(--pale); border-radius: 18px 18px 18px 4px; }
 .conversation-past { justify-self: start; }
 .conversation-sent { justify-self: end; background: var(--conversation-mint); border-radius: 18px 18px 4px 18px; }
 .conversation-history strong { display: flex; align-items: center; gap: 4px; color: var(--conversation-note); font-size: .875rem; }
@@ -198,12 +198,12 @@
 .conversation-task { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin: 12px 0; }
 .conversation-task button { flex: none; }
 .conversation-reply .conversation-hint, .conversation-error { padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; font-size: .9375rem; }
-.conversation-hint { background: #fff5df; color: #744107; }
-.conversation-error { display: flex; gap: 10px; background: #fff0ec; color: #923729; }
+.conversation-hint { background: var(--talk-tip-bg); color: var(--talk-tip-ink); }
+.conversation-error { display: flex; gap: 10px; background: var(--talk-retry-bg); color: var(--talk-retry-ink); }
 .conversation-options { display: grid; gap: 12px; }
 .conversation-page .conversation-option { justify-content: space-between; }
-.conversation-page .conversation-option[aria-describedby] { border-color: #df806d; box-shadow: 0 3px 0 #df806d; }
-.conversation-option[aria-describedby] svg { color: #aa3a25; }
+.conversation-page .conversation-option[aria-describedby] { border-color: var(--talk-retry-line); box-shadow: 0 3px 0 var(--talk-retry-line); }
+.conversation-option[aria-describedby] svg { color: var(--talk-retry-icon); }
 .conversation-form { display: flex; gap: 12px; }
 .conversation-form input {
   flex: 1;
@@ -213,10 +213,10 @@
   border-radius: 16px;
   padding: 12px 16px;
   font-size: 1.0625rem;
-  background: white;
+  background: var(--surface);
 }
 .conversation-form input::placeholder { color: var(--conversation-note); }
-.conversation-form input[aria-invalid="true"] { border-color: #df806d; }
+.conversation-form input[aria-invalid="true"] { border-color: var(--talk-retry-line); }
 
 .conversation-summary > p { text-align: center; margin-top: 8px; }
 .conversation-summary > p strong { color: var(--conversation-green); }
@@ -224,7 +224,7 @@
 .conversation-summary ul { padding: 0; margin: 12px 0 24px; list-style: none; }
 .conversation-summary li { display: flex; align-items: center; gap: 12px; border-bottom: 2px solid var(--conversation-edge); padding: 10px 0; }
 .conversation-summary li > svg { margin-left: auto; margin-right: 10px; color: var(--conversation-green); }
-.conversation-page .conversation-corrected { display: flex; align-items: center; gap: 5px; color: #914600; }
+.conversation-page .conversation-corrected { display: flex; align-items: center; gap: 5px; color: var(--talk-fixed-ink); }
 .conversation-summary .conversation-action { width: 100%; justify-content: center; }
 
 @media (max-width: 680px) {

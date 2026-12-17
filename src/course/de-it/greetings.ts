@@ -1,0 +1,105 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  hello: pair('Ciao!', 'Hallo!'),
+  thanks: pair('Grazie!', 'Danke!'),
+  day: pair('Buongiorno!', 'Guten Tag!'),
+  bye: pair('Arrivederci!', 'Auf Wiedersehen!'),
+  name: pair('Come ti chiami?', 'Wie heißt du?'),
+  anna: pair('Mi chiamo Anna.', 'Ich heiße Anna.'),
+  pino: pair('Sono Pino.', 'Ich bin Pino.'),
+  pleased: pair('Piacere!', 'Freut mich!'),
+  you: pair('E tu?', 'Und du?'),
+  how: pair('Come stai?', 'Wie geht es dir?'),
+  fine: pair('Bene, grazie!', 'Gut, danke!'),
+  great: pair('Molto bene!', 'Sehr gut!'),
+  soSo: pair('Così così.', 'So lala.'),
+  evening: pair('Buonasera!', 'Guten Abend!'),
+  night: pair('Buonanotte!', 'Gute Nacht!'),
+  tomorrow: pair('A domani!', 'Bis morgen!'),
+  soon: pair('A presto!', 'Bis bald!'),
+  sorry: pair('Scusa!', 'Entschuldige!'),
+  yes: pair('Sì.', 'Ja.'),
+  no: pair('No.', 'Nein.'),
+  please: pair('Per favore.', 'Bitte.'),
+  welcome: pair('Prego!', 'Gern geschehen!'),
+}
+
+export const greetings: Unit = {
+  id: 'greetings',
+  title: 'Begrüße andere',
+  tips: [
+    { title: 'Hallo und tschüss', text: '„Ciao!“ klingt wie „tschao“. Du kannst es unter Freunden zur Begrüßung und zum Abschied sagen. Im Laden passt „Buongiorno!“ sehr gut.' },
+    { title: 'Dein Name', text: '„Mi chiamo Anna“ heißt wörtlich „Ich nenne mich Anna“. Frag mit „Come ti chiami?“ nach dem Namen deines Gegenübers.' },
+    { title: 'Zweimal bitte', text: 'Möchtest du etwas, sag „per favore“. Bedankt sich jemand bei dir, antworte mit „Prego!“.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('greetings-hello', 'Sag Hallo', 'star', [
+      choice(w.hello, ['Danke!', 'Gute Nacht!'], 'Pino begrüßt dich mit „Ciao!“. Das klingt wie „tschao“.'),
+      choice(w.thanks, ['Hallo!', 'Bis morgen!'], 'Mit „Grazie!“ bedankst du dich. Sprich das e am Ende mit.'),
+      choice(w.day, ['Gute Nacht!', 'Auf Wiedersehen!'], '„Giorno“ heißt „Tag“. Mit „Buongiorno!“ grüßt du auch am Morgen.'),
+      choice(w.bye, ['Danke!', 'Guten Tag!'], '„Arrivederci!“ sagst du zum Abschied, zum Beispiel beim Verlassen eines Ladens.'),
+      match([w.hello, w.thanks, w.day, w.bye], '„Ciao!“ ist locker, „Buongiorno!“ etwas förmlicher. Mit „Arrivederci!“ verabschiedest du dich.'),
+      bank(pair('Ciao, Pino!', 'Hallo, Pino!'), ['Grazie', 'Anna'], 'Setze den Namen direkt hinter den Gruß: „Ciao, Pino!“'),
+    ]),
+    lesson('greetings-names', 'Stell dich vor', 'star', [
+      choice(w.name, ['Wie geht es dir?', 'Wo wohnst du?'], '„Come“ heißt „wie“. Mit „ti chiami“ fragst du nach dem Namen.'),
+      choice(w.anna, ['Das ist Anna.', 'Wie heißt du, Anna?'], 'Auf „Come ti chiami?“ antwortest du mit „Mi chiamo“ und deinem Namen.'),
+      gap(pair('Io mi chiamo Anna.', 'Ich heiße Anna.'), 'chiamo', ['chiami', 'chiamano'], '„Io“ heißt „ich“. „Mi chiamo“ gehört zu „ich“, „ti chiami“ zu „du“.'),
+      choice(w.pino, ['Hallo, Pino!', 'Das ist Pino.'], '„Sono“ bedeutet hier „ich bin“. Du brauchst kein extra Wort für „ich“.'),
+      choice(w.pleased, ['Entschuldige!', 'Bis bald!'], '„Piacere!“ sagst du, wenn du jemanden kennenlernst.'),
+      speak(w.anna, 'Das „chi“ in „chiamo“ klingt wie „ki“, zusammen mit dem a etwa wie „kja“.'),
+    ]),
+    lesson('greetings-feelings', 'Frag nach dem Befinden', 'headphones', [
+      choice(w.how, ['Wie heißt du?', 'Wer ist das?'], '„Come stai?“ fragst du jemanden, den du duzt.'),
+      choice(w.fine, ['Sehr gut!', 'Nein, danke!'], '„Bene“ heißt „gut“. Mit „grazie“ bedankst du dich für die Nachfrage.'),
+      listen(w.how, ['chiami', 'sono'], 'Hör auf das Ende: In „stai“ hörst du a und i direkt nacheinander.'),
+      choice(w.you, ['Und ich?', 'Wie bitte?'], '„E“ ohne Akzent heißt „und“. „E tu?“ gibt die Frage zurück.'),
+      listen(pair('Bene, grazie! E tu?', 'Gut, danke! Und du?'), ['come', 'mi'], 'Erst die Antwort „Bene, grazie!“, dann die kurze Gegenfrage „E tu?“.'),
+      speak(w.how, 'Betone „stai“ und lass die Stimme zum Schluss leicht ansteigen.'),
+    ]),
+    lesson('greetings-evening', 'Ein Abend mit Anna', 'book', [
+      choice(w.evening, ['Guten Tag!', 'Gute Nacht!'], '„Sera“ ist der Abend. Mit „Buonasera!“ begrüßt du jemanden am Abend.'),
+      scene('story', [
+        pair('È sera.', 'Es ist Abend.'),
+        pair('Pino vede Anna.', 'Pino sieht Anna.'),
+        pair('Buonasera, Anna! Come stai?', 'Guten Abend, Anna! Wie geht es dir?'),
+        w.great,
+      ], 'Wie geht es Anna?', 'Sehr gut.', ['So lala.', 'Schlecht.'], 'Anna sagt „Molto bene!“. „Molto“ verstärkt „bene“: sehr gut.'),
+      choice(w.soSo, ['Sehr gut!', 'Bis bald!'], '„Così così“ passt, wenn es dir weder besonders gut noch besonders schlecht geht.'),
+      scene('story', [
+        pair('E tu, Pino?', 'Und du, Pino?'),
+        pair('Così così. Sono stanco.', 'So lala. Ich bin müde.'),
+        pair('Buonanotte, Pino!', 'Gute Nacht, Pino!'),
+        pair('A domani, Anna!', 'Bis morgen, Anna!'),
+      ], 'Wann wollen sich die beiden wiedersehen?', 'Morgen.', ['Heute Abend.', 'Nächste Woche.'], '„Domani“ heißt „morgen“. Das kleine „a“ davor macht daraus „bis morgen“.'),
+      match([w.evening, w.night, w.tomorrow, w.great], '„Buonasera!“ ist ein Gruß am Abend. Vor dem Schlafengehen passt „Buonanotte!“.'),
+      bank(w.tomorrow, ['tu', 'mi'], 'Vor „domani“ brauchst du hier nur ein „a“.'),
+    ]),
+    lesson('greetings-polite', 'Bleib höflich', 'talk', [
+      choice(w.sorry, ['Danke!', 'Freut mich!'], 'Mit „Scusa!“ sprichst du jemanden an, den du duzt.'),
+      scene('dialogue', [
+        pair('Scusa, sei Anna?', 'Entschuldige, bist du Anna?'),
+        pair('No, sono Lea. E tu?', 'Nein, ich bin Lea. Und du?'),
+      ], 'Stell dich als Pino vor.', 'Sono Pino.', ['Ciao, Pino!', 'Sei Pino?'], '„Sono“ heißt hier „ich bin“, „sei“ dagegen „du bist“.'),
+      choice(w.please, ['Entschuldige!', 'Vielen Dank!'], '„Per favore“ macht eine Bitte höflicher. Die beiden Wörter gehören zusammen.'),
+      scene('dialogue', [
+        pair('Puoi ripetere, per favore?', 'Kannst du das bitte wiederholen?'),
+        pair('Sì. Mi chiamo Pino.', 'Ja. Ich heiße Pino.'),
+        w.thanks,
+      ], 'Antworte mit „Gern geschehen!“.', 'Prego!', ['Per favore!', 'Scusa!'], 'Nach „Grazie!“ passt „Prego!“. „Per favore“ gehört zur Bitte davor.'),
+      match([w.yes, w.no, w.please, w.welcome], '„Sì“ mit Akzent ist ein Ja. „No“ ist das Gegenteil.'),
+      choice(w.soon, ['Guten Tag!', 'Gute Nacht!'], 'Mit „A presto!“ sagst du „Bis bald!“, ohne einen Tag zu nennen.'),
+    ]),
+    lesson('greetings-review', 'Vom Hallo zum Abschied', 'trophy', [
+      match([w.name, w.how, w.you, w.pleased], '„Come ti chiami?“ fragt nach dem Namen, „Come stai?“ nach dem Befinden.'),
+      listen(w.soSo, ['bene', 'molto'], 'Du hörst zweimal dasselbe Wort. Der Akzent in „così“ zeigt die Betonung auf dem i.'),
+      gap(pair('E tu, come ti chiami?', 'Und du, wie heißt du?'), 'chiami', ['chiamo', 'chiama'], '„Chiami“ endet auf i und passt zu „du“. Darum heißt es „ti chiami“.'),
+      write(w.anna, 'Schreib „Mi chiamo“ vor den Namen. Auch „Sono Anna“ ist eine natürliche Vorstellung.', 'Io mi chiamo Anna.', 'Sono Anna.', 'Io sono Anna.', 'Il mio nome è Anna.'),
+      bank(w.fine, ['piacere', 'stai'], 'Nach „Bene“ bedankst du dich mit „grazie“.', 'Grazie, bene!'),
+      speak(w.soon, 'Bei „presto“ liegt die Betonung auf der ersten Silbe. Bis bald!'),
+    ]),
+  ],
+}

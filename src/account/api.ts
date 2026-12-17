@@ -1,9 +1,17 @@
+import { preferredUi } from '../lang'
 import { fresh, parseProgress } from '../progress'
 
+/** `message` is a code from the `errors` messages, or a localised server message. */
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {
     super(message)
   }
+}
+
+let language: string = preferredUi()
+/** The server answers in the interface language. */
+export function setApiLanguage(lang: string) {
+  language = lang
 }
 
 export async function api<T>(path: string, body?: object, method = body ? 'POST' : 'GET'): Promise<T> {
@@ -11,18 +19,17 @@ export async function api<T>(path: string, body?: object, method = body ? 'POST'
   try {
     response = await fetch(path, {
       method, mode: 'same-origin', credentials: 'same-origin', cache: 'no-store',
-      headers: body && { 'Content-Type': 'application/json' },
+      headers: { 'Accept-Language': language, ...body && { 'Content-Type': 'application/json' } },
       body: JSON.stringify(body), signal: AbortSignal.timeout?.(12_000),
     })
   } catch {
-    throw new ApiError(0, 'Server nicht erreichbar. Bitte prüfe deine Verbindung.')
+    throw new ApiError(0, 'offline')
   }
   const data = await response.json().catch(() => {
-    throw new ApiError(response.status, 'Ungültige Antwort vom Server.')
+    throw new ApiError(response.status, 'response')
   })
   if (!response.ok) {
-    throw new ApiError(response.status, typeof data?.error === 'string' && data.error
-      ? data.error : 'Die Anfrage ist fehlgeschlagen. Bitte versuche es erneut.')
+    throw new ApiError(response.status, typeof data?.error === 'string' && data.error ? data.error : 'request')
   }
   return data
 }
@@ -33,11 +40,11 @@ export async function readAccount(path = '/api/me', body?: { username: string, p
   const username = data?.user?.username
   if (typeof username !== 'string' || !/^[A-Za-z0-9_]{3,24}$/.test(username) ||
       (body && body.username.toLowerCase() !== username.toLowerCase())) {
-    throw new Error('Das Konto konnte nicht bestätigt werden.')
+    throw new Error('account')
   }
   const p = data.progress === null ? { ...fresh(), name: username } : parseProgress(data.progress)
   if (!p || !Number.isSafeInteger(data.revision) || data.revision < 0) {
-    throw new Error('Der gespeicherte Lernstand ist ungültig.')
+    throw new Error('progress')
   }
   return { username, p, revision: data.revision }
 }

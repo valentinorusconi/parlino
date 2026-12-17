@@ -1,5 +1,5 @@
 .path-unit { position: relative; --edge: color-mix(in srgb, var(--unit) 82%, #702900); scroll-margin-top: 0; }
-.banner-holder { position: sticky; top: 0; z-index: 4; padding: 28px 0 0; background: white; }
+.banner-holder { position: sticky; top: 0; z-index: 4; padding: 28px 0 0; background: var(--bg); }
 .unit-banner {
   background: var(--unit); border-radius: 19px; border-bottom: 5px solid var(--edge);
   color: white; display: flex; align-items: center; justify-content: space-between;
@@ -25,7 +25,7 @@
 .step { width: 98px; height: 104px; position: relative; transform: translateX(-50%); display: grid; place-items: center; }
 .step-hit {
   width: 98px; height: 98px; border-radius: 50%; display: grid; place-items: center;
-  --disk: #e4e7ea; --base: #c5cbd0; color: white;
+  --disk: var(--line); --base: var(--locked-edge); color: var(--locked-ink);
 }
 .step-hit:active:not(:disabled) { transform: none; }
 .disk {
@@ -35,9 +35,9 @@
 }
 .step-hit:hover .disk { filter: brightness(.97); transform: translateY(-2px); box-shadow: 0 11px 0 var(--base); }
 .step-hit:active .disk { box-shadow: 0 2px 0 var(--base); transform: translateY(7px); }
-.current .step-hit, .done .step-hit { --disk: var(--unit); --base: var(--edge); }
+.current .step-hit, .done .step-hit { --disk: var(--unit); --base: var(--edge); color: white; }
 .path-unit:first-child :is(.current,.done):not(.gold) .step-hit { --disk: var(--brand); --base: var(--shade); }
-.current .step-hit { box-shadow: 0 0 0 8px #eceff1; }
+.current .step-hit { box-shadow: 0 0 0 8px var(--track); }
 .current.later { margin: 64px 0 16px; }
 .current .disk::before, .done .disk::before {
   content: ''; position: absolute; width: 17px; height: 6px; top: 9px; left: 12px;
@@ -45,14 +45,14 @@
 }
 .gold .step-hit { --disk: #ffc620; --base: #efa000; }
 .start-sign {
-  position: absolute; bottom: calc(100% + 14px); background: white; border: 2px solid var(--line);
+  position: absolute; bottom: calc(100% + 14px); background: var(--surface); border: 2px solid var(--line);
   box-shadow: 0 2px 0 var(--line); color: var(--unit); padding: 9px 16px; font-size: 19px;
   text-transform: uppercase; font-weight: 1000; letter-spacing: .04em; z-index: 2;
   line-height: 22px; border-radius: 14px; animation: bob 2.2s ease-in-out infinite;
 }
 .start-sign::after, .friend strong::after {
   content: ''; width: 13px; height: 13px; transform: rotate(45deg); border-radius: 2px;
-  position: absolute; background: white; left: calc(50% - 8px); bottom: -9px;
+  position: absolute; background: var(--surface); left: calc(50% - 8px); bottom: -9px;
   border: 2px solid var(--line); border-top: 0; border-left: 0;
 }
 .treasure { display: grid; place-items: center; position: relative; }
@@ -60,26 +60,39 @@
 .treasure.opened > svg:first-child { opacity: .55; }
 .treasure.opened > svg + svg { position: absolute; color: white; background: var(--mint); border-radius: 50%; padding: 3px; right: 0; bottom: 0; }
 .treasure.ready:not(.opened) { animation: bob 1.6s ease-in-out infinite; }
-.treasure-info { display: grid; place-items: center; }
+.treasure-info { display: grid; place-items: center; position: relative; }
+.treasure-info.opening > svg { animation: shake .5s ease-in-out, lift .4s .5s ease-out both; }
+.burst { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.burst svg { grid-area: 1 / 1; opacity: 0; animation: gem .9s .55s ease-out forwards; }
+.burst svg:nth-child(1) { --x: -70px; --y: -46px; } .burst svg:nth-child(2) { --x: 70px; --y: -46px; }
+.burst svg:nth-child(3) { --x: -96px; --y: 6px; } .burst svg:nth-child(4) { --x: 96px; --y: 6px; }
+.burst svg:nth-child(5) { --x: -36px; --y: -78px; } .burst svg:nth-child(6) { --x: 36px; --y: -78px; }
+@keyframes shake { 20%, 60% { transform: rotate(-6deg); } 40%, 80% { transform: rotate(6deg); } }
+@keyframes lift { to { transform: translateY(-4px) scale(1.06); } }
+@keyframes gem { 20% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.2) rotate(20deg); } }
 .friend {
   position: absolute; right: 9%; width: 28%; max-width: 166px; top: 128px;
   transition: transform .24s; transform-origin: 50% 90%; z-index: 1;
+  /* The speech bubble keeps its right edge above Pino, so longer sayings grow inwards. */
+  display: flex; flex-direction: column; align-items: flex-end;
 }
+.friend img { width: 100%; }
 .friend:hover { transform: rotate(4deg) scale(1.035); }
 .friend:active:not(:disabled) { transform: rotate(-3deg) translateY(3px); }
 .friend strong {
-  position: relative; display: block; width: max-content; color: var(--ink); background: white;
-  font-size: 22px; font-weight: 900; margin: 0 auto 18px 2%; padding: 7px 18px;
-  border: 2px solid var(--line); border-radius: 18px;
+  position: relative; display: block; width: max-content; max-width: calc(100% + 28px); color: var(--ink);
+  background: var(--surface); font-size: 22px; font-weight: 900; margin: 0 0 18px; padding: 7px 18px;
+  border: 2px solid var(--line); border-radius: 18px; text-align: center; text-wrap: balance;
 }
-.friend strong::after { left: 59%; }
+.friend strong::after { left: auto; right: calc(min(11cqw, 62px) - 6px); }
 .landmark { position: absolute; left: 6%; width: 34%; top: 63%; }
-.landmark.pisa { left: 8%; width: 26%; max-width: 160px; top: 58%; }
+.landmark.tall { left: 8%; width: 26%; max-width: 160px; top: 58%; }
 .course-option { display: flex; align-items: center; gap: 10px; }
 .course-option .link { flex: none; font-size: 12px; width: 90px; }
 .course-option .list-item { min-width: 0; }
-.course-option + .course-option { border-top: 2px solid var(--pale); }
+.course-option + .course-option { border-top: 2px solid var(--line-soft); }
 .unit-number { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: white; font-weight: 900; }
+.unit-number.sunny { color: #391900; }
 .guide-tip p { margin-top: 6px; font-weight: 650; }
 .course-complete { margin-top: 25px; }
 @media(max-width: 460px) {
@@ -90,7 +103,6 @@
   .course-option small { white-space: nowrap; font-size: 12px; }
   .course-option .unit-number { width: 29px; height: 29px; border-radius: 9px; }
 }
-@keyframes bob { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-3px); } }
 @container center (max-width: 515px) {
   .guide { padding: 10px; min-height: 47px; }
   .guide span { display: none; }
@@ -98,8 +110,8 @@
   .unit-switch h1, .unit-switch h2 { font-size: 22px; }
   .unit-switch span { font-size: 13px; gap: 5px; letter-spacing: .02em; }
   .friend { width: 29%; right: 4%; top: 157px; }
-  .friend strong { font-size: 18px; padding: 5px 12px; right: max(0px, 110px - 30cqw); }
-  .landmark.pisa { left: 5%; width: 31%; top: 62%; }
+  .friend strong { font-size: 18px; padding: 5px 12px; }
+  .landmark.tall { left: 5%; width: 31%; top: 62%; }
   .step { height: 99px; }
 }
 @media(max-width: 900px) {

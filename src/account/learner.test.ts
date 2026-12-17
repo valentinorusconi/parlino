@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { fresh, loseHeart, type Progress } from '../progress'
+import { courseOf, fresh, inCourse, loseHeart, type Progress } from '../progress'
 import { api } from './api'
 import { createLearner } from './learner'
 
@@ -34,7 +34,7 @@ it('starts synchronously, survives reload before /me resolves and tolerates bloc
   const blocked = createLearner()
   blocked.getSnapshot().update(p => ({ ...p, xp: 5 }))
   expect(blocked.getSnapshot().p.xp).toBe(5)
-  expect(blocked.getSnapshot().status).toContain('Tab')
+  expect(blocked.getSnapshot().status).toBe('temporary')
 })
 
 it('uses cookie-based JSON requests and reports German server and transport errors', async () => {
@@ -48,14 +48,14 @@ it('uses cookie-based JSON requests and reports German server and transport erro
   expect(request.mock.calls[1]).toMatchObject(['/api/login', {
     method: 'POST', body: JSON.stringify({ username: 'Anna', password: 'passphrase' }),
   }])
-  await expect(login('Anna', 'passphrase')).rejects.toThrow(/Verbindung|erreichbar/)
+  await expect(login('Anna', 'passphrase')).rejects.toThrow('offline')
   expect([...disk.values()].join('')).not.toContain('passphrase')
 })
 
 it('rejects damaged server progress rather than saving a blank profile over it', async () => {
   request.mockResolvedValueOnce(session('Anna', { ...fresh(), xp: -1 }, 1))
   const learner = createLearner()
-  await expect(learner.getSnapshot().login('Anna', 'passphrase')).rejects.toThrow(/Lernstand/)
+  await expect(learner.getSnapshot().login('Anna', 'passphrase')).rejects.toThrow('progress')
   expect(learner.getSnapshot().username).toBeNull()
   expect(request).toHaveBeenCalledTimes(1)
 })
@@ -128,13 +128,13 @@ it('rebases a 409 against the latest edit, including changes made during the fir
   server.beforePut = () => {
     server.beforePut = () => {}
     update(p => ({ ...p, xp: p.xp + 20 }))
-    server.records.set('Anna', { p: { ...fresh(), xp: 40, done: ['b'] }, revision: 1 })
+    server.records.set('Anna', { p: inCourse({ ...fresh(), xp: 40 }, 'de-it', c => ({ ...c, done: ['b'] })), revision: 1 })
   }
-  update(p => ({ ...p, xp: 10, done: ['a'] }))
+  update(p => inCourse({ ...p, xp: 10 }, 'de-it', c => ({ ...c, done: ['a'] })))
   await learner.sync()
-  expect(learner.getSnapshot()).toMatchObject({ status: 'Synchronisiert', p: { xp: 70 } })
+  expect(learner.getSnapshot()).toMatchObject({ status: 'synced', p: { xp: 70 } })
   expect(server.records.get('Anna')).toEqual({ p: learner.getSnapshot().p, revision: 2 })
-  expect([...learner.getSnapshot().p.done].sort()).toEqual(['a', 'b'])
+  expect([...courseOf(learner.getSnapshot().p).done].sort()).toEqual(['a', 'b'])
 })
 
 it('counts separate identical increments when a 409 proves our PUT was rejected', async () => {
@@ -164,13 +164,13 @@ it('recovers after a lost acknowledgement and reload without counting a lesson t
   update(p => ({ ...p, xp: 20 }))
   await learner.sync()
   expect(server.records.get('Anna')?.p.xp).toBe(20)
-  expect(learner.getSnapshot().status).toContain('ausstehend')
+  expect(learner.getSnapshot().status).toBe('pending')
   expect([...disk.values()].join('')).not.toContain('passphrase')
   server.offline = false
   const reloaded = createLearner()
   await reloaded.sync()
   expect(server.records.get('Anna')).toMatchObject({ revision: 2, p: { xp: 25 } })
-  expect(reloaded.getSnapshot()).toMatchObject({ username: 'Anna', status: 'Synchronisiert', p: { xp: 25 } })
+  expect(reloaded.getSnapshot()).toMatchObject({ username: 'Anna', status: 'synced', p: { xp: 25 } })
 })
 
 it('never sends a pending save to a different cookie owner with the same revision', async () => {
@@ -180,7 +180,7 @@ it('never sends a pending save to a different cookie owner with the same revisio
   server.offline = true
   learner.getSnapshot().update(p => ({ ...p, xp: 15 }))
   await learner.sync()
-  await expect(learner.getSnapshot().logout()).rejects.toThrow(/erreichbar/)
+  await expect(learner.getSnapshot().logout()).rejects.toThrow('offline')
   expect(learner.getSnapshot().username).toBe('Anna')
   server.user = 'Bruno'
   server.offline = false
@@ -214,8 +214,8 @@ it('keeps the queue retryable when only the PUT fails during sign-out', async ()
   await learner.getSnapshot().login('Anna', 'passphrase')
   server.beforePut = () => { throw new TypeError('Network interrupted') }
   learner.getSnapshot().update(p => ({ ...p, xp: 15 }))
-  await expect(learner.getSnapshot().logout()).rejects.toThrow(/erreichbar/)
-  expect(learner.getSnapshot().status).toContain('ausstehend')
+  await expect(learner.getSnapshot().logout()).rejects.toThrow('offline')
+  expect(learner.getSnapshot().status).toBe('pending')
   server.beforePut = () => {}
   await learner.sync()
   expect(server.records.get('Anna')?.p.xp).toBe(15)
@@ -230,7 +230,7 @@ it('keeps guest and account data separate even when only tab memory is available
   await learner.getSnapshot().logout()
   expect(server.records.get('Anna')?.p.xp).toBe(15)
   expect(learner.getSnapshot().p.xp).toBe(0)
-  expect(learner.getSnapshot().status).toContain('Tab')
+  expect(learner.getSnapshot().status).toBe('temporary')
 })
 
 it('retains both offline edits across tabs and a reload, and avoids replay after another tab syncs', async () => {
@@ -250,6 +250,23 @@ it('retains both offline edits across tabs and a reload, and avoids replay after
   expect(server.records.get('Anna')?.p.xp).toBe(30)
 })
 
+it('deletes the account but keeps its progress as the guest profile', async () => {
+  const server = backend()
+  const learner = createLearner()
+  await learner.getSnapshot().register('Anna', 'passphrase')
+  learner.getSnapshot().update(p => ({ ...p, xp: 40 }))
+  await learner.sync()
+  request.mockImplementationOnce(async (path, init) => {
+    expect(path).toBe('/api/delete')
+    expect(JSON.parse(String(init?.body))).toEqual({ password: 'passphrase' })
+    server.user = null
+    return json({ ok: true })
+  })
+  await learner.getSnapshot().deleteAccount('passphrase')
+  expect(learner.getSnapshot()).toMatchObject({ username: null, p: { xp: 40 } })
+  expect(createLearner().getSnapshot()).toMatchObject({ username: null, p: { xp: 40 } })
+})
+
 it('refreshes on a clock tick and persists the refreshed guest state', () => {
   vi.useFakeTimers()
   const learner = createLearner()
@@ -259,4 +276,73 @@ it('refreshes on a clock tick and persists the refreshed guest state', () => {
   learner.tick()
   expect(learner.getSnapshot().p.hearts).toBe(5)
   expect(JSON.parse([...disk.values()][0]).hearts).toBe(5)
+})
+
+it('keeps the account progress on deletion even when an older guest profile has progress', async () => {
+  const server = backend()
+  server.records.set('Anna', { p: { ...fresh(), name: 'Anna', xp: 300 }, revision: 1 })
+  const learner = createLearner()
+  learner.getSnapshot().update(p => ({ ...p, xp: 12 }))
+  await learner.getSnapshot().login('Anna', 'passphrase')
+  learner.getSnapshot().update(p => ({ ...p, xp: p.xp + 20 }))
+  await learner.sync()
+  request.mockImplementationOnce(async () => {
+    server.user = null
+    return json({ ok: true })
+  })
+  await learner.getSnapshot().deleteAccount('passphrase')
+  expect(learner.getSnapshot()).toMatchObject({ username: null, p: { xp: 320 } })
+  expect([...disk.keys()].filter(key => key.includes('Anna'))).toEqual([])
+  expect(createLearner().getSnapshot()).toMatchObject({ username: null, p: { xp: 320 } })
+})
+
+it('opens the signed-in account from its saved copy, also offline, and forgets it on sign-out', async () => {
+  const server = backend()
+  const learner = createLearner()
+  await learner.getSnapshot().login('Anna', 'passphrase')
+  learner.getSnapshot().update(p => ({ ...p, xp: 40, welcomed: true }))
+  await learner.sync()
+  server.offline = true
+  const offline = createLearner()
+  expect(offline.getSnapshot()).toMatchObject({ username: 'Anna', p: { xp: 40, welcomed: true }, status: 'syncing' })
+  await offline.sync()
+  expect(offline.getSnapshot().status).toBe('offline')
+  offline.getSnapshot().update(p => ({ ...p, xp: p.xp + 5 }))
+  server.offline = false
+  await offline.sync()
+  expect(server.records.get('Anna')).toMatchObject({ p: { xp: 45 }, revision: 2 })
+  await offline.getSnapshot().logout()
+  expect([...disk.keys()].filter(key => key.includes('Anna') || key.includes('account'))).toEqual([])
+  expect(createLearner().getSnapshot().username).toBeNull()
+})
+
+it('opens the guest profile when the saved session belongs to nobody any more', async () => {
+  const server = backend()
+  await createLearner().getSnapshot().login('Anna', 'passphrase')
+  server.user = null
+  const learner = createLearner()
+  expect(learner.getSnapshot().username).toBe('Anna')
+  await learner.sync()
+  expect(learner.getSnapshot()).toMatchObject({ username: null, status: 'expired' })
+  expect(createLearner().getSnapshot().username).toBeNull()
+})
+
+it('copies version 1 progress once and never writes over progress it cannot read', () => {
+  const { version: _, settings, courses, course, welcomed, ...shared } = { ...fresh(), xp: 75 }
+  const v1 = { ...shared, version: 1, course: 'de-it', settings: { ...settings, theme: undefined }, done: ['a'],
+    mastered: [], chests: [], mistakes: [], favorites: [], review: {} }
+  disk.set('parlino:guest:v1', JSON.stringify(v1))
+  const migrated = createLearner()
+  expect(migrated.getSnapshot().p).toMatchObject({ version: 2, xp: 75, welcomed: true })
+  migrated.getSnapshot().update(p => ({ ...p, xp: 80 }))
+  expect(JSON.parse(disk.get('parlino:guest:v1')!).xp).toBe(75)
+  expect(JSON.parse(disk.get('parlino:guest:v2')!).xp).toBe(80)
+
+  const newer = JSON.stringify({ version: 3, xp: 999 })
+  disk.set('parlino:guest:v2', newer)
+  const learner = createLearner()
+  expect(learner.getSnapshot()).toMatchObject({ status: 'temporary', p: { xp: 0 } })
+  learner.getSnapshot().update(p => ({ ...p, xp: 5 }))
+  expect(learner.getSnapshot().p.xp).toBe(5)
+  expect(disk.get('parlino:guest:v2')).toBe(newer)
 })

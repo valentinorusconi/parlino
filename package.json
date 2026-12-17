@@ -1,6 +1,6 @@
 {
   "name": "parlino",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build && node offline.mjs",
-    "test": "vitest run && node audio/phrases.mjs --check && node --test server/*.test.mjs",
+    "test": "vitest run && node audio/phrases.mjs --check --allow-missing && node --test server/*.test.mjs",
     "test:e2e": "npm run build && playwright test",
     "start": "node server/index.mjs",
     "preview": "vite preview"

@@ -1,0 +1,106 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  mother: pair('mia madre', 'meine Mutter'),
+  father: pair('mio padre', 'mein Vater'),
+  sister: pair('mia sorella', 'meine Schwester'),
+  brother: pair('mio fratello', 'mein Bruder'),
+  family: pair('la famiglia', 'die Familie'),
+  who: pair('Chi è?', 'Wer ist das?'),
+  lea: pair('Questa è Lea.', 'Das ist Lea.'),
+  luca: pair('Questo è Luca, mio fratello.', 'Das ist Luca, mein Bruder.'),
+  friend: pair('un amico', 'ein Freund'),
+  friendF: pair("un'amica", 'eine Freundin'),
+  name: pair('Si chiama Luca.', 'Er heißt Luca.'),
+  house: pair('la casa', 'das Haus'),
+  where: pair('Dove abiti?', 'Wo wohnst du?'),
+  rome: pair('Abito a Roma.', 'Ich wohne in Rom.'),
+  origin: pair('Di dove sei?', 'Woher kommst du?'),
+  berlin: pair('Sono di Berlino.', 'Ich komme aus Berlin.'),
+  photo: pair('la foto', 'das Foto'),
+  grandparents: pair('i nonni', 'die Großeltern'),
+  dog: pair('il cane', 'der Hund'),
+  italian: pair('Parli italiano?', 'Sprichst du Italienisch?'),
+  little: pair("un po'", 'ein bisschen'),
+  german: pair('Parlo tedesco.', 'Ich spreche Deutsch.'),
+  slowly: pair('Più piano, per favore.', 'Langsamer, bitte.'),
+}
+
+export const people: Unit = {
+  id: 'people',
+  title: 'Stell Menschen vor',
+  tips: [
+    { title: 'Mein oder meine?', text: '„Mio“ und „mia“ richten sich nach der Person, von der du sprichst: „mio fratello“, aber „mia sorella“. Bei einzelnen nahen Verwandten fällt der Artikel meist weg.' },
+    { title: 'Aus Berlin, in Rom', text: '„Sono di Berlino“ verrät deine Herkunft. „Abito a Roma“ sagt, wo du jetzt wohnst. Vor Städten steht hier „a“.' },
+    { title: 'Ein kleiner Unterschied', text: '„Parlo“ heißt „ich spreche“, „parli“ heißt „du sprichst“. Achte auch bei „abito“ und „abiti“ auf den letzten Vokal.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('people-family', 'Sprich über Familie', 'star', [
+      choice(w.mother, ['mein Vater', 'meine Schwester'], '„Madre“ ist die Mutter. Dazu passt „mia“ für „meine“.'),
+      choice(w.father, ['mein Bruder', 'meine Mutter'], '„Padre“ heißt „Vater“. Hier brauchst du die männliche Form „mio“.'),
+      choice(w.sister, ['meine Mutter', 'mein Bruder'], 'In „sorella“ hörst du ein langes l. Es bedeutet „Schwester“.'),
+      choice(w.brother, ['mein Vater', 'meine Schwester'], '„Fratello“ ist der Bruder. Das doppelte l hat er mit „sorella“ gemeinsam.'),
+      match([w.mother, w.father, w.sister, w.brother], '„Mia“ passt zu „madre“ und „sorella“, „mio“ zu „padre“ und „fratello“.'),
+      gap(pair('Lea è mia sorella.', 'Lea ist meine Schwester.'), 'mia', ['mio', 'miei'], '„Sorella“ ist weiblich und steht in der Einzahl. Darum passt „mia“.'),
+    ]),
+    lesson('people-introductions', 'Wer ist das?', 'star', [
+      choice(w.who, ['Wo ist das?', 'Wie geht es dir?'], '„Chi“ fragt nach einer Person. „È“ mit Akzent bedeutet „ist“.'),
+      choice(w.lea, ['Ich bin Lea.', 'Wie heißt Lea?'], 'Mit „questa“ stellst du hier eine Frau vor.'),
+      choice(pair("Lea è un'amica.", 'Lea ist eine Freundin.'), ['Lea ist meine Schwester.', 'Lea hat eine Freundin.'], 'Aus „una“ und „amica“ wird „un’amica“. Der Apostroph ersetzt das a von „una“.'),
+      choice(pair('Luca è un amico.', 'Luca ist ein Freund.'), ['Luca ist mein Bruder.', 'Luca hat einen Freund.'], '„Amico“ ist männlich. Vor dem a bleibt „un“ ohne Apostroph stehen.'),
+      gap(w.luca, 'Questo', ['Questa', 'Queste'], 'Bei Luca verwendest du „questo“, bei Lea „questa“.'),
+      bank(pair('Questo è mio fratello.', 'Das ist mein Bruder.'), ['questa', 'mia'], 'Stell zuerst die Person vor: „Questo è …“. Dann folgt „mio fratello“.'),
+    ]),
+    lesson('people-cities', 'Wo wohnst du?', 'headphones', [
+      image('home', w.house, ['la famiglia', 'la foto'], '„La casa“ ist das Haus. „A casa“ bedeutet je nach Satz „zu Hause“ oder „nach Hause“.'),
+      choice(w.where, ['Woher kommst du?', 'Wen besuchst du?'], '„Dove“ fragt nach dem Ort. „Abiti“ ist die Form für „du wohnst“.'),
+      listen(w.rome, ['abiti', 'di'], 'Du hörst „abito“ mit o. Vor dem Städtenamen steht das kurze „a“.'),
+      choice(w.origin, ['Wo wohnst du?', 'Wer bist du?'], '„Di dove“ fragt nach der Herkunft, nicht nach dem aktuellen Wohnort.'),
+      listen(w.berlin, ['a', 'sei'], '„Sono di“ und der Stadtname sagen, woher du kommst. Berlin heißt auf Italienisch „Berlino“.'),
+      speak(w.where, 'Betone bei „abiti“ das erste a. Die Frage besteht aus nur zwei Wörtern.'),
+    ]),
+    lesson('people-photo', 'Ein Familienfoto', 'book', [
+      choice(w.family, ['die Freundin', 'das Haus'], 'In „famiglia“ klingt das „gli“ ungefähr wie ein weiches „lj“.'),
+      scene('story', [
+        pair('Lea mostra una foto a Pino.', 'Lea zeigt Pino ein Foto.'),
+        pair('Questa è la mia famiglia.', 'Das ist meine Familie.'),
+        pair('Qui ci sono i nonni e mio fratello.', 'Hier sind die Großeltern und mein Bruder.'),
+        w.name,
+      ], 'Wer heißt Luca?', 'Leas Bruder.', ['Leas Großvater.', 'Pinos Bruder.'], '„Mio fratello“ ist Leas Bruder. „Si chiama“ bedeutet hier „er heißt“.'),
+      gap(pair('Lui si chiama Luca.', 'Er heißt Luca.'), 'chiama', ['chiamo', 'chiami'], '„Mi chiamo“ heißt „ich heiße“. Für „er heißt“ änderst du beide Wörter: „si chiama“.'),
+      scene('story', [
+        pair('E chi è davanti ai nonni?', 'Und wer ist vor den Großeltern?'),
+        pair('È Bruno, il mio cane!', 'Das ist Bruno, mein Hund!'),
+        pair('Bruno guarda la torta.', 'Bruno schaut auf den Kuchen.'),
+        pair('La torta è per i nonni, Bruno!', 'Der Kuchen ist für die Großeltern, Bruno!'),
+      ], 'Für wen ist der Kuchen gedacht?', 'Für die Großeltern.', ['Für Bruno.', 'Für Luca.'], 'Bruno schaut zwar auf den Kuchen, aber Lea sagt „per i nonni“.'),
+      match([w.photo, w.grandparents, w.dog, w.family], '„I nonni“ ist die Mehrzahl. „Il nonno“ heißt Opa und „la nonna“ Oma.'),
+      bank(pair('Mio fratello si chiama Luca.', 'Mein Bruder heißt Luca.'), ['ti', 'chiamo'], 'Nach „mio fratello“ brauchst du „si chiama“ und den Namen.'),
+    ]),
+    lesson('people-languages', 'Sprich über Sprachen', 'talk', [
+      choice(w.italian, ['Sprichst du Deutsch?', 'Kommst du aus Italien?'], '„Parli“ heißt „du sprichst“. Sprachnamen schreibt man auf Italienisch klein: „italiano“.'),
+      scene('dialogue', [
+        pair('Ciao, sono Lea. E tu?', 'Hallo, ich bin Lea. Und du?'),
+        pair('Piacere, sono Pino.', 'Freut mich, ich bin Pino.'),
+        w.italian,
+      ], 'Sag, dass du ein bisschen Italienisch sprichst.', "Sì, un po'.", ['No, solo tedesco.', 'Sì, molto bene.'], '„Un po’“ ist die Kurzform von „un poco“ und bedeutet „ein bisschen“.'),
+      choice(w.german, ['Sprichst du Deutsch?', 'Ich spreche Italienisch.'], 'Am o von „parlo“ erkennst du die Ich-Form. „Tedesco“ heißt hier „Deutsch“.'),
+      scene('dialogue', [
+        pair('Parlo troppo in fretta?', 'Spreche ich zu schnell?'),
+        pair("Sì, un po'.", 'Ja, ein bisschen.'),
+      ], 'Bitte Lea, langsamer zu sprechen.', 'Più piano, per favore.', ['Più veloce, per favore.', 'Va bene così, grazie.'], '„Più piano“ heißt hier „langsamer“. „Più veloce“ würde um mehr Tempo bitten.'),
+      speak(w.slowly, 'Betone das u von „più“. Mit „per favore“ klingt die Bitte freundlich.'),
+      bank(pair('Parlo italiano e tedesco.', 'Ich spreche Italienisch und Deutsch.'), ['parli', 'di'], 'Das kleine „e“ ohne Akzent verbindet die Sprachen.', 'Parlo tedesco e italiano.'),
+    ]),
+    lesson('people-review', 'Ein neues Gesicht', 'trophy', [
+      match([w.friend, w.friendF, w.sister, w.brother], '„Amico“ und „amica“ unterscheiden sich am Ende und am Apostroph im Artikel.'),
+      gap(pair('Tu dove abiti?', 'Wo wohnst du?'), 'abiti', ['abito', 'abitiamo'], 'Wenn du eine einzelne Person duzt, fragst du „Dove abiti?“.'),
+      listen(w.origin, ['da', 'sono'], 'In „Di dove sei?“ kommt „di“ vor dem Fragewort.'),
+      write(w.rome, 'Vor „Roma“ kommt „a“. Auch „Vivo a Roma“ drückt aus, dass du in Rom lebst.', 'Io abito a Roma.', 'Vivo a Roma.', 'Io vivo a Roma.'),
+      bank(pair('Questa è mia madre.', 'Das ist meine Mutter.'), ['mio', 'questo'], '„Questa“ und „mia“ passen beide zu „madre“.'),
+      speak(w.father, 'Sprich die Vokale von „mio“ deutlich und betone in „padre“ das a.'),
+    ]),
+  ],
+}

@@ -1,4 +1,4 @@
-import { quests, type Progress } from '../progress'
+import { courseOf, quests, type CourseProgress, type Progress } from '../progress'
 
 // Keep additions from either device and respect removals (favorites, corrected mistakes).
 function ids(base: string[], local: string[], remote: string[]) {
@@ -19,11 +19,32 @@ function duplicate(base: string[], local: string[], remote: string[]) {
 const total = (base: number, local: number, remote: number) => Math.max(0, remote + (local - base))
 const edited = <T>(base: T, local: T, remote: T) => local === base ? remote : local
 
+function mergeCourse(base: CourseProgress, local: CourseProgress, remote: CourseProgress): CourseProgress {
+  const reviewed = Object.entries(local.review).filter(([id, entry]) =>
+    base.review[id]?.level !== entry.level || base.review[id].due !== entry.due)
+  return {
+    review: { ...remote.review, ...Object.fromEntries(reviewed) },
+    done: ids(base.done, local.done, remote.done),
+    mastered: ids(base.mastered, local.mastered, remote.mastered),
+    chests: ids(base.chests, local.chests, remote.chests),
+    mistakes: ids(base.mistakes, local.mistakes, remote.mistakes),
+    favorites: ids(base.favorites, local.favorites, remote.favorites),
+  }
+}
+
 // Apply changes since the last acknowledged revision, not entire snapshots.
 export function mergeProgress(base: Progress, local: Progress, remote: Progress): Progress {
   const days = { ...remote.days }
+  const courses = [...new Set([...Object.keys(local.courses), ...Object.keys(remote.courses)])]
   // Chests and quests only pay once (see progress.ts).
-  let paidTwice = duplicate(base.chests, local.chests, remote.chests).length * 25
+  let paidTwice = 0
+  let pathBonus = 0
+  for (const id of courses) {
+    const [b, l, r] = [courseOf(base, id), courseOf(local, id), courseOf(remote, id)]
+    paidTwice += duplicate(b.chests, l.chests, r.chests).length * 25
+    // Placement also unlocks done IDs, but doesn't award path gems.
+    pathBonus += duplicate(b.done, l.done, r.done).length * 5
+  }
   for (const [key, l] of Object.entries(local.days)) {
     const r = remote.days[key]
     if (!r) {
@@ -44,9 +65,7 @@ export function mergeProgress(base: Progress, local: Progress, remote: Progress)
       claimed: ids(claimed, l.claimed, r.claimed),
     }
   }
-  // Placement also unlocks done IDs, but doesn't award path gems. Only
-  // subtract an overlapping bonus up to the remaining gain on both devices.
-  const pathBonus = duplicate(base.done, local.done, remote.done).length * 5
+  // Only subtract an overlapping path bonus up to the remaining gain on both devices.
   const commonGain = Math.min(local.gems, remote.gems) - base.gems - paidTwice
   paidTwice += Math.min(pathBonus, Math.max(0, commonGain))
 
@@ -54,8 +73,6 @@ export function mergeProgress(base: Progress, local: Progress, remote: Progress)
   for (const key of Object.keys(local.settings) as (keyof Progress['settings'])[]) {
     if (local.settings[key] !== base.settings[key]) Object.assign(settings, { [key]: local.settings[key] })
   }
-  const reviewed = Object.entries(local.review).filter(([id, entry]) =>
-    base.review[id]?.level !== entry.level || base.review[id].due !== entry.due)
   const hearts = Math.min(5, total(base.hearts, local.hearts, remote.hearts))
   const recharge = local.recharge && remote.recharge
     ? Math.min(local.recharge, remote.recharge) : local.recharge || remote.recharge
@@ -75,6 +92,8 @@ export function mergeProgress(base: Progress, local: Progress, remote: Progress)
 
   return {
     ...remote, days, settings, hearts,
+    course: edited(base.course, local.course, remote.course),
+    welcomed: local.welcomed || remote.welcomed,
     name: edited(base.name, local.name, remote.name),
     avatar: edited(base.avatar, local.avatar, remote.avatar),
     xp: total(base.xp, local.xp, remote.xp),
@@ -86,12 +105,8 @@ export function mergeProgress(base: Progress, local: Progress, remote: Progress)
     best: Math.max(local.best, remote.best, streak),
     week: local.week > remote.week ? local.week : remote.week,
     league: local.week > remote.week ? local.league : remote.league,
-    review: { ...remote.review, ...Object.fromEntries(reviewed) },
-    done: ids(base.done, local.done, remote.done),
-    mastered: ids(base.mastered, local.mastered, remote.mastered),
-    chests: ids(base.chests, local.chests, remote.chests),
+    courses: Object.fromEntries(courses.map(id =>
+      [id, mergeCourse(courseOf(base, id), courseOf(local, id), courseOf(remote, id))])),
     badges: ids(base.badges, local.badges, remote.badges),
-    mistakes: ids(base.mistakes, local.mistakes, remote.mistakes),
-    favorites: ids(base.favorites, local.favorites, remote.favorites),
   }
 }

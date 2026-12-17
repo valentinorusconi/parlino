@@ -3,14 +3,17 @@ import { api, ApiError, readAccount, withSession } from './api'
 import { mergeProgress } from './merge'
 import { createStorage, type Account, type Profile, type Remote } from './storage'
 
-const local = 'Auf diesem Gerät gespeichert'
-const temporary = 'Nur in diesem Tab gespeichert'
-const synced = 'Synchronisiert'
-const expired = 'Sitzung beendet. Bitte erneut anmelden.'
-const busy = 'Bitte warte, bis der aktuelle Vorgang abgeschlossen ist.'
+/** Keys of the `status` messages. */
+export type Status = 'local' | 'temporary' | 'synced' | 'syncing' | 'pending' | 'pendingTemporary'
+  | 'offline' | 'expired' | 'failed'
+const local: Status = 'local'
+const temporary: Status = 'temporary'
+const synced: Status = 'synced'
+const expired: Status = 'expired'
+const busy = 'busy'
 
 function reconcile(account: Account, remote: Remote) {
-  if (remote.revision < account.revision) throw new Error('Veralteter Serverstand.')
+  if (remote.revision < account.revision) throw new Error('stale')
   let next = account.p
   if (next === account.base) next = remote.p
   else if (remote.revision > account.revision) {
@@ -22,7 +25,7 @@ function reconcile(account: Account, remote: Remote) {
     } else {
       const merged = mergeProgress(refresh(account.base), refresh(next), refresh(remote.p))
       const valid = parseProgress(merged)
-      if (!valid) throw new Error('Die Lernstände konnten nicht zusammengeführt werden.')
+      if (!valid) throw new Error('merge')
       next = valid
     }
   }
@@ -37,8 +40,11 @@ function reconcile(account: Account, remote: Remote) {
 export function createLearner() {
   const storage = createStorage()
   const listeners = new Set<() => void>()
-  let profile = storage.guest()
-  let status = storage.guestTemporary ? temporary : local
+  // A signed-in device opens its saved copy of the account at once, also offline;
+  // the first sync confirms the session.
+  const cached = storage.account()
+  let profile: Profile = cached ?? storage.guest()
+  let status: Status = cached ? cached.p === cached.base ? 'syncing' : 'pending' : storage.guestTemporary ? temporary : local
   let changing = false
   let probe = 0
   let saving: Promise<void> | undefined
@@ -62,18 +68,26 @@ export function createLearner() {
   const login = (u: string, p: string) => authenticate('login', u, p)
   const register = (u: string, p: string) => authenticate('register', u, p)
   function snapshot() {
-    return { p: profile.p, username: profile.username, ready: !changing, status, ...actions, login, register, retry }
+    return {
+      p: profile.p, username: profile.username, ready: !changing, status, ...actions, login, register, retry,
+      changePassword, deleteAccount,
+    }
   }
   let view = snapshot()
-  function publish(message = status) {
+  function publish(message: Status = status) {
     status = message
     view = snapshot()
     listeners.forEach(listener => listener())
   }
-  function select(next: Profile, message: string) {
+  function select(next: Profile, message: Status) {
     profile = next
     actions = bind(next)
     publish(message)
+  }
+  /** The session ended elsewhere. Unsent changes stay queued for the next sign-in. */
+  function expire() {
+    storage.remember(null)
+    select(storage.guest(), expired)
   }
 
   function open(remote: Remote, guest?: Progress) {
@@ -86,6 +100,7 @@ export function createLearner() {
     }
     const saved = storage.save(account)
     if (guest && saved) storage.clearGuest()
+    storage.remember(account.username)
     select(account, account.p === account.base ? synced : saved ? local : temporary)
     return account
   }
@@ -98,7 +113,7 @@ export function createLearner() {
     let account: Account
     try {
       const remote = await withSession(() => readAccount(`/api/${mode}`, { username: username.trim(), password }))
-      if (!remote) throw new Error('Anmeldung fehlgeschlagen.')
+      if (!remote) throw new Error('login')
       storage.pull(profile)
       account = open(remote, mode === 'register' ? profile.p : undefined)
     } finally {
@@ -111,9 +126,9 @@ export function createLearner() {
 
   function pending(account: Account) {
     storage.pull(account)
-    if (account.p === account.base) return publish('Verbindung zum Server unterbrochen')
+    if (account.p === account.base) return publish('offline')
     const saved = storage.save(account)
-    publish(`${saved ? local : temporary} · Synchronisierung ausstehend`)
+    publish(saved ? 'pending' : 'pendingTemporary')
   }
 
   async function logout(target: Profile) {
@@ -131,10 +146,13 @@ export function createLearner() {
         const remote = await readAccount()
         if (remote?.username === target.username) {
           storage.pull(target)
-          if (target.p !== target.base) throw new Error('Bitte synchronisiere zuerst deinen Lernstand.')
+          if (target.p !== target.base) throw new Error('unsynced')
           const result = await api<{ ok: boolean }>('/api/logout', {})
-          if (!result?.ok) throw new Error('Abmeldung fehlgeschlagen.')
+          if (!result?.ok) throw new Error('logout')
         }
+        // Everything is uploaded: remove the account's copy from this device.
+        if (target.p === target.base) storage.forget(target)
+        else storage.remember(null)
         select(storage.guest(), storage.guestTemporary ? temporary : local)
       })
     } catch (error) {
@@ -150,7 +168,7 @@ export function createLearner() {
     for (let attempt = 0; ; attempt++) {
       const remote = await readAccount()
       if (account !== profile) return
-      if (remote?.username !== account.username) return select(storage.guest(), expired)
+      if (remote?.username !== account.username) return expire()
       storage.pull(account)
       reconcile(account, remote)
       requested = false
@@ -158,11 +176,11 @@ export function createLearner() {
       const { p: progress, revision } = account
       account.sent = progress
       storage.save(account)
-      publish('Wird synchronisiert …')
+      publish('syncing')
       try {
         const result = await api<{ revision: number }>('/api/progress', { progress, revision }, 'PUT')
         if (!Number.isSafeInteger(result?.revision) || result.revision <= revision) {
-          throw new Error('Die Speicherung konnte nicht bestätigt werden.')
+          throw new Error('unconfirmed')
         }
         storage.pull(account)
         if (account.revision === revision) {
@@ -194,7 +212,7 @@ export function createLearner() {
           if (account.p !== account.base) requested = true
         } catch (error) {
           if (account !== profile) return
-          if (error instanceof ApiError && error.status === 401) return select(storage.guest(), expired)
+          if (error instanceof ApiError && error.status === 401) return expire()
           pending(account)
         }
       } while (requested && profile === account)
@@ -214,7 +232,7 @@ export function createLearner() {
       try {
         account = open(remote)
       } catch {
-        return publish('Der Lernstand konnte nicht geladen werden. Bitte erneut versuchen.')
+        return publish('failed')
       }
       if (account.p === account.base) return
     }
@@ -223,6 +241,38 @@ export function createLearner() {
     await saving
   }
   function retry() { void sync() }
+
+  async function changePassword(current: string, password: string) {
+    if (profile.username === null) throw new Error('account')
+    await withSession(() => api<{ ok: boolean }>('/api/password', { current, password }))
+  }
+
+  /** Delete the account on the server. The learning progress stays on this device as the guest profile. */
+  async function deleteAccount(password: string) {
+    const target = profile
+    if (target.username === null) throw new Error('account')
+    if (changing) throw new Error(busy)
+    changing = true
+    publish()
+    try {
+      await saving
+      await withSession(async () => {
+        const result = await api<{ ok: boolean }>('/api/delete', { password })
+        if (!result?.ok) throw new Error('request')
+      })
+      storage.pull(target)
+      // The account's progress replaces any older guest profile on this device.
+      const kept = target.p
+      storage.forget(target)
+      const guest = storage.guest()
+      guest.p = kept
+      storage.save(guest)
+      select(guest, storage.guestTemporary ? temporary : local)
+    } finally {
+      changing = false
+      publish()
+    }
+  }
   function tick() {
     actions.update(refresh)
     // Daily counters can change at midnight without a persisted field changing.

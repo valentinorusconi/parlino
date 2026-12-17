@@ -1,35 +1,30 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, Keyboard, Lightbulb, Mic, Turtle, Volume2, X } from 'lucide-react'
+import { Check, Flag, Keyboard, Lightbulb, Mic, Turtle, Volume2, X } from 'lucide-react'
 import { Art } from './Art'
 import { speak, stopSpeech } from './audio'
 import type { Pair } from './course/types'
-import { answer, chime, grade, shuffle, tokens, type Task } from './study'
+import type { Messages } from './i18n'
+import { letters, locales, type Language } from './lang'
+import { answer, chime, grade, lexicon, shuffle, tokens, type Task, type Verdict } from './study'
 import { useApp, Voice } from './ui'
 
-const headings = {
-  choice: 'Wähle die richtige Übersetzung', bank: 'Schreibe auf Italienisch',
-  type: 'Schreibe auf Italienisch', gap: 'Fülle die Lücke aus',
-  match: 'Finde die passenden Paare', speak: 'Sprich den Satz nach',
-  listen: 'Was hörst du?', image: 'Wie heißt das auf Italienisch?',
-  story: 'Lies die Geschichte', dialogue: 'Ergänze das Gespräch',
-}
-
 function Transcript({ pairs, help }: { pairs: Pair[]; help: boolean }) {
+  const { course } = useApp()
   const [shown, setShown] = useState<number[]>([])
   return <div className="transcript">{pairs.map((pair, i) =>
     <div key={i} className="row">
-      <Voice text={pair.it}/>
+      <Voice text={pair.phrase}/>
       <button disabled={!help} onClick={() => setShown(shown.includes(i) ? shown.filter(n => n !== i) : [...shown, i])}>
-        <span lang="it">{pair.it}</span>{shown.includes(i) && <p className="sub">{pair.de}</p>}
+        <span lang={course.to}>{pair.phrase}</span>{shown.includes(i) && <p className="sub">{pair.meaning}</p>}
       </button>
     </div>
   )}</div>
 }
 
 function Match({ pairs, disabled, onPair }: { pairs: Pair[]; disabled: boolean; onPair: (finished: boolean, wrong: boolean) => void }) {
-  const { p } = useApp()
-  const [order] = useState(() => ({ it: shuffle(pairs), de: shuffle(pairs) }))
-  const [pick, setPick] = useState<{ item: Pair; lang: keyof Pair }>()
+  const { p, course } = useApp()
+  const [order] = useState(() => ({ phrase: shuffle(pairs), meaning: shuffle(pairs) }))
+  const [pick, setPick] = useState<{ item: Pair; side: keyof Pair }>()
   const [hits, setHits] = useState<Pair[]>([])
   const [miss, setMiss] = useState<Pair>()
   useEffect(() => {
@@ -37,11 +32,11 @@ function Match({ pairs, disabled, onPair }: { pairs: Pair[]; disabled: boolean; 
     const id = setTimeout(() => { setMiss(undefined); setPick(undefined) }, 480)
     return () => clearTimeout(id)
   }, [miss])
-  function select(item: Pair, lang: keyof Pair) {
+  function select(item: Pair, side: keyof Pair) {
     if (miss) return
-    if (lang === 'it' && p.settings.autoSpeak) speak(item.it)
-    if (!pick || lang === pick.lang) {
-      setPick(pick?.item === item ? undefined : { item, lang })
+    if (side === 'phrase' && p.settings.autoSpeak) speak(item.phrase)
+    if (!pick || side === pick.side) {
+      setPick(pick?.item === item ? undefined : { item, side })
     } else if (item === pick.item) {
       setHits([...hits, item])
       setPick(undefined)
@@ -53,13 +48,13 @@ function Match({ pairs, disabled, onPair }: { pairs: Pair[]; disabled: boolean; 
       onPair(false, true)
     }
   }
-  return <div className="pair-game">{(['it', 'de'] as const).map(lang => <div key={lang}>
-    {order[lang].map((item, i) => {
-      const chosen = item === pick?.item && lang === pick.lang
-      return <button key={i} lang={lang} disabled={disabled || hits.includes(item)}
-        aria-pressed={chosen} onClick={() => select(item, lang)}
-        className={`answer-option ${hits.includes(item) ? 'matched' : miss && (chosen || item === miss && lang !== pick?.lang) ? 'mismatch' : ''}`}>
-        {item[lang]}
+  return <div className="pair-game">{(['phrase', 'meaning'] as const).map(side => <div key={side}>
+    {order[side].map((item, i) => {
+      const chosen = item === pick?.item && side === pick.side
+      return <button key={i} lang={side === 'phrase' ? course.to : course.from} disabled={disabled || hits.includes(item)}
+        aria-pressed={chosen} onClick={() => select(item, side)}
+        className={`answer-option ${hits.includes(item) ? 'matched' : miss && (chosen || item === miss && side !== pick?.side) ? 'mismatch' : ''}`}>
+        {item[side]}
       </button>
     })}
   </div>)}</div>
@@ -70,7 +65,7 @@ type Recognition = {
   onresult: (e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void
   onerror: () => void; onend: () => void
 }
-function Speaking({ change, fallback }: { change: (s: string) => void; fallback: () => void }) {
+function Speaking({ lang, t, change, fallback }: { lang: Language; t: Messages; change: (s: string) => void; fallback: () => void }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const listener = useRef<Recognition | null>(null)
@@ -87,7 +82,7 @@ function Speaking({ change, fallback }: { change: (s: string) => void; fallback:
     try {
       const rec = new Engine()
       listener.current = rec
-      rec.lang = 'it-IT'
+      rec.lang = locales[lang]
       rec.onresult = e => { if (listener.current === rec) change(e.results[0][0].transcript) }
       rec.onerror = () => { if (listener.current === rec) { setError(true); setBusy(false) } }
       rec.onend = () => { if (listener.current === rec) setBusy(false) }
@@ -97,17 +92,21 @@ function Speaking({ change, fallback }: { change: (s: string) => void; fallback:
     } catch { fallback() }
   }
   return <div className="group center">
-    <button className="secondary" disabled={busy} onClick={listen}><Mic/>{busy ? 'Ich höre zu …' : 'Zum Sprechen tippen'}</button>
-    {error && <p role="status">Keine Sprache erkannt. Prüfe den Mikrofonzugriff oder tippe deine Antwort.</p>}
-    <button className="link" onClick={fallback}>Ich kann gerade nicht sprechen</button>
+    <button className="secondary" disabled={busy} onClick={listen}><Mic/>{busy ? t.exercise.listening : t.exercise.tapToSpeak}</button>
+    {error && <p role="status">{t.exercise.noSpeech}</p>}
+    <button className="link" onClick={fallback}>{t.exercise.cantSpeak}</button>
   </div>
 }
 
-type Verdict = ReturnType<typeof grade>
-export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
-  task: Task; hard: boolean; verdict: Verdict | null; onGrade: (v: Verdict) => void; onNext: () => void; repeat: boolean
+/** Pino reacts to the answer: cheering, thinking about a small slip, or encouraging after a mistake. */
+const reaction = (verdict: Verdict | null) => verdict === null ? '/pino.webp' :
+  verdict === 'right' ? '/pino-happy.webp' : verdict === 'wrong' ? '/pino-oops.webp' : '/pino-think.webp'
+
+export function Question({ task: e, hard, verdict, onGrade, onNext, onReport, repeat }: {
+  task: Task; hard: boolean; verdict: Verdict | null; onGrade: (v: Verdict, answer: string) => void
+  onNext: () => void; onReport: () => void; repeat: boolean
 }) {
-  const { p } = useApp()
+  const { p, course, t } = useApp()
   const k = e.kind
   const solution = answer(e)
   const [choices] = useState(() => shuffle([solution, ...e.distractors ?? []]))
@@ -121,18 +120,20 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
   const [pairMiss, setPairMiss] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
   const isStory = k === 'story' || k === 'dialogue'
-  const promptItalian = k === 'choice' || k === 'speak' && !typing
+  // Without a microphone, a speaking exercise becomes typing the sentence shown.
+  const promptInTarget = k === 'choice' || k === 'speak'
   const choosing = isStory || k === 'choice' || k === 'gap' || k === 'image'
   const usingBank = !typing && (k === 'bank' || k === 'listen')
   const reply = usingBank ? selected.map(i => chips[i]).join(' ') : value
   const checked = verdict !== null
   const right = checked && verdict !== 'wrong'
   const canCheck = reply.trim().length > 0 && !checked
+  const check = () => onGrade(grade(e, reply, course.to, typing || k === 'speak', lexicon(course)), reply)
 
   useEffect(() => {
     const failed = () => setShowText(true)
     window.addEventListener('parlino:speech-error', failed)
-    if (p.settings.autoSpeak && ['choice', 'listen', 'speak'].includes(k)) speak(e.it)
+    if (p.settings.autoSpeak && ['choice', 'listen', 'speak'].includes(k)) speak(e.phrase)
     return () => { window.removeEventListener('parlino:speech-error', failed); stopSpeech() }
   }, [e, k, p.settings.autoSpeak])
   useEffect(() => {
@@ -150,58 +151,61 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
       if (checked || canCheck) {
         event.preventDefault()
         if (checked) onNext()
-        else onGrade(grade(e, reply))
+        else check()
       }
     }
     window.addEventListener('keydown', keys)
     return () => window.removeEventListener('keydown', keys)
   })
-  const correctText = k === 'match' ? 'Alle Paare gefunden' :
-    isStory ? solution : k === 'choice' ? e.de : `${e.it} · ${e.de}`
+  const correctText = k === 'match' ? t.exercise.allPairs :
+    isStory ? solution : k === 'choice' ? e.meaning : `${e.phrase} · ${e.meaning}`
+  const verdictText = verdict === 'accent' ? t.exercise.accent : verdict === 'typo' ? t.exercise.typo :
+    right ? t.exercise.right : k === 'match' ? t.exercise.pairsAgain : t.exercise.solution
   return <>
     <section className="question">
-      {repeat && <p className="repeat">Noch einmal</p>}
-      <h1>{headings[k === 'speak' && typing ? 'type' : k]}</h1>
+      {repeat && <p className="repeat">{t.lesson.again}</p>}
+      <h1>{t.exercise.heading[k === 'speak' && typing ? 'copy' : k](course.to)}</h1>
       <div className="challenge">
         {k === 'listen' ? <div className="hear">
-          <img alt="" src="/listen.webp"/>
-          <button className="hear-btn" aria-label="Anhören" onClick={() => speak(e.it)}><Volume2 size={38}/></button>
-          <button className="hear-btn slow" aria-label="Langsam anhören" onClick={() => speak(e.it, true)}><Turtle size={29}/></button>
+          <img alt="" src={checked ? reaction(verdict) : '/listen.webp'}/>
+          <button className="hear-btn" aria-label={t.common.listen} onClick={() => speak(e.phrase)}><Volume2 size={38}/></button>
+          <button className="hear-btn slow" aria-label={t.common.slow} onClick={() => speak(e.phrase, true)}><Turtle size={29}/></button>
         </div> : k === 'match' ? null : k === 'image' && e.image ?
-          <div className="picture" role="img" aria-label={e.de}><Art name={e.image} size={118}/></div>
+          <div className="picture" role="img" aria-label={e.meaning}><Art name={e.image} size={118}/></div>
           : isStory ? <><Transcript pairs={e.pairs ?? []} help={!hard}/><h3>{e.prompt}</h3></>
           : <div className="prompt">
-            <img alt="Pino" src="/pino.webp"/>
-            <div>{(k === 'choice' || k === 'speak') && <Voice text={e.it}/>}
-              <span lang={k === 'gap' || promptItalian ? 'it' : 'de'}>{k === 'gap' ? e.prompt : promptItalian ? e.it : e.de}</span>
+            <img alt="Pino" src={reaction(verdict)} className={checked ? 'react' : ''}/>
+            <div>{(k === 'choice' || k === 'speak') && <Voice text={e.phrase}/>}
+              <span lang={k === 'gap' || promptInTarget ? course.to : course.from}>{k === 'gap' ? e.prompt : promptInTarget ? e.phrase : e.meaning}</span>
             </div>
           </div>}
-        {k === 'listen' && (showText || checked) && <p className="center" lang="it">{e.it}</p>}
-        {k === 'listen' && !showText && !checked && <button className="link" onClick={() => setShowText(true)}>Ich kann gerade nicht hören</button>}
+        {k === 'listen' && (showText || checked) && <p className="center" lang={course.to}>{e.phrase}</p>}
+        {k === 'listen' && !showText && !checked && <button className="link" onClick={() => setShowText(true)}>{t.exercise.cantListen}</button>}
         {choosing && <div className="choices">{choices.map((choice, i) =>
           <button key={i} className={`answer-option ${checked && choice === solution ? 'correct' : checked && choice === value ? 'mismatch' : ''}`}
-            disabled={checked} aria-pressed={value === choice} onClick={() => setValue(choice)}>
+            disabled={checked} aria-pressed={value === choice} onClick={() => setValue(choice)}
+            lang={k === 'choice' || k === 'story' ? course.from : course.to}>
             <kbd>{i + 1}</kbd><span>{choice}</span>
           </button>)}</div>}
         {k === 'match' && <Match pairs={e.pairs!} disabled={checked} onPair={(finished, wrong) => {
           if (wrong) setPairMiss(true)
-          if (finished) onGrade(pairMiss ? 'wrong' : 'right')
+          if (finished) onGrade(pairMiss ? 'wrong' : 'right', '')
         }}/>}
         {k === 'speak' && !typing && <>
-          {value && <p className="center" aria-live="polite">Erkannt: <b>{value}</b></p>}
-          {!checked && <Speaking change={setValue} fallback={() => { setValue(''); setTyping(true) }}/>}
+          {value && <p className="center" aria-live="polite">{t.exercise.heard} <b lang={course.to}>{value}</b></p>}
+          {!checked && <Speaking lang={course.to} t={t} change={setValue} fallback={() => { setValue(''); setTyping(true) }}/>}
         </>}
         {usingBank && <>
-          <div className="chip-line" aria-label="Deine Antwort">
-            {selected.map(i => <button key={i} className="chip" disabled={checked} onClick={() => setSelected(selected.filter(n => n !== i))}>{chips[i]}</button>)}
+          <div className="chip-line" aria-label={t.exercise.yourAnswer}>
+            {selected.map(i => <button key={i} className="chip" lang={course.to} disabled={checked} onClick={() => setSelected(selected.filter(n => n !== i))}>{chips[i]}</button>)}
           </div>
-          <div className="bank">{chips.map((word, i) => <button key={i} className={`chip ${selected.includes(i) ? 'picked' : ''}`}
+          <div className="bank">{chips.map((word, i) => <button key={i} lang={course.to} className={`chip ${selected.includes(i) ? 'picked' : ''}`}
             disabled={checked || selected.includes(i)} onClick={() => setSelected([...selected, i])}>{word}</button>)}</div>
         </>}
         {typing && <div className="write">
-          <textarea ref={input} className="writing" lang="it" aria-label="Antwort auf Italienisch" placeholder="Auf Italienisch schreiben …"
+          <textarea ref={input} className="writing" lang={course.to} aria-label={t.exercise.answerIn(course.to)} placeholder={t.exercise.writeIn(course.to)}
             spellCheck={false} autoCorrect="off" autoCapitalize="off" readOnly={checked} value={value} autoFocus onChange={event => setValue(event.target.value)}/>
-          {!checked && <div>{['à','è','é','ì','ò','ù','’'].map(mark =>
+          {!checked && letters[course.to].length > 0 && <div>{letters[course.to].map(mark =>
             <button key={mark} className="chip" onClick={() => {
               const node = input.current!
               node.setRangeText(mark, node.selectionStart, node.selectionEnd, 'end')
@@ -210,7 +214,7 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
             }}>{mark}</button>)}</div>}
         </div>}
         {!checked && (k === 'listen' || k === 'bank') &&
-          <button className="link use-keys" onClick={() => setTyping(!typing)}><Keyboard size={21}/>{typing ? 'Wortbank verwenden' : 'Tastatur verwenden'}</button>}
+          <button className="link use-keys" onClick={() => setTyping(!typing)}><Keyboard size={21}/>{typing ? t.exercise.useBank : t.exercise.useKeyboard}</button>}
         {hint && !checked && <p className="hint">{e.tip}</p>}
       </div>
     </section>
@@ -219,14 +223,17 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
         {checked ? <div className="feedback">
           <div className="verdict-mark">{right ? <Check strokeWidth={4}/> : <X strokeWidth={4}/>}</div>
           <div role="status">
-            <h2>{verdict === 'accent' ? 'Achte auf die Akzente' : right ? 'Sehr gut!' : k === 'match' ? 'Übe die Paare noch einmal.' : 'Richtige Lösung:'}</h2>
-            <p>{correctText}{['gap','type','bank','image'].includes(k) && <Voice text={e.it}/>}</p>
-            {!hard && <button onClick={() => setExplain(!explain)}>{explain ? 'Erklärung ausblenden' : 'Antwort erklären'}</button>}
+            <h2>{verdictText}</h2>
+            <p>{correctText}{['gap', 'type', 'bank', 'image'].includes(k) && <Voice text={e.phrase}/>}</p>
+            <div className="row feedback-tools">
+              {!hard && <button onClick={() => setExplain(!explain)}>{explain ? t.exercise.hideWhy : t.exercise.why}</button>}
+              <button className="report" onClick={onReport}><Flag size={17}/>{t.exercise.report}</button>
+            </div>
             {explain && <p className="why">{e.tip}</p>}
           </div>
-        </div> : <div>{!hard && k !== 'match' && <button className="link use-keys" onClick={() => setHint(!hint)}><Lightbulb size={21}/>{hint ? 'Ausblenden' : 'Tipp'}</button>}</div>}
+        </div> : <div>{!hard && k !== 'match' && <button className="link use-keys" onClick={() => setHint(!hint)}><Lightbulb size={21}/>{hint ? t.exercise.hideTip : t.exercise.tip}</button>}</div>}
         <button disabled={!checked && !canCheck} className="primary check-btn"
-          onClick={checked ? onNext : () => onGrade(grade(e, reply))}>{checked ? 'Weiter' : 'Prüfen'}</button>
+          onClick={checked ? onNext : check}>{checked ? t.common.next : t.exercise.check}</button>
       </div>
     </footer>
   </>

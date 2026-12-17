@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Language } from './lang'
 
 const star = 'M30 4 Q32 0 34 4 L42 20 L59 22 Q64 23 60 27 L48 39 L51 56 Q52 61 47 59 L32 51 L17 59 Q12 61 13 56 L16 39 L4 27 Q0 23 5 22 L22 20Z'
 
@@ -58,6 +59,31 @@ const icons = {
     <rect x="2" y="10" width="60" height="45" rx="10" fill="#eee"/>
     <path fill="#08b875" d="M22 10v45H12Q2 55 2 45V20q0-10 10-10Z"/>
     <path fill="#ff484c" d="M42 10v45h10q10 0 10-10V20q0-10-10-10Z"/>
+    <path fill="#101934" opacity=".09" d="M2 39q0 9 10 9h40q10 0 10-9v6q0 10-10 10H12Q2 55 2 45Z"/>
+  </>,
+  flagDe: <>
+    <path fill="#2f2b2b" d="M2 25v-5q0-10 10-10h40q10 0 10 10v5Z"/>
+    <path fill="#ec3a3f" d="M2 25h60v15H2Z"/>
+    <path fill="#ffcc1d" d="M2 40h60v5q0 10-10 10H12Q2 55 2 45Z"/>
+    <path fill="#101934" opacity=".09" d="M2 39q0 9 10 9h40q10 0 10-9v6q0 10-10 10H12Q2 55 2 45Z"/>
+  </>,
+  flagUs: <>
+    <clipPath id="parlino-flag-us"><rect x="2" y="10" width="60" height="45" rx="10"/></clipPath>
+    <g clipPath="url(#parlino-flag-us)">
+      <rect x="2" y="10" width="60" height="45" fill="#f4f4f4"/>
+      {[10, 22.9, 35.7, 48.6].map(y => <rect key={y} x="2" y={y} width="60" height="6.4" fill="#ef4048"/>)}
+      <rect x="2" y="10" width="28" height="25.7" fill="#2b4ea2"/>
+      {[[9, 16], [16, 16], [23, 16], [12.5, 22], [19.5, 22], [9, 28], [16, 28], [23, 28]].map(([cx, cy]) =>
+        <circle key={`${cx},${cy}`} cx={cx} cy={cy} r="2" fill="white"/>)}
+      <path fill="#101934" opacity=".09" d="M2 48h60v7H2Z"/>
+    </g>
+  </>,
+  flagMx: <>
+    <rect x="2" y="10" width="60" height="45" rx="10" fill="#eee"/>
+    <path fill="#0b8c4c" d="M22 10v45H12Q2 55 2 45V20q0-10 10-10Z"/>
+    <path fill="#e3343a" d="M42 10v45h10q10 0 10-10V20q0-10-10-10Z"/>
+    <path d="M25 37q7 7 14 0" stroke="#3d9a47" strokeWidth="2.5" fill="none"/>
+    <ellipse cx="32" cy="31" rx="5" ry="6" fill="#a8652d"/><circle cx="34" cy="26.5" r="2.6" fill="#8b4f22"/>
     <path fill="#101934" opacity=".09" d="M2 39q0 9 10 9h40q10 0 10-9v6q0 10-10 10H12Q2 55 2 45Z"/>
   </>,
   heart: <>
@@ -193,6 +219,8 @@ const icons = {
 } satisfies Record<string, ReactNode>
 
 export type ArtName = keyof typeof icons
+/** The flag shown for the language being learned. */
+export const flags: Record<Language, ArtName> = { de: 'flagDe', en: 'flagUs', es: 'flagMx', it: 'flag' }
 export function Art({ name, size = 32, className }: { name: ArtName; size?: number; className?: string }) {
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64" className={className}
     strokeLinecap="round" strokeLinejoin="round">{icons[name]}</svg>

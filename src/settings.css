@@ -7,7 +7,7 @@
 .avatars button[aria-pressed=true] { border-color: var(--brand); }
 input[role=switch] {
   appearance: none; width: 46px; height: 26px; padding: 3px; border-radius: 20px; cursor: pointer;
-  margin: 3px 0; background: #b4bec6; flex-shrink: 0;
+  margin: 3px 0; background: var(--toggle); flex-shrink: 0;
 }
 input[role=switch]::before { content: ''; display: block; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform .15s; }
 input[role=switch]:checked { background: var(--mint); }
