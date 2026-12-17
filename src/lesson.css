@@ -61,10 +61,13 @@
 .check-btn { min-width: 164px; min-height: 52px; }
 .lesson-bottom.yes { border-color: transparent; color: #0c734a; background: #dcf9e9; --mark: #17b378; }
 .lesson-bottom.no { border-color: transparent; color: #bd293d; background: #ffe5e7; --mark: #fa4b60; }
-.lesson-bottom.yes .primary, .lesson-bottom.no .primary { background: var(--mark); box-shadow: 0 4px color-mix(in srgb,var(--mark) 82%,#111); }
+.lesson-bottom:is(.yes,.no) button.primary { background: var(--mark); color: white; box-shadow: 0 4px color-mix(in srgb,var(--mark) 82%,#111); }
+.lesson-bottom.yes button.primary { --mark: #088450; }
+.lesson-bottom.no button.primary { --mark: #d23048; }
 .feedback { display: flex; gap: 16px; align-items: flex-start; overflow-wrap: anywhere; }
 .feedback p { margin-top: 4px; }
-.feedback button { margin-top: 6px; text-decoration: underline; font-weight: 850; }
+.feedback .voice { vertical-align: middle; margin: -7px 0; color: inherit; }
+.feedback button:not(.voice) { margin-top: 6px; text-decoration: underline; font-weight: 850; }
 .feedback .why { max-height: 18vh; overflow-y: auto; }
 .verdict-mark { color: var(--mark); border-radius: 50%; background: white; padding: 15px; }
 .mini-pino { width: 115px; margin: 0 auto; }
@@ -76,8 +79,19 @@
 .scoreboard > div { flex: 1; border-radius: 16px; padding: 4px; background: #ffb71b; }
 .scoreboard > div:nth-child(2) { background: var(--mint); }
 .scoreboard > div:nth-child(3) { background: var(--sky); }
-.scoreboard span { color: white; font-size: 14px; font-weight: 900; }
+.scoreboard span { color: #3c2905; font-size: 14px; font-weight: 900; }
+.scoreboard > div:nth-child(2) span { color: #032f24; }
+.scoreboard > div:nth-child(3) span { color: #002d47; }
 .scoreboard b { display: flex; gap: 5px; align-items: center; justify-content: center; background: white; border-radius: 12px; min-height: 52px; margin-top: 4px; font-size: 18px; }
+@media(min-width: 621px) and (max-height: 790px) {
+  .lesson-top { margin-top: 13px; }
+  .question { padding: 18px 0; }
+  .question h1 { margin-bottom: 18px; }
+  .challenge { gap: 14px; }
+  .lesson-bottom > div { padding: 15px 0 18px; min-height: 92px; }
+  .chip-line { min-height: 72px; }
+  .hear img,.prompt img { width: 91px; }
+}
 @media(max-width: 620px) {
   .lesson-top { margin-top: 12px; gap: 10px; padding-right: 6px; }
   .lesson-top .row { font-size: 17px; }

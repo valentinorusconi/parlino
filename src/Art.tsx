@@ -127,6 +127,61 @@ const icons = {
     <path stroke="#ffc8da" strokeWidth="4" d="M25 11q2-4 6-4"/>
     <path fill="#92edce" d="M34 20q6-6 13 0Z"/>
   </g>,
+  coffee: <>
+    <path d="M22 16c-6-6 6-6 0-12m11 12c-6-6 6-6 0-12" fill="none" stroke="#b5cbd2" strokeWidth="4"/>
+    <ellipse cx="32" cy="53" rx="30" ry="7" fill="#1c9f97"/>
+    <ellipse cx="32" cy="50" rx="30" ry="7" fill="#7fe3ce"/>
+    <path d="M46 28c17-6 17 15-1 14" fill="none" stroke="#ee7a28" strokeWidth="6"/>
+    <path d="M8 25h42v7q0 21-21 21T8 32Z" fill="#ff9535"/>
+    <path d="M8 25h35v7q0 16-18 16T8 25Z" fill="#ffba4f"/>
+    <ellipse cx="29" cy="25" rx="21" ry="7" fill="#ffdd91"/>
+    <ellipse cx="29" cy="25" rx="17" ry="4.5" fill="#703e29"/>
+    <path d="M18 24q4-2 10-1" stroke="#c18452" strokeWidth="2"/>
+    <path d="M15 35q1 6 6 8" fill="none" stroke="#ffe5aa" strokeWidth="4"/>
+  </>,
+  water: <>
+    <path d="M10 8q0-3 4-3h36q4 0 4 3l-6 46q-1 6-6 6H22q-5 0-6-6Z" fill="#93dbee"/>
+    <path d="M13 9h38l-6 44q0 3-4 3H23q-4 0-4-3Z" fill="#def8ff"/>
+    <path d="M15 23c10-6 21 7 34 0l-4 30q0 3-4 3H23q-4 0-4-3Z" fill="#3ab6ef"/>
+    <path d="M15 23c9-6 21 7 34 0-12 3-15 13-33 9Z" fill="#7ae4ff"/>
+    <path d="m20 15 4 32" stroke="white" strokeWidth="4" opacity=".8"/>
+    <circle cx="36" cy="34" r="3" fill="#b2f2ff"/><circle cx="39" cy="45" r="2" fill="#b2f2ff"/>
+  </>,
+  bread: <g transform="rotate(-14 32 32)">
+    <rect x="2" y="18" width="60" height="34" rx="17" fill="#c8732e"/>
+    <rect x="2" y="13" width="60" height="34" rx="17" fill="#ffae3f"/>
+    <path d="M6 33q-2-15 15-16h24q10 0 13 11c-8 11-41 17-52 5Z" fill="#ffd273"/>
+    {[17,31,45].map(x => <g key={x}>
+      <path d={`M${x} 15q8 2 8 14`} stroke="#ee8532" fill="none" strokeWidth="6"/>
+      <path d={`M${x} 15q7 3 7 12`} stroke="#fff3be" fill="none" strokeWidth="4"/>
+    </g>)}
+    <path d="m15 39 2 1m17-3 2-1m11 5 2-1" stroke="#de7d27" strokeWidth="2.5"/>
+  </g>,
+  apple: <>
+    <path d="M31 23Q30 9 42 5" stroke="#975031" strokeWidth="5" fill="none"/>
+    <path d="M32 15Q31 1 14 3q2 14 18 12Z" fill="#49b877"/>
+    <path d="M32 20C8 7-2 32 14 54q6 10 18 5 12 5 18-5C66 32 56 7 32 20Z" fill="#dd3847"/>
+    <path d="M32 20C8 7-2 32 14 54c17 5 32-18 30-37q-6 0-12 3Z" fill="#ff6163"/>
+    <path d="M15 34q0-7 7-9" fill="none" stroke="#ffc7ab" strokeWidth="5"/>
+  </>,
+  pizza: <g transform="rotate(25 32 32)">
+    <path d="M5 15Q32-2 59 15L35 60q-3 4-6 0Z" fill="#e07a2c"/>
+    <path d="M7 16Q32 0 57 16L32 57Z" fill="#ffd351"/>
+    <path d="M6 17Q32 0 58 17" fill="none" stroke="#b95623" strokeWidth="10"/>
+    <path d="M6 14Q32-2 58 14" fill="none" stroke="#ffa33c" strokeWidth="10"/>
+    <path d="M9 12q11-6 18-6" fill="none" stroke="#ffdf8d" strokeWidth="3"/>
+    <circle cx="23" cy="25" r="6" fill="#ed4936"/><circle cx="42" cy="21" r="5" fill="#ed4936"/>
+    <circle cx="34" cy="40" r="5" fill="#ed4936"/><path d="M34 32q1-7 8-5 0 7-8 5" fill="#439c52"/>
+  </g>,
+  train: <>
+    <path d="m20 48-9 12m33-12 9 12M15 57h34" stroke="#4b677b" strokeWidth="5"/>
+    <rect x="8" y="3" width="48" height="50" rx="13" fill="#167bbf"/>
+    <rect x="8" y="3" width="48" height="46" rx="13" fill="#28a8eb"/>
+    <path d="M26 10h12" stroke="#fff8bc" strokeWidth="5"/>
+    <rect x="13" y="16" width="38" height="17" rx="5" fill="#264c70"/>
+    <path d="m24 16-9 16h9l9-16m9 0-9 17h5l9-17" fill="#4b7797"/>
+    <circle cx="19" cy="41" r="4" fill="#fff5aa"/><circle cx="45" cy="41" r="4" fill="#fff5aa"/>
+  </>,
   book: <>
     <path d="M5 10q16-5 27 3 11-8 27-3v43q-16-5-27 4-11-9-27-4Z" fill="#2199d0" stroke="#2199d0" strokeWidth="5"/>
     <path d="M9 6q13-3 23 4 10-7 23-4v40q-13-3-23 5-10-8-23-5Z" fill="#fff4d5"/>

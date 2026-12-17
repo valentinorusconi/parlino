@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Apple, Check, Coffee, Croissant, GlassWater, Keyboard, Lightbulb, Mic, Pizza, TrainFront, Turtle, Volume2, X } from 'lucide-react'
+import { Check, Keyboard, Lightbulb, Mic, Turtle, Volume2, X } from 'lucide-react'
 import { Art } from './Art'
 import { speak, stopSpeech } from './audio'
-import type { Exercise, Pair } from './course/types'
+import type { Pair } from './course/types'
 import { answer, chime, grade, shuffle, tokens, type Task } from './study'
 import { useApp, Voice } from './ui'
 
@@ -14,15 +14,6 @@ const headings = {
   story: 'Lies die Geschichte', dialogue: 'Ergänze das Gespräch',
 }
 
-function Picture({ image }: { image: NonNullable<Exercise['image']> }) {
-  if (image === 'ice' || image === 'book' || image === 'home' || image === 'heart') return <Art name={image} size={110}/>
-  const [Icon, fill, stroke] = ({
-    coffee: [Coffee, '#ffdd94', '#a66327'], water: [GlassWater, '#b9f1ff', '#1aa3df'],
-    pizza: [Pizza, '#ffd65d', '#e15322'], bread: [Croissant, '#ffd577', '#d57b24'],
-    apple: [Apple, '#ff8677', '#ce342a'], train: [TrainFront, '#9fddff', '#2683c3'],
-  } as const)[image]
-  return <Icon size={105} strokeWidth={1.65} fill={fill} color={stroke}/>
-}
 function Transcript({ pairs, help }: { pairs: Pair[]; help: boolean }) {
   const [shown, setShown] = useState<number[]>([])
   return <div className="transcript">{pairs.map((pair, i) =>
@@ -130,6 +121,7 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
   const [pairMiss, setPairMiss] = useState(false)
   const input = useRef<HTMLTextAreaElement>(null)
   const isStory = k === 'story' || k === 'dialogue'
+  const promptItalian = k === 'choice' || k === 'speak' && !typing
   const choosing = isStory || k === 'choice' || k === 'gap' || k === 'image'
   const usingBank = !typing && (k === 'bank' || k === 'listen')
   const reply = usingBank ? selected.map(i => chips[i]).join(' ') : value
@@ -146,9 +138,15 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
   useEffect(() => {
     function keys(event: KeyboardEvent) {
       if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return
-      if (!checked && choosing && choices[Number(event.key) - 1]) setValue(choices[Number(event.key) - 1])
+      if (!checked && choosing && choices[Number(event.key) - 1]) {
+        setValue(choices[Number(event.key) - 1])
+        if (event.target instanceof HTMLButtonElement) event.target.blur()
+      }
       if (event.key !== 'Enter' || event.repeat) return
-      if (!checked && event.target instanceof HTMLButtonElement && event.target.matches(':focus-visible') && !event.target.classList.contains('check-btn')) return
+      // Let Enter activate focused controls (tip, audio, exit, explanation),
+      // but allow a learner to confirm a selected option without tabbing away.
+      if (event.target instanceof HTMLButtonElement &&
+        !event.target.matches('.check-btn, .choices [aria-pressed=true]')) return
       if (checked || canCheck) {
         event.preventDefault()
         if (checked) onNext()
@@ -159,22 +157,23 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
     return () => window.removeEventListener('keydown', keys)
   })
   const correctText = k === 'match' ? 'Alle Paare gefunden' :
-    isStory || k === 'gap' ? solution : k === 'choice' ? e.de : `${e.it} · ${e.de}`
+    isStory ? solution : k === 'choice' ? e.de : `${e.it} · ${e.de}`
   return <>
     <section className="question">
       {repeat && <p className="repeat">Noch einmal</p>}
-      <h1>{headings[k]}</h1>
+      <h1>{headings[k === 'speak' && typing ? 'type' : k]}</h1>
       <div className="challenge">
         {k === 'listen' ? <div className="hear">
           <img alt="" src="/listen.webp"/>
           <button className="hear-btn" aria-label="Anhören" onClick={() => speak(e.it)}><Volume2 size={38}/></button>
           <button className="hear-btn slow" aria-label="Langsam anhören" onClick={() => speak(e.it, true)}><Turtle size={29}/></button>
-        </div> : k === 'match' ? null : k === 'image' && e.image ? <div className="picture"><Picture image={e.image}/></div>
+        </div> : k === 'match' ? null : k === 'image' && e.image ?
+          <div className="picture" role="img" aria-label={e.de}><Art name={e.image} size={118}/></div>
           : isStory ? <><Transcript pairs={e.pairs ?? []} help={!hard}/><h3>{e.prompt}</h3></>
           : <div className="prompt">
             <img alt="Pino" src="/pino.webp"/>
             <div>{(k === 'choice' || k === 'speak') && <Voice text={e.it}/>}
-              <span lang={['choice', 'speak', 'gap'].includes(k) ? 'it' : 'de'}>{k === 'gap' ? e.prompt : k === 'choice' || k === 'speak' && !typing ? e.it : e.de}</span>
+              <span lang={k === 'gap' || promptItalian ? 'it' : 'de'}>{k === 'gap' ? e.prompt : promptItalian ? e.it : e.de}</span>
             </div>
           </div>}
         {k === 'listen' && (showText || checked) && <p className="center" lang="it">{e.it}</p>}
@@ -221,7 +220,7 @@ export function Question({ task: e, hard, verdict, onGrade, onNext, repeat }: {
           <div className="verdict-mark">{right ? <Check strokeWidth={4}/> : <X strokeWidth={4}/>}</div>
           <div role="status">
             <h2>{verdict === 'accent' ? 'Achte auf die Akzente' : right ? 'Sehr gut!' : k === 'match' ? 'Übe die Paare noch einmal.' : 'Richtige Lösung:'}</h2>
-            <p>{correctText}</p>
+            <p>{correctText}{['gap','type','bank','image'].includes(k) && <Voice text={e.it}/>}</p>
             {!hard && <button onClick={() => setExplain(!explain)}>{explain ? 'Erklärung ausblenden' : 'Antwort erklären'}</button>}
             {explain && <p className="why">{e.tip}</p>}
           </div>

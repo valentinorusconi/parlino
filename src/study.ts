@@ -55,7 +55,12 @@ export function advance(state: ReturnType<typeof initialRound>, correct: boolean
 let audio: AudioContext | undefined
 export function chime(sound: 'right' | 'wrong' | 'win' | 'pair') {
   if (!window.AudioContext) return
-  audio ??= new AudioContext()
+  try {
+    audio ??= new AudioContext()
+  } catch {
+    // A disabled audio device shouldn't prevent an answer from being graded.
+    return
+  }
   const ctx = audio
   if (ctx.state === 'suspended') void ctx.resume()
   const notes = { right: [660, 880], wrong: [294, 220], win: [523, 659, 784, 1047], pair: [740] }

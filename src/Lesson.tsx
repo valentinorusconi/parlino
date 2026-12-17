@@ -10,7 +10,7 @@ import './lesson.css'
 export function LessonView({ session, exit, finish }: {
   session: Session; exit: () => void; finish: (result: Result) => void
 }) {
-  const { p, update } = useApp()
+  const { p, update, go } = useApp()
   const [round, setRound] = useState(() => initialRound(session.exercises))
   const [verdict, setVerdict] = useState<ReturnType<typeof grade> | null>(null)
   const [quit, setQuit] = useState(false)
@@ -82,7 +82,7 @@ export function LessonView({ session, exit, finish }: {
       verdict={verdict} onGrade={check} onNext={next} repeat={round.missed.includes(task.key)}/>}
     {quit && !empty && <Modal title="Lektion verlassen?" close={() => setQuit(false)}>
       <img className="mini-pino" src="/heart.webp" alt=""/>
-      <p>Diese Runde wird nicht gespeichert. Deine bisherigen Lektionen bleiben erhalten.</p>
+      <p>Du erhältst für diese Runde keine XP. Fehler und verlorene Herzen bleiben gespeichert.</p>
       <button className="primary" onClick={() => setQuit(false)}>Weiterlernen</button>
       <button className="link" onClick={exit}>Lektion beenden</button>
     </Modal>}
@@ -90,7 +90,7 @@ export function LessonView({ session, exit, finish }: {
       <img className="mini-pino" src="/heart.webp" alt=""/>
       <p>Fülle deine Herzen auf und lerne weiter. Im Bereich „Üben“ kannst du kostenlos Herzen sammeln.</p>
       <button className="primary" disabled={p.gems < prices.refill} onClick={() => update(p => buy(p, 'refill'))}>Auffüllen · {prices.refill}<Art name="gem" size={22}/></button>
-      <button className="secondary" onClick={exit}>Runde verlassen</button>
+      <button className="secondary" onClick={() => go('ueben')}>Kostenlos üben</button>
     </Modal>}
   </main>
 }
