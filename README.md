@@ -4,6 +4,8 @@
 
 A free, open-source language-learning app with Pino the fox. Short lessons, everyday conversations and personal practice, in a web app you can install on your phone, use offline and host yourself. No account, API key or subscription is needed to learn.
 
+**Try it:** [app.parlino.valentinorusconi.com](https://app.parlino.valentinorusconi.com) · website: [parlino.valentinorusconi.com](https://parlino.valentinorusconi.com) (source in [`site/`](site/README.md))
+
 | Course | Interface | Variety |
 | --- | --- | --- |
 | Italian for German speakers (`de-it`) | Deutsch | Italian |

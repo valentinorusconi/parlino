@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="de-CH" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlino – Sprachen lernen mit Pino dem Fuchs</title>
+<meta name="description" content="Gratis und Open Source: fünf Anfängerkurse für Italienisch, Deutsch, Englisch und Spanisch, mit kurzen Lektionen, echten Gesprächen und Audio. Ohne Konto, auch offline.">
+<meta name="theme-color" content="#ff821b">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d4cK8YOe3Ndz/nuf0MZpeVNjioNpvkj+EqXEUnGV+Os='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://parlino.valentinorusconi.com/">
+<link rel="alternate" hreflang="de" href="https://parlino.valentinorusconi.com/?lang=de">
+<link rel="alternate" hreflang="en" href="https://parlino.valentinorusconi.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://parlino.valentinorusconi.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parlino">
+<meta property="og:url" content="https://parlino.valentinorusconi.com/">
+<meta property="og:title" content="Parlino – Sprachen lernen mit Pino dem Fuchs">
+<meta property="og:description" content="Gratis und Open Source: fünf Anfängerkurse mit kurzen Lektionen, echten Gesprächen und Audio. Ohne Konto, auch offline.">
+<meta property="og:locale" content="de_CH">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:image" content="https://parlino.valentinorusconi.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pino, der Fuchs von Parlino, winkt neben dem Satz «Sprachen lernen mit Pino».">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>!function(){var d=document.documentElement,l=null,q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)l=q[1];if(!l)try{l=localStorage.getItem("parlino-lang")}catch(e){}if(l!=="de"&&l!=="en"){var n=navigator.languages&&navigator.languages[0]||navigator.language||"";l=/^de\b/i.test(n)?"de":"en"}d.lang=l==="de"?"de-CH":"en";d.className="js"}()</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z" fill="currentColor"/><path d="M15.6 8.6a4.9 4.9 0 0 1 0 6.8M18.4 5.9a8.8 8.8 0 0 1 0 12.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-turtle" viewBox="0 0 24 24"><path d="M2.5 15.5c0-4.2 3.6-7.6 8.2-7.6 4.5 0 8.1 3.4 8.1 7.6z" fill="currentColor"/><circle cx="20.6" cy="12.6" r="2.1" fill="currentColor"/><path d="M6 15.5v3M15.2 15.5v3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.4-4.5-9.5-9.1C1 8.5 3 4.6 6.7 4.6c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.7 3.9 4.2 7.3C19.4 16.5 12 21 12 21z" fill="currentColor"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12.4 2.2c.6 3.3 5.3 5.6 5.3 11a5.7 5.7 0 0 1-11.4 0c0-2.7 1.3-4.6 2.7-6 .2 1.9 1 3.1 2.2 3.5-.6-3.2-.2-6 1.2-8.5z" fill="currentColor"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.3 3.5h11.4l4.3 6L12 21 2 9.5z" fill="currentColor"/><path d="M2 9.5h20M8.2 3.5 12 21l3.8-17.5" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.6" y="2.8" width="6.8" height="11.4" rx="3.4" fill="currentColor"/><path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8v3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.3 18.2h5.4M10.2 21.2h3.6M12 2.8a6.2 6.2 0 0 0-3.7 11.2c.6.5 1 1.2 1 2v.2h5.4V16c0-.8.4-1.5 1-2A6.2 6.2 0 0 0 12 2.8z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6.5 17.5 17.5 6.5M8.5 6.5h9v9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span data-l="de">Zum Inhalt springen</span><span data-l="en">Skip to content</span></a>
+
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Hauptnavigation" data-label-de="Hauptnavigation" data-label-en="Main navigation">
+    <a class="brand" href="#top"><img src="assets/img/logo.webp" width="256" height="256" alt=""><span>parlino</span></a>
+    <ul class="nav-links">
+      <li><a href="#try"><span data-l="de">Ausprobieren</span><span data-l="en">Try it</span></a></li>
+      <li><a href="#courses"><span data-l="de">Kurse</span><span data-l="en">Courses</span></a></li>
+      <li><a href="#faq"><span data-l="de">Fragen</span><span data-l="en">Questions</span></a></li>
+      <li><a href="https://github.com/valentinorusconi/parlino">GitHub</a></li>
+    </ul>
+    <div class="lang-switch" role="group" aria-label="Sprache · Language">
+      <button type="button" data-set-lang="de" lang="de" aria-pressed="true"><span aria-hidden="true">DE</span><span class="sr-only">Deutsch</span></button>
+      <button type="button" data-set-lang="en" lang="en" aria-pressed="false"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+    </div>
+  </nav>
+
+  <h1 class="hero-title" data-fit>
+    <span class="line l1"><span class="fit" data-line><span data-l="de">Sprachen lernen</span><span data-l="en">Learn languages</span></span></span>
+    <span class="line l2"><span class="fit" data-line><span data-l="de">mit Pino</span><span data-l="en">with Pino</span></span></span>
+  </h1>
+
+  <img class="hero-pino" src="assets/img/pino.webp" width="523" height="640" fetchpriority="high" decoding="async"
+       alt="Pino, der Fuchs von Parlino, winkt mit seinem grünen Halstuch" data-alt-de="Pino, der Fuchs von Parlino, winkt mit seinem grünen Halstuch" data-alt-en="Pino, Parlino’s fox, waving, with his green neckerchief">
+
+  <div class="hero-foot">
+    <p class="lead" data-load>
+      <span data-l="de">Gratis und Open Source: kurze Lektionen, echte Gespräche und ein Fuchs, der dir jede Antwort erklärt. Ohne Konto, auch offline.</span>
+      <span data-l="en">Free and open source: short lessons, real conversations and a fox who explains every answer. No account, works offline.</span>
+    </p>
+    <div class="actions" data-load>
+      <a class="button" href="https://app.parlino.valentinorusconi.com/"><span data-l="de">Jetzt lernen</span><span data-l="en">Start learning</span></a>
+      <a class="text-link" href="https://github.com/valentinorusconi/parlino"><span data-l="de">Code auf GitHub</span><span data-l="en">Code on GitHub</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- The live thing: the first exercise of each course, blown up -->
+<section class="try" id="try" data-state="idle" aria-labelledby="try-title">
+  <div class="try-copy">
+    <h2 class="head try-title" id="try-title" aria-live="polite" data-reveal>
+      <span data-l="de" class="try-h-de">Was heisst «<span lang="it">Ciao!</span>»?</span>
+      <span data-l="en" class="try-h-en">What does “<span lang="it">Ciao!</span>” mean?</span>
+    </h2>
+    <p class="try-line" data-reveal>
+      <span data-l="de">Die erste Übung aus jedem Kurs, mit der Stimme aus der App. Auch hier ohne Konto.</span>
+      <span data-l="en">The first exercise of each course, in the voice from the app. No account here either.</span>
+    </p>
+    <div class="course-pick" role="group" aria-label="Kurs wählen" data-label-de="Kurs wählen" data-label-en="Choose a course" data-reveal>
+<!--@PICK-->
+      <button type="button" data-course="de-it" aria-pressed="true"><b><span data-l="de">Italienisch</span><span data-l="en">Italian</span></b><small><span data-l="de">für Deutschsprachige</span><span data-l="en">for German speakers</span></small></button>
+      <button type="button" data-course="de-en" aria-pressed="false"><b><span data-l="de">Englisch</span><span data-l="en">English</span></b><small><span data-l="de">für Deutschsprachige</span><span data-l="en">for German speakers</span></small></button>
+      <button type="button" data-course="en-de" aria-pressed="false"><b><span data-l="de">Deutsch</span><span data-l="en">German</span></b><small><span data-l="de">für Englischsprachige</span><span data-l="en">for English speakers</span></small></button>
+      <button type="button" data-course="en-es" aria-pressed="false"><b><span data-l="de">Spanisch</span><span data-l="en">Spanish</span></b><small><span data-l="de">für Englischsprachige</span><span data-l="en">for English speakers</span></small></button>
+      <button type="button" data-course="it-de" aria-pressed="false"><b><span data-l="de">Deutsch</span><span data-l="en">German</span></b><small><span data-l="de">für Italienischsprachige</span><span data-l="en">for Italian speakers</span></small></button>
+<!--/@PICK-->
+    </div>
+  </div>
+
+  <div class="try-stage">
+    <div class="lesson" data-ui data-course="de-it" lang="de" data-reveal="pop">
+      <div class="lesson-top" aria-hidden="true">
+        <svg class="ic"><use href="#i-x"/></svg>
+        <span class="meter"><i></i></span>
+        <span class="hearts"><svg class="ic"><use href="#i-heart"/></svg><b>5</b></span>
+      </div>
+      <div class="col">
+      <p class="lesson-counter"><span class="js-lesson">Sag Hallo</span> · 1 / 6</p>
+      <p class="lesson-task js-task">Wähle die richtige Übersetzung</p>
+      <div class="lesson-prompt">
+        <span class="lesson-pino">
+          <img class="pose pose-idle" src="assets/img/pino.webp" width="523" height="640" alt="">
+          <img class="pose pose-right" src="assets/img/pino-happy.webp" width="526" height="640" alt="" loading="lazy">
+          <img class="pose pose-wrong" src="assets/img/pino-oops.webp" width="523" height="640" alt="" loading="lazy">
+        </span>
+        <button class="bubble" type="button" data-play>
+          <svg class="ic"><use href="#i-speaker"/></svg>
+          <span class="js-phrase" lang="it">Ciao!</span>
+          <span class="sr-only js-listen">Anhören</span>
+        </button>
+        <button class="slow" type="button" data-play="slow" aria-label="Langsam anhören"><svg class="ic"><use href="#i-turtle"/></svg></button>
+      </div>
+      <div class="choices" role="radiogroup" aria-label="Antworten">
+        <button class="choice" type="button" role="radio" aria-checked="false" data-key="1">Danke!</button>
+        <button class="choice" type="button" role="radio" aria-checked="false" data-key="2">Hallo!</button>
+        <button class="choice" type="button" role="radio" aria-checked="false" data-key="3">Gute Nacht!</button>
+      </div>
+      <details class="nojs-solution">
+        <summary><span data-l="de">Lösung zeigen</span><span data-l="en">Show the answer</span></summary>
+        <p><b>Hallo!</b> Pino begrüsst dich mit «Ciao!». Das klingt wie «tschao».</p>
+      </details>
+      <p class="hint-text" hidden>Pino begrüsst dich mit «Ciao!». Das klingt wie «tschao».</p>
+      </div>
+      <div class="lesson-foot">
+        <div class="col">
+          <button class="hint" type="button" aria-expanded="false"><svg class="ic"><use href="#i-bulb"/></svg><span class="js-hint">Tipp</span></button>
+          <button class="check" type="button" disabled><span class="js-check">Prüfen</span></button>
+        </div>
+      </div>
+      <div class="feedback" role="status" aria-live="polite">
+        <div class="feedback-in">
+          <p class="fb-title"></p>
+          <p class="fb-answer"></p>
+          <p class="fb-why"></p>
+          <div class="fb-actions">
+            <a class="fb-next" href="https://app.parlino.valentinorusconi.com/">Weiter in der App</a>
+            <button class="fb-again" type="button">Noch mal</button>
+          </div>
+        </div>
+      </div>
+      <audio class="voice" preload="none"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- The real app, large: the path on a computer, a lesson on the phone -->
+<section class="band" id="path" aria-labelledby="path-title">
+  <figure class="band-shot" data-reveal="pop">
+    <picture data-l="de">
+      <source media="(max-width: 700px)" srcset="assets/shots/path-de-1000.webp">
+      <img src="assets/shots/path-de.webp" width="2000" height="1800" loading="lazy" decoding="async"
+           alt="Der Lernpfad von Parlino am Computer: die Einheit «Bestelle im Café», Pino mit einem Buch und der Frage «Un caffè?», darunter ein Café und eine Schatztruhe.">
+    </picture>
+    <picture data-l="en">
+      <source media="(max-width: 700px)" srcset="assets/shots/path-en-1000.webp">
+      <img src="assets/shots/path-en.webp" width="2000" height="1800" loading="lazy" decoding="async"
+           alt="Parlino’s learning path on a computer: the unit “Order at a café”, Pino reading a book, with a café and a treasure chest further down.">
+    </picture>
+  </figure>
+  <div class="band-bar">
+    <h2 class="head" id="path-title" data-reveal><span data-l="de">Der Lernpfad</span><span data-l="en">The learning path</span></h2>
+    <p data-reveal>
+      <span data-l="de">Acht Einheiten, jede mit Leitfaden, sechs Lektionen und einer Schatztruhe. Auf dem Handy und am Computer, und als App installierbar.</span>
+      <span data-l="en">Eight units, each with a guidebook, six lessons and a treasure chest. On your phone or your computer, and installable as an app.</span>
+    </p>
+    <figure class="band-phone" data-reveal>
+      <video class="clip" data-l="de" muted loop playsinline preload="none" width="720" height="1558" poster="assets/video/lesson-de-poster.webp" aria-hidden="true">
+        <source src="assets/video/lesson-de.webm" type="video/webm">
+        <source src="assets/video/lesson-de.mp4" type="video/mp4">
+      </video>
+      <video class="clip" data-l="en" muted loop playsinline preload="none" width="720" height="1558" poster="assets/video/lesson-en-poster.webp" aria-hidden="true">
+        <source src="assets/video/lesson-en.webm" type="video/webm">
+        <source src="assets/video/lesson-en.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+</section>
+
+<!-- Five courses, as a line-up -->
+<section class="courses" id="courses" aria-labelledby="courses-title">
+  <div class="courses-head">
+    <h2 class="head" id="courses-title" data-reveal><span data-l="de">Fünf Kurse für den Anfang</span><span data-l="en">Five courses to start with</span></h2>
+    <p class="courses-sum" data-reveal>
+      <span data-l="de">Jeder ist ein eigener A1-Kurs: 8 Einheiten, 48&nbsp;Lektionen, rund 300&nbsp;Übungen, etwa 180&nbsp;Wörter und sechs Gespräche mit Pino. Jeder Satz ist vertont, normal und langsam, und läuft offline.</span>
+      <span data-l="en">Each one is a complete A1 course: 8 units, 48&nbsp;lessons, about 300&nbsp;exercises, about 180&nbsp;words and six conversations with Pino. Every phrase has audio, normal and slow, and works offline.</span>
+    </p>
+    <p class="courses-beta" data-reveal>
+      <span data-l="de">Die Kurse sind eine Beta: mit Hilfe von KI geschrieben und von einer zweiten, unabhängigen KI geprüft, aber noch nicht von Muttersprachlern oder Lehrpersonen. Stimmt etwas nicht, meldest du es direkt in der Übung.</span>
+      <span data-l="en">The courses are a beta: written with the help of AI and checked by a second, independent AI, but not yet by native speakers or teachers. If something is off, you can report it right from the exercise.</span>
+    </p>
+  </div>
+  <div class="course-tabs" data-reveal role="tablist" aria-label="Kurse" data-label-de="Kurse" data-label-en="Courses">
+<!--@TABS-->
+    <button type="button" role="tab" id="tab-de-it" aria-controls="lineup-de-it" aria-selected="true" tabindex="0" data-course="de-it"><b><span data-l="de">Italienisch</span><span data-l="en">Italian</span></b><small><span data-l="de">für Deutschsprachige</span><span data-l="en">for German speakers</span></small></button>
+    <button type="button" role="tab" id="tab-de-en" aria-controls="lineup-de-en" aria-selected="false" tabindex="-1" data-course="de-en"><b><span data-l="de">Englisch</span><span data-l="en">English</span></b><small><span data-l="de">für Deutschsprachige</span><span data-l="en">for German speakers</span></small></button>
+    <button type="button" role="tab" id="tab-en-de" aria-controls="lineup-en-de" aria-selected="false" tabindex="-1" data-course="en-de"><b><span data-l="de">Deutsch</span><span data-l="en">German</span></b><small><span data-l="de">für Englischsprachige</span><span data-l="en">for English speakers</span></small></button>
+    <button type="button" role="tab" id="tab-en-es" aria-controls="lineup-en-es" aria-selected="false" tabindex="-1" data-course="en-es"><b><span data-l="de">Spanisch</span><span data-l="en">Spanish</span></b><small><span data-l="de">für Englischsprachige</span><span data-l="en">for English speakers</span></small></button>
+    <button type="button" role="tab" id="tab-it-de" aria-controls="lineup-it-de" aria-selected="false" tabindex="-1" data-course="it-de"><b><span data-l="de">Deutsch</span><span data-l="en">German</span></b><small><span data-l="de">für Italienischsprachige</span><span data-l="en">for Italian speakers</span></small></button>
+<!--/@TABS-->
+  </div>
+<!--@LINEUPS-->
+  <div class="lineup" id="lineup-de-it" role="tabpanel" aria-labelledby="tab-de-it" data-course="de-it" data-on>
+    <h3 class="lineup-part" data-reveal><span data-l="de">Italienisch für Deutschsprachige</span><span data-l="en">Italian for German speakers</span><small><span data-l="de">Italienisch, Oberfläche auf Deutsch</span><span data-l="en">Italian, interface in German</span></small></h3>
+    <table class="lineup-table">
+      <colgroup><col class="c-unit"><col class="c-say"><col class="c-mean"><col class="c-words"></colgroup>
+      <thead><tr><th scope="col"><span data-l="de">Einheit</span><span data-l="en">Unit</span></th><th scope="col"><span data-l="de">So klingt’s</span><span data-l="en">You’ll say</span></th><th scope="col"><span data-l="de">Das heisst</span><span data-l="en">Meaning</span></th><th scope="col" class="num"><span data-l="de">Wörter</span><span data-l="en">Words</span></th></tr></thead>
+      <tbody>
+        <tr data-reveal><th scope="row" lang="de">Begrüsse andere</th><td lang="it">Ciao, Pino!</td><td lang="de">Hallo, Pino!</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Bestelle im Café</th><td lang="it">Vorrei un caffè.</td><td lang="de">Ich hätte gern einen Kaffee.</td><td class="num">21</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Stell Menschen vor</th><td lang="it">mia sorella</td><td lang="de">meine Schwester</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Kauf auf dem Markt ein</th><td lang="it">Vorrei pane e formaggio.</td><td lang="de">Ich hätte gern Brot und Käse.</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Frag nach dem Weg</th><td lang="it">la stazione</td><td lang="de">der Bahnhof</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Fahr mit dem Zug</th><td lang="it">solo andata</td><td lang="de">nur Hinfahrt</td><td class="num">24</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Übernachte im Hotel</th><td lang="it">Ho una prenotazione.</td><td lang="de">Ich habe eine Reservierung.</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Verabrede dich</th><td lang="it">Mi piace la pizza.</td><td lang="de">Ich mag Pizza.</td><td class="num">24</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-l="de">8 Einheiten · 48 Lektionen</span><span data-l="en">8 units · 48 lessons</span></td><td class="num"><span data-l="de">181 Wörter</span><span data-l="en">181 words</span></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="lineup" id="lineup-de-en" role="tabpanel" aria-labelledby="tab-de-en" data-course="de-en">
+    <h3 class="lineup-part" data-reveal><span data-l="de">Englisch für Deutschsprachige</span><span data-l="en">English for German speakers</span><small><span data-l="de">amerikanisches Englisch, Oberfläche auf Deutsch</span><span data-l="en">American English, interface in German</span></small></h3>
+    <table class="lineup-table">
+      <colgroup><col class="c-unit"><col class="c-say"><col class="c-mean"><col class="c-words"></colgroup>
+      <thead><tr><th scope="col"><span data-l="de">Einheit</span><span data-l="en">Unit</span></th><th scope="col"><span data-l="de">So klingt’s</span><span data-l="en">You’ll say</span></th><th scope="col"><span data-l="de">Das heisst</span><span data-l="en">Meaning</span></th><th scope="col" class="num"><span data-l="de">Wörter</span><span data-l="en">Words</span></th></tr></thead>
+      <tbody>
+        <tr data-reveal><th scope="row" lang="de">Begrüsse andere</th><td lang="en">Hello, Pino!</td><td lang="de">Hallo, Pino!</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Bestelle im Café</th><td lang="en">I’d like a coffee.</td><td lang="de">Ich hätte gern einen Kaffee.</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Stell Menschen vor</th><td lang="en">my sister</td><td lang="de">meine Schwester</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Kauf Lebensmittel ein</th><td lang="en">I’d like bread and cheese.</td><td lang="de">Ich hätte gern Brot und Käse.</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Frag nach dem Weg</th><td lang="en">Where’s the museum?</td><td lang="de">Wo ist das Museum?</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Fahr mit Zug und U-Bahn</th><td lang="en">A ticket to Boston, please.</td><td lang="de">Eine Fahrkarte nach Boston, bitte.</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Übernachte im Hotel</th><td lang="en">A single room for one night.</td><td lang="de">Ein Einzelzimmer für eine Nacht.</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="de">Verabrede dich</th><td lang="en">I like the park.</td><td lang="de">Ich mag den Park.</td><td class="num">23</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-l="de">8 Einheiten · 48 Lektionen</span><span data-l="en">8 units · 48 lessons</span></td><td class="num"><span data-l="de">181 Wörter</span><span data-l="en">181 words</span></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="lineup" id="lineup-en-de" role="tabpanel" aria-labelledby="tab-en-de" data-course="en-de">
+    <h3 class="lineup-part" data-reveal><span data-l="de">Deutsch für Englischsprachige</span><span data-l="en">German for English speakers</span><small><span data-l="de">Deutsch aus Deutschland, Oberfläche auf Englisch</span><span data-l="en">German as spoken in Germany, interface in English</span></small></h3>
+    <table class="lineup-table">
+      <colgroup><col class="c-unit"><col class="c-say"><col class="c-mean"><col class="c-words"></colgroup>
+      <thead><tr><th scope="col"><span data-l="de">Einheit</span><span data-l="en">Unit</span></th><th scope="col"><span data-l="de">So klingt’s</span><span data-l="en">You’ll say</span></th><th scope="col"><span data-l="de">Das heisst</span><span data-l="en">Meaning</span></th><th scope="col" class="num"><span data-l="de">Wörter</span><span data-l="en">Words</span></th></tr></thead>
+      <tbody>
+        <tr data-reveal><th scope="row" lang="en">Greet people</th><td lang="de">Hallo, Pino!</td><td lang="en">Hello, Pino!</td><td class="num">25</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Order at a café</th><td lang="de">Ich hätte gern einen Kaffee.</td><td lang="en">I’d like a coffee.</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Introduce people</th><td lang="de">meine Schwester</td><td lang="en">my sister</td><td class="num">24</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Shop at the market</th><td lang="de">Ich hätte gern Brot und Käse.</td><td lang="en">I’d like bread and cheese.</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Ask for directions</th><td lang="de">der Bahnhof</td><td lang="en">the train station</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Travel by train</th><td lang="de">hin und zurück</td><td lang="en">round trip</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Stay at a hotel</th><td lang="de">ein Doppelzimmer</td><td lang="en">a double room</td><td class="num">24</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Make plans</th><td lang="de">Ich lese gern.</td><td lang="en">I like to read.</td><td class="num">23</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-l="de">8 Einheiten · 48 Lektionen</span><span data-l="en">8 units · 48 lessons</span></td><td class="num"><span data-l="de">185 Wörter</span><span data-l="en">185 words</span></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="lineup" id="lineup-en-es" role="tabpanel" aria-labelledby="tab-en-es" data-course="en-es">
+    <h3 class="lineup-part" data-reveal><span data-l="de">Spanisch für Englischsprachige</span><span data-l="en">Spanish for English speakers</span><small><span data-l="de">mexikanisches Spanisch, Oberfläche auf Englisch</span><span data-l="en">Mexican Spanish, interface in English</span></small></h3>
+    <table class="lineup-table">
+      <colgroup><col class="c-unit"><col class="c-say"><col class="c-mean"><col class="c-words"></colgroup>
+      <thead><tr><th scope="col"><span data-l="de">Einheit</span><span data-l="en">Unit</span></th><th scope="col"><span data-l="de">So klingt’s</span><span data-l="en">You’ll say</span></th><th scope="col"><span data-l="de">Das heisst</span><span data-l="en">Meaning</span></th><th scope="col" class="num"><span data-l="de">Wörter</span><span data-l="en">Words</span></th></tr></thead>
+      <tbody>
+        <tr data-reveal><th scope="row" lang="en">Greet people</th><td lang="es">¡Hola, Pino!</td><td lang="en">Hello, Pino!</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Order at a café</th><td lang="es">¿Me da un café, por favor?</td><td lang="en">Can I have a coffee, please?</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Introduce people</th><td lang="es">mi hermana</td><td lang="en">my sister</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Shop at the market</th><td lang="es">¿Me da tortillas y queso?</td><td lang="en">Can I have tortillas and cheese?</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Ask for directions</th><td lang="es">el zócalo</td><td lang="en">the main square</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Travel by bus and train</th><td lang="es">un boleto sencillo</td><td lang="en">a one-way ticket</td><td class="num">24</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Stay at a hotel</th><td lang="es">una habitación doble</td><td lang="en">a double room</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="en">Make plans</th><td lang="es">Me gustan los tacos.</td><td lang="en">I like tacos.</td><td class="num">24</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-l="de">8 Einheiten · 48 Lektionen</span><span data-l="en">8 units · 48 lessons</span></td><td class="num"><span data-l="de">183 Wörter</span><span data-l="en">183 words</span></td></tr></tfoot>
+    </table>
+  </div>
+  <div class="lineup" id="lineup-it-de" role="tabpanel" aria-labelledby="tab-it-de" data-course="it-de">
+    <h3 class="lineup-part" data-reveal><span data-l="de">Deutsch für Italienischsprachige</span><span data-l="en">German for Italian speakers</span><small><span data-l="de">Deutsch aus Deutschland, Oberfläche auf Italienisch</span><span data-l="en">German as spoken in Germany, interface in Italian</span></small></h3>
+    <table class="lineup-table">
+      <colgroup><col class="c-unit"><col class="c-say"><col class="c-mean"><col class="c-words"></colgroup>
+      <thead><tr><th scope="col"><span data-l="de">Einheit</span><span data-l="en">Unit</span></th><th scope="col"><span data-l="de">So klingt’s</span><span data-l="en">You’ll say</span></th><th scope="col"><span data-l="de">Das heisst</span><span data-l="en">Meaning</span></th><th scope="col" class="num"><span data-l="de">Wörter</span><span data-l="en">Words</span></th></tr></thead>
+      <tbody>
+        <tr data-reveal><th scope="row" lang="it">Saluta le persone</th><td lang="de">Hallo, Pino!</td><td lang="it">Ciao, Pino!</td><td class="num">25</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Ordina al caffè</th><td lang="de">Ich hätte gern einen Kaffee.</td><td lang="it">Vorrei un caffè.</td><td class="num">24</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Presenta le persone</th><td lang="de">meine Schwester</td><td lang="it">mia sorella</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Fai la spesa al mercato</th><td lang="de">die Tomate</td><td lang="it">il pomodoro</td><td class="num">21</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Chiedi la strada</th><td lang="de">die Apotheke</td><td lang="it">la farmacia</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Viaggia in treno</th><td lang="de">das Gleis</td><td lang="it">il binario</td><td class="num">22</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Dormi in albergo</th><td lang="de">für eine Nacht</td><td lang="it">per una notte</td><td class="num">23</td></tr>
+        <tr data-reveal><th scope="row" lang="it">Organizza un’uscita</th><td lang="de">Ich gehe gern ins Kino.</td><td lang="it">Mi piace andare al cinema.</td><td class="num">23</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3"><span data-l="de">8 Einheiten · 48 Lektionen</span><span data-l="en">8 units · 48 lessons</span></td><td class="num"><span data-l="de">182 Wörter</span><span data-l="en">182 words</span></td></tr></tfoot>
+    </table>
+  </div>
+<!--/@LINEUPS-->
+</section>
+
+<!-- Practice: close-ups of the real interface on a board -->
+<section class="board" id="practice" aria-labelledby="practice-title">
+  <div class="board-grid">
+    <div class="tile t-head" data-reveal>
+      <h2 class="head" id="practice-title"><span data-l="de">Üben, bis es sitzt</span><span data-l="en">Practice until it sticks</span></h2>
+    </div>
+
+    <figure class="tile t-tiles" data-reveal>
+      <div class="ui-tiles" data-ui aria-hidden="true">
+        <span data-l="de"><i>Ciao</i><i>Pino</i><i class="gone"></i><i>Grazie</i><i>Anna</i></span>
+        <span data-l="en"><i>Hola</i><i>Pino</i><i class="gone"></i><i>Gracias</i><i>Ana</i></span>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Wortbausteine</span><span data-l="en">Word tiles</span></strong>
+        <span data-l="de">Sätze legen oder selbst tippen.</span><span data-l="en">Build sentences, or type them yourself.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-talk" data-reveal>
+      <div class="ui-talk" data-ui aria-hidden="true">
+        <div data-l="de">
+          <p class="talk-pino"><b>Pino</b>Buongiorno! Cosa prende?<span class="talk-audio"><svg class="ic"><use href="#i-speaker"/></svg>Anhören<svg class="ic"><use href="#i-turtle"/></svg>Langsam anhören</span></p>
+          <p class="talk-me"><span class="talk-ok"><svg class="ic"><use href="#i-check"/></svg>Richtig!</span>Vorrei un caffè.</p>
+          <p class="talk-pino"><b>Pino</b>Ecco il caffè! Vuole lo zucchero?</p>
+        </div>
+        <div data-l="en">
+          <p class="talk-pino"><b>Pino</b>¡Buenos días! ¿Qué le sirvo?<span class="talk-audio"><svg class="ic"><use href="#i-speaker"/></svg>Listen<svg class="ic"><use href="#i-turtle"/></svg>Listen slowly</span></p>
+          <p class="talk-me"><span class="talk-ok"><svg class="ic"><use href="#i-check"/></svg>Correct!</span>¿Me da un café, por favor?</p>
+          <p class="talk-pino"><b>Pino</b>¡Claro! ¿Con leche o sin leche?</p>
+        </div>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Gespräche mit Pino</span><span data-l="en">Conversations with Pino</span></strong>
+        <span data-l="de">Sechs pro Kurs, mit Abzweigungen und Tipps.</span><span data-l="en">Six per course, with branches and hints.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-listen" data-reveal>
+      <div class="ui-listen" data-ui aria-hidden="true">
+        <span class="big"><svg class="ic"><use href="#i-speaker"/></svg></span>
+        <span class="small"><svg class="ic"><use href="#i-turtle"/></svg></span>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Hören</span><span data-l="en">Listening</span></strong>
+        <span data-l="de">Jeder Satz vertont, normal und langsam.</span><span data-l="en">Every phrase recorded, normal and slow.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-review" data-reveal>
+      <div class="ui-review" data-ui aria-hidden="true">
+        <div data-l="de"><b>Deine Übungsrunde</b><span>Frische dein Wissen mit 6 Aufgaben auf.</span><i>Runde starten</i></div>
+        <div data-l="en"><b>Your practice round</b><span>Refresh what you know with 6 exercises.</span><i>Start round</i></div>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Wiederholen</span><span data-l="en">Review</span></strong>
+        <span data-l="de">Wörter kommen nach 1, 3, 7, 14, 30 und 60 Tagen zurück, Fehler gleich.</span><span data-l="en">Words come back after 1, 3, 7, 14, 30 and 60 days; mistakes right away.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-speak" data-reveal>
+      <div class="ui-speak" data-ui aria-hidden="true">
+        <span><svg class="ic"><use href="#i-mic"/></svg><b data-l="de">Zum Sprechen tippen</b><b data-l="en">Tap to speak</b></span>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Sprechen</span><span data-l="en">Speaking</span></strong>
+        <span data-l="de">Nachsprechen, oder tippen, wenn es gerade nicht geht.</span><span data-l="en">Say it out loud, or type it when you can’t.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-pairs" data-reveal>
+      <div class="ui-pairs" data-ui aria-hidden="true">
+        <span data-l="de"><i class="on">Grazie!</i><i>Danke!</i><i class="done">Ciao!</i><i class="done">Hallo!</i></span>
+        <span data-l="en"><i class="on">¡Gracias!</i><i>Thank you!</i><i class="done">¡Hola!</i><i class="done">Hello!</i></span>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Paare</span><span data-l="en">Pairs</span></strong>
+        <span data-l="de">Paare finden, auch gegen die Uhr.</span><span data-l="en">Match them, also against the clock.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="tile t-accent" data-reveal>
+      <div class="ui-accent" data-ui aria-hidden="true">
+        <div data-l="de"><b>Achte auf Akzente und Sonderzeichen:</b><span>Così così. · So lala.</span></div>
+        <div data-l="en"><b>Watch the accents and special letters:</b><span>¿Cómo estás? · How are you?</span></div>
+      </div>
+      <figcaption>
+        <strong><span data-l="de">Akzente</span><span data-l="en">Accents</span></strong>
+        <span data-l="de">Fehlt ein Akzent, zählt die Antwort trotzdem. Pino zeigt dir die Schreibweise.</span><span data-l="en">A missing accent still counts. Pino shows you the spelling.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- A day: one card, four fields -->
+<section class="day" id="day" aria-labelledby="day-title">
+  <h2 class="day-title" id="day-title" data-reveal><span data-l="de">Ein Tag mit Parlino</span><span data-l="en">A day with Parlino</span></h2>
+  <ol class="day-fields">
+    <li class="day-field f1">
+      <div class="daycard" data-ui aria-hidden="true" data-reveal>
+        <div class="dc-top"><span class="dc-fire">6</span><span class="dc-gem">180</span></div>
+        <p class="dc-goal"><b><span data-l="de">Dein Tagesziel</span><span data-l="en">Your daily goal</span></b><span>30 XP</span></p>
+        <span class="dc-meter"><b class="fill w0"></b><em>0 / 30 XP</em></span>
+        <ul class="dc-quests">
+          <li><span data-l="de">Sammle 30 XP</span><span data-l="en">Earn 30 XP</span><em>0 / 30</em></li>
+          <li><span data-l="de">Schliesse 2 Lektionen ab</span><span data-l="en">Complete 2 lessons</span><em>0 / 2</em></li>
+          <li><span data-l="de">Schaffe 1 perfekte Lektion</span><span data-l="en">Finish 1 perfect lesson</span><em>0 / 1</em></li>
+        </ul>
+      </div>
+      <p class="clause" data-reveal><span data-l="de">Zuerst wählst du dein Tagesziel.</span><span data-l="en">First you pick a daily goal.</span></p>
+    </li>
+    <li class="day-field f2">
+      <div class="daycard" data-ui aria-hidden="true" data-reveal>
+        <div class="dc-top"><span class="dc-fire">7</span><span class="dc-gem">185</span></div>
+        <p class="dc-goal"><b><span data-l="de">Dein Tagesziel</span><span data-l="en">Your daily goal</span></b><span>30 XP</span></p>
+        <span class="dc-meter"><b class="fill w67"></b><em>20 / 30 XP</em></span>
+        <ul class="dc-quests">
+          <li><span data-l="de">Sammle 30 XP</span><span data-l="en">Earn 30 XP</span><em>20 / 30</em></li>
+          <li><span data-l="de">Schliesse 2 Lektionen ab</span><span data-l="en">Complete 2 lessons</span><em>1 / 2</em></li>
+          <li class="ok"><span data-l="de">Schaffe 1 perfekte Lektion</span><span data-l="en">Finish 1 perfect lesson</span><em>+20</em></li>
+        </ul>
+      </div>
+      <p class="clause" data-reveal><span data-l="de">Dann eine Lektion, etwa fünf Minuten.</span><span data-l="en">Then a lesson, about five minutes.</span></p>
+    </li>
+    <li class="day-field f3">
+      <div class="daycard" data-ui aria-hidden="true" data-reveal>
+        <div class="dc-top"><span class="dc-fire">7</span><span class="dc-gem">230</span></div>
+        <p class="dc-goal"><b><span data-l="de">Dein Tagesziel</span><span data-l="en">Your daily goal</span></b><span>30 XP</span></p>
+        <span class="dc-meter full"><b class="fill w100"></b><em>30 / 30 XP</em></span>
+        <ul class="dc-quests">
+          <li class="ok"><span data-l="de">Sammle 30 XP</span><span data-l="en">Earn 30 XP</span><em>+10</em></li>
+          <li class="ok"><span data-l="de">Schliesse 2 Lektionen ab</span><span data-l="en">Complete 2 lessons</span><em>+15</em></li>
+          <li class="ok"><span data-l="de">Schaffe 1 perfekte Lektion</span><span data-l="en">Finish 1 perfect lesson</span><em>+20</em></li>
+        </ul>
+      </div>
+      <p class="clause" data-reveal><span data-l="de">Danach übst du deine Fehler.</span><span data-l="en">Next, you practice your mistakes.</span></p>
+    </li>
+    <li class="day-field f4">
+      <div class="daycard" data-ui aria-hidden="true" data-reveal>
+        <div class="dc-top"><span class="dc-fire">7</span><span class="dc-gem">230</span></div>
+        <p class="dc-goal"><b><span data-l="de">Dein Tagesziel</span><span data-l="en">Your daily goal</span></b><span>30 XP</span></p>
+        <span class="dc-meter"><b class="fill w0"></b><em>0 / 30 XP</em></span>
+        <p class="dc-note"><span data-l="de">Lerne jeden Tag mindestens eine Lektion, um deinen Streak zu verlängern.</span><span data-l="en">Complete at least one lesson every day to extend your streak.</span></p>
+        <p class="dc-badge"><span data-l="de">Dezember-Abzeichen</span><span data-l="en">December badge</span><em>3 / 20</em></p>
+      </div>
+      <p class="clause" data-reveal><span data-l="de">Morgen geht es weiter.</span><span data-l="en">Tomorrow, you keep going.</span></p>
+    </li>
+  </ol>
+</section>
+
+<!-- One figure: the price -->
+<section class="cost" id="cost" aria-labelledby="cost-title">
+  <h2 class="head cost-title" id="cost-title" data-reveal><span data-l="de">Was Parlino kostet</span><span data-l="en">What Parlino costs</span></h2>
+  <p class="figure" data-reveal="mask"><span class="num">0</span><sup><span data-l="de">Rappen</span><span data-l="en">cents</span></sup></p>
+  <p class="cost-caption" data-reveal>
+    <span data-l="de">Kein Abo, kein Konto, kein API-Schlüssel. Edelsteine verdienst du mit Lektionen, Missionen und Schatztruhen, und der Shop nimmt nur diese. Üben ist immer gratis.</span>
+    <span data-l="en">No subscription, no account, no API key. You earn gems with lessons, quests and treasure chests, and the shop takes nothing else. Practice is always free.</span>
+  </p>
+  <figure class="cost-shot" data-reveal>
+    <picture data-l="de"><img src="assets/shots/shop-de.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Der Shop in der App: Herzen auffüllen, Streak auf Eis für 50 und doppelte XP für 75 Edelsteine."></picture>
+    <picture data-l="en"><img src="assets/shots/shop-en.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The shop in the app: refill hearts, a streak freeze for 50 and double XP for 75 gems."></picture>
+  </figure>
+</section>
+
+<!-- Pino reacts: his poses pass behind a pinned title -->
+<section class="reacts" id="pino" aria-labelledby="pino-title">
+  <div class="reacts-stage">
+    <h2 class="reacts-title" id="pino-title">
+      <span class="line"><span class="fit">Pino</span></span>
+      <span class="line"><span class="fit"><span data-l="de">reagiert</span><span data-l="en">reacts</span></span></span>
+    </h2>
+  </div>
+  <div class="reacts-list">
+    <figure class="portrait p1" data-reveal>
+      <div class="frame"><img src="assets/img/pino-happy.webp" width="526" height="640" loading="lazy" decoding="async" alt="Pino jubelt mit beiden Armen in der Luft" data-alt-de="Pino jubelt mit beiden Armen in der Luft" data-alt-en="Pino cheering with both arms in the air"></div>
+      <figcaption>
+        <strong><span data-l="de">Richtig!</span><span data-l="en">Right!</span></strong>
+        <em><span data-l="de">bei jeder richtigen Antwort</span><span data-l="en">on every right answer</span></em>
+        <span class="say"><span data-l="de">Pino jubelt, und unter «Antwort erklären» steht, warum es stimmt.</span><span data-l="en">Pino cheers, and “Explain this answer” tells you why it’s right.</span></span>
+      </figcaption>
+    </figure>
+    <figure class="portrait p2" data-reveal>
+      <div class="frame"><img src="assets/img/pino-oops.webp" width="523" height="640" loading="lazy" decoding="async" alt="Pino kratzt sich verlegen am Kopf" data-alt-de="Pino kratzt sich verlegen am Kopf" data-alt-en="Pino scratching his head, a little embarrassed"></div>
+      <figcaption>
+        <strong><span data-l="de">Daneben</span><span data-l="en">Missed</span></strong>
+        <em><span data-l="de">bei einem Fehler</span><span data-l="en">on a mistake</span></em>
+        <span class="say"><span data-l="de">Pino zeigt die richtige Lösung und erklärt sie in deiner Sprache. Die Übung kommt später beim Üben wieder.</span><span data-l="en">Pino shows the right answer and explains it in your language. The exercise comes back later in practice.</span></span>
+      </figcaption>
+    </figure>
+    <figure class="portrait p3" data-reveal>
+      <div class="frame"><img src="assets/img/pino-think.webp" width="523" height="640" loading="lazy" decoding="async" alt="Pino denkt nach, die Pfote am Kinn" data-alt-de="Pino denkt nach, die Pfote am Kinn" data-alt-en="Pino thinking, paw on his chin"></div>
+      <figcaption>
+        <strong><span data-l="de">Tipp</span><span data-l="en">Hint</span></strong>
+        <em><span data-l="de">vor der Antwort</span><span data-l="en">before you answer</span></em>
+        <span class="say"><span data-l="de">Brauchst du Hilfe, zeigt Pino dir den Tipp zur Übung, etwa dass «Ciao!» wie «tschao» klingt.</span><span data-l="en">Need help? Pino shows the exercise’s hint, like how the h in “¡Hola!” is silent.</span></span>
+      </figcaption>
+    </figure>
+    <figure class="portrait p4" data-reveal>
+      <div class="frame"><img src="assets/img/heart.webp" width="441" height="540" loading="lazy" decoding="async" alt="Pino hält ein grosses rotes Herz" data-alt-de="Pino hält ein grosses rotes Herz" data-alt-en="Pino holding a big red heart"></div>
+      <figcaption>
+        <strong><span data-l="de">Herzen</span><span data-l="en">Hearts</span></strong>
+        <em><span data-l="de">auf dem Lernpfad</span><span data-l="en">on the learning path</span></em>
+        <span class="say"><span data-l="de">Ein Fehler kostet ein Herz, alle 30 Minuten kommt eins zurück. Beim Üben verlierst du keine.</span><span data-l="en">A mistake costs a heart, and one comes back every 30 minutes. Practice never costs hearts.</span></span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <h2 class="head faq-title" id="faq-title" data-reveal><span data-l="de">Häufige Fragen</span><span data-l="en">Common questions</span></h2>
+  <div class="faq-list">
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Ist Parlino wirklich gratis?</span><span data-l="en">Is Parlino really free?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Ja. Zum Lernen brauchst du weder Abo noch Konto noch API-Schlüssel. Edelsteine verdienst du mit Lektionen, Missionen und Schatztruhen, und der Shop nimmt nur diese. Üben ist immer gratis.</span>
+        <span data-l="en">Yes. Learning needs no subscription, no account and no API key. You earn gems with lessons, quests and treasure chests, and the shop takes nothing else. Practice is always free.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Brauche ich ein Konto?</span><span data-l="en">Do I need an account?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Nein. Als Gast bleibt dein Fortschritt im Browser; ein Backup kannst du jederzeit exportieren. Ein Konto ist freiwillig: Es synchronisiert deine Geräte und bringt Wochenranglisten, Einladungslinks, Folgen, Anfeuern und gemeinsame Wochenziele.</span>
+        <span data-l="en">No. As a guest your progress stays in your browser, and you can export a backup at any time. An account is optional: it syncs your devices and adds weekly leaderboards, invitation links, following, cheering and shared weekly goals.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Wie gut sind die Kurse?</span><span data-l="en">How good are the courses?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Sie sind eine Beta. Geschrieben wurden sie mit Hilfe von KI, geprüft von einer zweiten, unabhängigen KI. Muttersprachler und Lehrpersonen haben sie noch nicht durchgesehen, rechne also mit dem einen oder anderen holprigen Satz. Jede Übung hat den Knopf «Problem melden».</span>
+        <span data-l="en">They’re a beta. They were written with the help of AI and checked by a second, independent AI review. Native speakers and teachers haven’t reviewed them yet, so expect the odd unnatural sentence. Every exercise has a “Report a problem” button.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Funktioniert Parlino offline?</span><span data-l="en">Does it work offline?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Ja. Wähle im Browsermenü «App installieren» oder im Teilen-Menü «Zum Home-Bildschirm». Beim ersten Besuch speichert die App ihre Schriften und Bilder, das Audio deines Kurses (6–7&nbsp;MB) lädt im Hintergrund.</span>
+        <span data-l="en">Yes. Choose “Install app” in the browser menu, or “Add to Home Screen” in the share menu. The first visit stores the app with its fonts and pictures; your course’s audio (6–7&nbsp;MB) downloads in the background.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Welche Kurse gibt es?</span><span data-l="en">Which courses are there?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Fünf A1-Kurse für Einsteiger: Italienisch für Deutschsprachige, Deutsch für Italienischsprachige, Deutsch für Englischsprachige, Englisch für Deutschsprachige (amerikanisches Englisch) und Spanisch für Englischsprachige (mexikanisches Spanisch). Die App selbst spricht Deutsch, Italienisch und Englisch.</span>
+        <span data-l="en">Five A1 courses for beginners: Italian for German speakers, German for Italian speakers, German for English speakers, English for German speakers (American English) and Spanish for English speakers (Mexican Spanish). The app itself speaks German, Italian and English.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Ich kann schon etwas. Fange ich bei null an?</span><span data-l="en">I already know some. Do I start from zero?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Nein. Ein kurzer Einstufungstest findet den passenden Einstieg. Mit mindestens 80&nbsp;% springst du direkt in eine spätere Einheit.</span>
+        <span data-l="en">No. A short placement test finds the right place to start. Score at least 80&nbsp;% and you skip ahead to a later unit.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Was passiert mit meinen Daten?</span><span data-l="en">What happens to my data?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Ohne Konto bleibt alles auf deinem Gerät. Mit Konto speichert der Server deinen Benutzernamen, einen Passwort-Hash und deinen Fortschritt; Name und Wochen-XP sehen andere angemeldete Lernende. Sprechübungen nutzen die Spracherkennung des Browsers, die Audio an den Browserhersteller senden kann; du kannst sie überspringen oder ausschalten. Parlino speichert keine Aufnahmen.</span>
+        <span data-l="en">Without an account everything stays on your device. With one, the server stores your username, a password hash and your progress; other signed-in learners see your name and weekly XP. Speaking exercises use the browser’s speech recognition, which may send audio to the browser vendor; you can skip them or turn them off. Parlino never stores recordings.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Kann ich Parlino selbst hosten?</span><span data-l="en">Can I host Parlino myself?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Ja. Der Code steht unter MIT-Lizenz auf GitHub, mit Docker-Image und einer <a href="https://github.com/valentinorusconi/parlino/blob/main/deploy/README.md">Anleitung</a> für einen kleinen Server mit automatischem HTTPS. Auf einem rein statischen Host läuft alles ausser Konten, Ranglisten, Meldungen und Push-Erinnerungen.</span>
+        <span data-l="en">Yes. The code is on GitHub under the MIT licence, with a Docker image and a <a href="https://github.com/valentinorusconi/parlino/blob/main/deploy/README.md">step-by-step guide</a> for a small server with automatic HTTPS. On a plain static host everything works except accounts, leaderboards, reports and push reminders.</span>
+      </p></div>
+    </details>
+    <details class="qa" name="faq" data-reveal>
+      <summary><span data-l="de">Wer steckt dahinter?</span><span data-l="en">Who makes Parlino?</span><i class="plus" aria-hidden="true"></i></summary>
+      <div class="qa-body"><p>
+        <span data-l="de">Parlino ist ein Open-Source-Projekt von Valentino Rusconi. Fragen, Fehler und Ideen gehören in die <a href="https://github.com/valentinorusconi/parlino/issues">Issues auf GitHub</a>.</span>
+        <span data-l="en">Parlino is an open-source project by Valentino Rusconi. Questions, bugs and ideas go to the <a href="https://github.com/valentinorusconi/parlino/issues">issues on GitHub</a>.</span>
+      </p></div>
+    </details>
+  </div>
+</section>
+
+<!-- One word is the button -->
+<section class="cta" aria-labelledby="cta-word">
+  <a class="cta-link" href="https://app.parlino.valentinorusconi.com/">
+    <span class="cta-note" data-reveal><span data-l="de">Öffnet Parlino im Browser. Ohne Konto, ohne Installation.</span><span data-l="en">Opens Parlino in your browser. No account, nothing to install.</span></span>
+    <svg class="cta-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+    <h2 class="cta-word" id="cta-word" data-reveal="mask"><span class="fit"><span data-l="de">Lernen</span><span data-l="en">Learn</span></span></h2>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot" aria-labelledby="foot-title">
+  <div class="foot-top">
+    <div class="foot-invite">
+      <h2 class="head" id="foot-title" data-reveal><span data-l="de">Heute anfangen,<br>morgen weiter.</span><span data-l="en">Start today,<br>keep going tomorrow.</span></h2>
+      <a class="button" href="https://app.parlino.valentinorusconi.com/" data-reveal><span data-l="de">Jetzt lernen</span><span data-l="en">Start learning</span></a>
+    </div>
+    <ul class="foot-links" data-reveal>
+      <li><a href="https://github.com/valentinorusconi/parlino"><span data-l="de">Code auf GitHub</span><span data-l="en">Code on GitHub</span></a></li>
+      <li><a href="https://github.com/valentinorusconi/parlino/issues"><span data-l="de">Fehler melden</span><span data-l="en">Report a bug</span></a></li>
+      <li><a href="https://github.com/valentinorusconi/parlino/blob/main/LICENSE"><span data-l="de">MIT-Lizenz</span><span data-l="en">MIT licence</span></a></li>
+      <li><a href="https://github.com/valentinorusconi/parlino/blob/main/deploy/README.md"><span data-l="de">Selbst hosten</span><span data-l="en">Host it yourself</span></a></li>
+    </ul>
+  </div>
+  <div class="foot-legal" data-reveal>
+    <p>
+      <span data-l="de">Parlino ist ein Open-Source-Projekt von Valentino Rusconi unter MIT-Lizenz; Kontakt über die <a href="https://github.com/valentinorusconi/parlino/issues">Issues auf GitHub</a>. Diese Seite setzt keine Cookies und lädt nichts von Dritten; nur deine Sprachwahl merkt sie sich im Browser.</span>
+      <span data-l="en">Parlino is an open-source project by Valentino Rusconi under the MIT licence; get in touch through the <a href="https://github.com/valentinorusconi/parlino/issues">issues on GitHub</a>. This page sets no cookies and loads nothing from third parties; it only remembers your language choice in your browser.</span>
+    </p>
+    <p>
+      <span data-l="de">Pino und die Illustrationen wurden für Parlino mit dem KI-Bilddienst Higgsfield erstellt; Bildschirmfotos und Video zeigen die echte App. Stimmen: Piper (paola, thorsten, ljspeech, ald), <a href="https://github.com/valentinorusconi/parlino/blob/main/audio/README.md#source-and-licensing">Quellen und Lizenzen</a>. Schriften: Fredoka und Nunito, SIL Open Font License.</span>
+      <span data-l="en">Pino and the illustrations were made for Parlino with the AI image service Higgsfield; the screenshots and the video show the real app. Voices: Piper (paola, thorsten, ljspeech, ald), <a href="https://github.com/valentinorusconi/parlino/blob/main/audio/README.md#source-and-licensing">sources and licences</a>. Fonts: Fredoka and Nunito, SIL Open Font License.</span>
+    </p>
+  </div>
+  <p class="foot-mark" aria-hidden="true" data-reveal="mark"><span class="fit">parl<span class="dot-i">ı<img src="assets/img/logo.webp" width="256" height="256" alt="" loading="lazy"></span>no</span></p>
+</footer>
+
+<!--@DATA-->
+<script type="application/json" id="course-data">{"order":["de-it","de-en","en-de","en-es","it-de"],"courses":{"de-it":{"ui":"de","to":"it","lesson":"Sag Hallo","phrase":"Ciao!","answer":"Hallo!","options":["Danke!","Hallo!","Gute Nacht!"],"tip":"Pino begrüsst dich mit «Ciao!». Das klingt wie «tschao»."},"de-en":{"ui":"de","to":"en","lesson":"Sag Hallo","phrase":"Hello!","answer":"Hallo!","options":["Danke!","Hallo!","Gute Nacht!"],"tip":"Pino begrüsst dich mit «Hello!». Das h am Anfang sprichst du wie im Deutschen."},"en-de":{"ui":"en","to":"de","lesson":"Say hello","phrase":"Hallo!","answer":"Hello!","options":["Thank you!","Hello!","Good night!"],"tip":"“Hallo!” is the easiest German greeting. Say it like “hello” with an open a, as in “father.”"},"en-es":{"ui":"en","to":"es","lesson":"Say hello","phrase":"¡Hola!","answer":"Hello!","options":["Thank you!","Hello!","Good evening!"],"tip":"Pino greets you with “¡Hola!”. The h is silent: “OH-lah”."},"it-de":{"ui":"it","to":"de","lesson":"Di’ ciao","phrase":"Hallo!","answer":"Ciao!","options":["Grazie!","Ciao!","Buonanotte!"],"tip":"Pino ti saluta con «Hallo!». La h si sente: è un soffio leggero, come quando appanni un vetro."}},"ui":{"de":{"task":"Wähle die richtige Übersetzung","check":"Prüfen","right":"Sehr gut!","solution":"Richtige Lösung:","hint":"Tipp","listen":"Anhören","slow":"Langsam anhören","next":"Weiter in der App","again":"Noch mal","answers":"Antworten","hearts":"5 Herzen","progress":"Fortschritt"},"en":{"task":"Choose the right translation","check":"Check","right":"Great job!","solution":"Correct answer:","hint":"Hint","listen":"Listen","slow":"Listen slowly","next":"Continue in the app","again":"Try again","answers":"Answers","hearts":"5 hearts","progress":"Progress"},"it":{"task":"Scegli la traduzione giusta","check":"Verifica","right":"Bravissimo!","solution":"Risposta giusta:","hint":"Suggerimento","listen":"Ascolta","slow":"Ascolta lentamente","next":"Continua nell’app","again":"Riprova","answers":"Risposte","hearts":"5 cuori","progress":"Progressi"}},"defaults":{"de":"de-it","en":"en-es"}}</script>
+<!--/@DATA-->
+</body>
+</html>
