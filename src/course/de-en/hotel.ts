@@ -1,0 +1,105 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  frontDesk: pair('front desk', 'die Rezeption'),
+  room: pair('room', 'das Zimmer'),
+  single: pair('a single room', 'ein Einzelzimmer'),
+  double: pair('a double room', 'ein Doppelzimmer'),
+  night: pair('for one night', 'für eine Nacht'),
+  nights: pair('for two nights', 'für zwei Nächte'),
+  reservation: pair('I have a reservation.', 'Ich habe eine Reservierung.'),
+  name: pair('Under what name?', 'Auf welchen Namen?'),
+  id: pair('ID', 'der Ausweis'),
+  key: pair('key', 'der Schlüssel'),
+  firstFloor: pair('first floor', 'das Erdgeschoss'),
+  secondFloor: pair('on the second floor', 'im ersten Stock'),
+  elevator: pair('elevator', 'der Aufzug'),
+  stairs: pair('stairs', 'die Treppe'),
+  breakfast: pair('breakfast', 'das Frühstück'),
+  included: pair('Is breakfast included?', 'Ist das Frühstück inklusive?'),
+  hours: pair('from seven to ten', 'von sieben bis zehn'),
+  bathroom: pair('bathroom', 'das Bad'),
+  towel: pair('towel', 'das Handtuch'),
+  wifi: pair('Wi-Fi', 'das WLAN'),
+  password: pair('password', 'das Passwort'),
+  broken: pair('It doesn’t work.', 'Es funktioniert nicht.'),
+  help: pair('Can you help me?', 'Können Sie mir helfen?'),
+}
+
+export const hotel: Unit = {
+  id: 'hotel',
+  title: 'Übernachte im Hotel',
+  tips: [
+    { title: 'Erster Stock oder Erdgeschoss?', text: 'In den USA ist der „first floor“ das Erdgeschoss. Ein Zimmer „on the second floor“ liegt also im ersten Stock. Briten zählen wie wir: Bei ihnen heißt das Erdgeschoss „ground floor“.' },
+    { title: 'Nicht mit do', text: 'Für „nicht“ brauchst du meist „don’t“ oder „doesn’t“: „It doesn’t work.“ Nach „is“ oder „can“ reicht „not“: „It’s not here.“' },
+    { title: 'Bekommen, nicht become', text: 'Falscher Freund: „become“ heißt „werden“. Wenn du etwas bekommen möchtest, sag „get“: „Can I get a towel?“' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('hotel-room', 'Wähle ein Zimmer', 'star', [
+      choice(w.room, ['das Haus', 'die Treppe'], '„Room“ ist ein Zimmer. Das oo klingt wie ein langes u: „ruum“.'),
+      choice(w.single, ['ein Doppelzimmer', 'ein Einzelbett'], '„Single“ heißt „einzeln“. Ein „single room“ ist ein Zimmer für eine Person.'),
+      choice(w.double, ['zwei Zimmer', 'ein Einzelzimmer'], '„Double“ heißt „doppelt“: ein Zimmer für zwei Personen, nicht zwei Zimmer.'),
+      choice(w.night, ['für einen Tag', 'für zwei Nächte'], '„Night“ kennst du aus „Good night!“. Mit „for“ gibst du die Dauer an.'),
+      gap(pair('A double room for two nights.', 'Ein Doppelzimmer für zwei Nächte.'), 'for', ['of', 'at'], 'Mit „for“ sagst du, wie lange: „for two nights“, für zwei Nächte.'),
+      bank(pair('A single room for one night.', 'Ein Einzelzimmer für eine Nacht.'), ['two', 'double'], 'Erst nennst du das Zimmer, dann die Dauer mit „for“.', 'For one night, a single room.'),
+    ]),
+    lesson('hotel-desk', 'An der Rezeption', 'star', [
+      choice(w.frontDesk, ['das Zimmer', 'der Aufzug'], 'Die Rezeption heißt in den USA meist „front desk“. „Reception“ verstehen dort aber auch alle.'),
+      choice(w.reservation, ['Ich möchte reservieren.', 'Ich suche das Hotel.'], '„I have“ heißt „ich habe“. Du hast also schon reserviert. In „reservation“ betonst du die Silbe „ej“.'),
+      choice(w.name, ['Für wie viele Nächte?', 'Für wie viele Personen?'], 'Mit „Under what name?“ fragt man dich nach dem Namen der Buchung.'),
+      listen(pair('It’s under Becker.', 'Sie läuft auf den Namen Becker.'), ['what', 'room'], 'Antworte mit „It’s under“ und dem Namen aus der Reservierung.'),
+      choice(w.id, ['der Schlüssel', 'der Koffer'], '„ID“ sprichst du „ai-dii“. Gemeint ist dein Ausweis oder Reisepass.'),
+      choice(w.key, ['das Zimmer', 'die Treppe'], '„Key“ klingt wie „kii“. Oft bekommst du eine „key card“, eine Schlüsselkarte.'),
+    ]),
+    lesson('hotel-floor', 'Finde dein Zimmer', 'headphones', [
+      choice(w.firstFloor, ['der Keller', 'der zweite Stock'], 'Achtung: In den USA ist der „first floor“ das Erdgeschoss! In Großbritannien heißt das Erdgeschoss „ground floor“.'),
+      choice(w.secondFloor, ['im Erdgeschoss', 'im dritten Stock'], 'In den USA ist der „second floor“ das erste Stockwerk über dem Erdgeschoss, also der erste Stock. Briten meinen damit den zweiten Stock.'),
+      listen(pair('Your room is on the second floor.', 'Ihr Zimmer ist im ersten Stock.'), ['first', 'in'], 'Vor dem Stockwerk steht „on“: „on the second floor“.'),
+      choice(w.elevator, ['die Treppe', 'der Schlüssel'], '„Elevator“ ist der Aufzug. In Großbritannien heißt er „lift“.'),
+      choice(w.stairs, ['der Aufzug', 'die Tür'], 'Die Treppe steht im Englischen meist in der Mehrzahl: „the stairs“.'),
+      listen(pair('The elevator is on the right.', 'Der Aufzug ist rechts.'), ['left', 'stairs'], 'Wo etwas ist, sagst du mit „on the right“ oder „on the left“: rechts oder links.'),
+    ]),
+    lesson('hotel-breakfast', 'Noch Zeit fürs Frühstück?', 'book', [
+      choice(w.breakfast, ['das Mittagessen', 'das Abendessen'], 'In „breakfast“ steckt „break the fast“: das Fasten brechen. Gemeint ist das Frühstück.'),
+      scene('story', [
+        w.included,
+        pair('Yes, breakfast is from seven to ten.', 'Ja, Frühstück gibt es von sieben bis zehn.'),
+        pair('Great! I’m always hungry in the morning.', 'Super! Morgens habe ich immer Hunger.'),
+      ], 'Bis wann gibt es Frühstück?', 'Bis zehn Uhr.', ['Bis sieben Uhr.', 'Bis halb neun.'], '„From seven to ten“ heißt „von sieben bis zehn“. Mit „to“ endet die Zeitspanne. Übrigens: Hunger „bist“ du auf Englisch: „I’m hungry“.'),
+      gap(w.included, 'included', ['include', 'including'], '„Included“ heißt „inklusive“. In dieser Frage endet das Wort auf -ed.'),
+      scene('story', [
+        pair('The next morning, Pino wakes up at ten fifteen.', 'Am nächsten Morgen wacht Pino um Viertel nach zehn auf.'),
+        pair('Oh no! No breakfast for me!', 'Oh nein! Kein Frühstück für mich!'),
+        pair('But across from the hotel, there’s a diner.', 'Aber gegenüber dem Hotel gibt es ein Diner.'),
+        pair('Pancakes for Pino!', 'Pfannkuchen für Pino!'),
+      ], 'Wo frühstückt Pino am Ende?', 'Im Diner gegenüber.', ['Im Hotel.', 'In seinem Zimmer.'], 'Pino wacht zu spät auf. Zum Glück gibt es „across from the hotel“, also gegenüber, ein Diner.'),
+      bank(w.hours, ['at', 'for'], '„From“ beginnt die Zeitspanne, „to“ beendet sie.'),
+      { ...speak(w.included, 'Betone in „included“ die zweite Silbe: „in-KLUU-did“. Am Ende der Frage geht die Stimme nach oben.'), alternatives: ['Is the breakfast included?'] },
+    ]),
+    lesson('hotel-help', 'Bitte um Hilfe', 'talk', [
+      choice(w.bathroom, ['das Schlafzimmer', 'der Schlüssel'], '„Bathroom“ ist das Bad. In den USA fragst du so auch höflich nach der Toilette. In Restaurants und Geschäften heißt sie oft „restroom“.'),
+      choice(w.towel, ['der Aufzug', 'der Koffer'], '„Towel“ klingt wie „tauel“. Ein Handtuch bekommst du mit „Can I get a towel?“.'),
+      scene('dialogue', [
+        pair('Hi, there’s no towel in the bathroom.', 'Hallo, im Bad ist kein Handtuch.'),
+        pair('Sorry about that! What’s your room number?', 'Das tut mir leid! Welche Zimmernummer haben Sie?'),
+      ], 'Du wohnst in Zimmer zehn. Was sagst du?', 'Room ten.', ['Room seven.', 'At ten.'], 'Für die Zimmernummer reicht „room“ und die Zahl. „At ten“ wäre eine Uhrzeit.'),
+      choice(w.help, ['Kann ich Ihnen helfen?', 'Können Sie das wiederholen?'], 'Im Englischen steht „me“ am Ende: „Can you help me?“. Im Deutschen kommt „mir“ vor „helfen“.'),
+      scene('dialogue', [
+        pair('The Wi-Fi doesn’t work. Can you help me?', 'Das WLAN funktioniert nicht. Können Sie mir helfen?'),
+        pair('Sure! Do you have the password?', 'Klar! Haben Sie das Passwort?'),
+      ], 'Du hast kein Passwort. Bitte darum.', 'No. Can I get the password, please?', ['Yes, I have the password.', 'No. Can I get the key, please?'], '„Can I get …?“ heißt „Kann ich … bekommen?“. Mit „the key“ würdest du um den Zimmerschlüssel bitten.'),
+      { ...speak(w.broken, '„Doesn’t“ ist die Kurzform von „does not“. Das t am Ende hörst du kaum.'), alternatives: ['It’s not working.'] },
+    ]),
+    lesson('hotel-review', 'Dein Aufenthalt', 'trophy', [
+      match([w.key, w.room, w.wifi, w.password], 'Der „key“ öffnet die Tür, das „password“ brauchst du fürs WLAN.'),
+      listen(pair('For two nights, a single room.', 'Für zwei Nächte, ein Einzelzimmer.'), ['one', 'double'], '„Two“ zählt die Nächte. „Single“ beschreibt das Zimmer.'),
+      write(w.reservation, '„I have a reservation“ ist die direkte Übersetzung. Ebenso üblich ist „I’ve got a reservation“.',
+        'I’ve got a reservation.', 'I made a reservation.', 'I have a booking.', 'I’ve got a booking.'),
+      gap(pair('The stairs are on the left.', 'Die Treppe ist links.'), 'are', ['is', 'am'], '„Stairs“ steht im Englischen in der Mehrzahl. Darum heißt es „are“.'),
+      bank(pair('The Wi-Fi doesn’t work.', 'Das WLAN funktioniert nicht.'), ['don’t', 'is'], 'Bei „it“ oder „the Wi-Fi“ verneinst du mit „doesn’t“. Das Verb „work“ bleibt dann ohne -s.'),
+      { ...speak(w.help, 'Mit „Can you …?“ bittest du höflich um etwas. Am Ende geht die Stimme nach oben.'), alternatives: ['Could you help me?'] },
+    ]),
+  ],
+}

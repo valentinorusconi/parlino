@@ -1,0 +1,108 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  pizza: pair('pizza', 'die Pizza'),
+  like: pair('I like pizza.', 'Ich mag Pizza.'),
+  movies: pair('the movies', 'das Kino'),
+  park: pair('park', 'der Park'),
+  tonight: pair('tonight', 'heute Abend'),
+  friday: pair('Friday', 'Freitag'),
+  saturday: pair('Saturday', 'Samstag'),
+  sunday: pair('Sunday', 'Sonntag'),
+  invite: pair('Do you want to get pizza?', 'Hast du Lust auf Pizza?'),
+  love: pair('I’d love to!', 'Sehr gern!'),
+  when: pair('What time should we meet?', 'Um wie viel Uhr treffen wir uns?'),
+  where: pair('Where should we meet?', 'Wo treffen wir uns?'),
+  sevenThirty: pair('at seven thirty', 'um halb acht'),
+  sounds: pair('Sounds good.', 'Klingt gut.'),
+  birthday: pair('birthday', 'der Geburtstag'),
+  gift: pair('gift', 'das Geschenk'),
+  cake: pair('cake', 'der Kuchen'),
+  happy: pair('Happy birthday!', 'Alles Gute zum Geburtstag!'),
+  sorry: pair('I’m sorry.', 'Es tut mir leid.'),
+  cant: pair('I can’t.', 'Ich kann nicht.'),
+  phone: pair('cell phone', 'das Handy'),
+  seeYou: pair('See you on Saturday!', 'Wir sehen uns am Samstag!'),
+  later: pair('See you later!', 'Bis später!'),
+}
+
+export const plans: Unit = {
+  id: 'plans',
+  title: 'Verabrede dich',
+  tips: [
+    { title: 'Ich mag …', text: '„I like pizza“ heißt „Ich mag Pizza“, ganz ohne Artikel. Bei „he“ und „she“ hängst du ein -s an: „Emma likes pizza.“' },
+    { title: 'Falsche Freunde', text: '„Gift“ ist ein Geschenk, kein Gift! Und dein Handy heißt „cell phone“. Das englische Wort „handy“ bedeutet „praktisch“.' },
+    { title: 'Erst die Person, dann das Verb', text: 'Steht im Deutschen eine Zeit vorne, rutscht das Verb vor die Person: „Heute Abend kann ich nicht.“ Im Englischen bleibt die Person vor dem Verb: „Tonight I can’t.“ Meist steht die Zeit aber am Ende: „I can’t tonight.“' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('plans-favorites', 'Erzähl, was du magst', 'star', [
+      image('pizza', w.pizza, ['cake', 'bread'], '„Pizza“ schreibt sich wie im Deutschen. Die beiden z klingen wie „ts“.'),
+      choice(w.like, ['Ich mache Pizza.', 'Magst du Pizza?'], '„I like“ heißt „ich mag“. Wenn du etwas ganz allgemein magst, steht kein „the“ davor.'),
+      choice(w.movies, ['das Theater', 'der Park'], '„The movies“ ist das Kino. Ins Kino gehst du mit „go to the movies“.'),
+      choice(w.park, ['das Kino', 'die Pizzeria'], 'Beim „park“ hörst du im amerikanischen Englisch das r deutlich.'),
+      choice(pair('Emma likes the park.', 'Emma mag den Park.'), ['Emma geht in den Park.', 'Magst du den Park?'], 'Bei „he“, „she“ oder einem Namen bekommt das Verb ein -s: „Emma likes“.'),
+      bank(pair('I like the park.', 'Ich mag den Park.'), ['likes', 'a'], 'Nach „I“ steht „like“ ohne -s.'),
+    ]),
+    lesson('plans-days', 'Plane dein Wochenende', 'star', [
+      choice(w.tonight, ['heute Morgen', 'morgen Abend'], 'In „tonight“ steckt „night“. Gemeint ist der heutige Abend.'),
+      choice(w.friday, ['Samstag', 'Sonntag'], '„Friday“ ist der Freitag. Wochentage schreibst du im Englischen immer groß.'),
+      choice(w.saturday, ['Freitag', 'Sonntag'], 'In „Saturday“ steckt der Planet Saturn. Betont wird die erste Silbe.'),
+      listen(pair('Saturday or Sunday?', 'Samstag oder Sonntag?'), ['Friday', 'and'], 'Das kurze „or“ lässt dir die Wahl zwischen den beiden Tagen am Wochenende.'),
+      match([w.tonight, w.friday, w.saturday, w.sunday], '„Friday, Saturday, Sunday“: Das „day“ am Ende entspricht dem deutschen „-tag“.'),
+      choice(w.invite, ['Wie viel kostet die Pizza?', 'Machst du eine Pizza?'], 'Mit „Do you want to …?“ schlägst du locker etwas vor. „Get pizza“ heißt hier: Pizza essen gehen.'),
+      { ...speak(w.love, 'Mit „I’d love to!“ nimmst du eine Einladung herzlich an. Betone „love“.'), alternatives: ['With pleasure!'] },
+    ]),
+    lesson('plans-meet', 'Wann und wo?', 'headphones', [
+      choice(w.when, ['Wo treffen wir uns?', 'Wann fährt der Zug?'], '„What time“ fragt nach der Uhrzeit. „Should we meet“ heißt „sollen wir uns treffen“.'),
+      listen(w.sevenThirty, ['eight', 'ten'], 'Sieben plus dreißig Minuten: „seven thirty“ ist halb acht.'),
+      choice(w.where, ['Um wie viel Uhr treffen wir uns?', 'Wo wohnst du?'], '„Where“ fragt nach dem Ort. Der Rest der Frage bleibt gleich.'),
+      listen(pair('Let’s meet at the park.', 'Treffen wir uns im Park.'), ['movies', 'in'], 'Mit „Let’s“ machst du einen Vorschlag: „Let’s meet“ heißt „Treffen wir uns“.'),
+      choice(w.sounds, ['Es geht mir gut.', 'Ich kann nicht.'], '„Sounds good“ heißt „klingt gut“. So stimmst du einem Plan zu.'),
+      speak(w.later, 'Wörtlich heißt „See you later!“ „Bis später!“. Oft ist es aber einfach ein lockeres „Tschüss!“, auch wenn ihr euch erst Tage später wiederseht.'),
+    ]),
+    lesson('plans-surprise', 'Eine Überraschung für Jake', 'book', [
+      choice(w.birthday, ['das Wochenende', 'die Party'], '„Birthday“ ist der Geburtstag. „Jake’s birthday“ ist Jakes Geburtstag.'),
+      scene('story', [
+        pair('Today is Jake’s birthday.', 'Heute hat Jake Geburtstag.'),
+        pair('Emma and Pino are at a store.', 'Emma und Pino sind in einem Laden.'),
+        pair('What’s a good gift for Jake?', 'Was ist ein gutes Geschenk für Jake?'),
+        pair('He loves baseball. Let’s get a baseball cap!', 'Er liebt Baseball. Lass uns eine Baseballkappe kaufen!'),
+      ], 'Was kaufen Emma und Pino für Jake?', 'Eine Baseballkappe.', ['Einen Kuchen.', 'Ein Handy.'], 'Jake liebt Baseball, darum kaufen die beiden eine „baseball cap“, eine Kappe.'),
+      choice(w.gift, ['das Gift', 'der Kuchen'], 'Falscher Freund: „gift“ ist ein Geschenk. Gift heißt auf Englisch „poison“.'),
+      scene('story', [
+        pair('At the party, Jake opens the gift.', 'Auf der Party öffnet Jake das Geschenk.'),
+        pair('A cap! Thank you!', 'Eine Kappe! Danke!'),
+        pair('Then Emma brings a big cake.', 'Dann bringt Emma einen großen Kuchen.'),
+        pair('Happy birthday, Jake!', 'Alles Gute zum Geburtstag, Jake!'),
+      ], 'Wer bringt den Kuchen?', 'Emma.', ['Pino.', 'Jake.'], 'Emma bringt den „big cake“. „Happy birthday!“ ist der Glückwunsch zum Geburtstag.'),
+      match([w.birthday, w.cake, w.gift, w.pizza], 'Zur Party gehören „cake“ und ein „gift“. Und vielleicht noch „pizza“!'),
+      speak(w.happy, 'Das th in „birthday“ ist stimmlos wie in „thanks“. Die Zunge liegt leicht zwischen den Zähnen.'),
+    ]),
+    lesson('plans-invite', 'Mach einen Gegenvorschlag', 'talk', [
+      choice(w.sorry, ['Freut mich.', 'Das passt gut.'], '„I’m sorry“ heißt „Es tut mir leid“. So leitest du eine Absage freundlich ein.'),
+      choice(w.cant, ['Ich will nicht.', 'Ich weiß es nicht.'], '„Can’t“ ist die Kurzform von „cannot“. „Ich will nicht“ hieße „I don’t want to“. Vorsicht: „I will“ bedeutet „ich werde“, nicht „ich will“.'),
+      scene('dialogue', [
+        pair('Hi, Pino! Are you free tonight?', 'Hallo, Pino! Hast du heute Abend Zeit?'),
+        w.invite,
+      ], 'Sag für heute ab und schlag Samstag vor.', 'I can’t tonight. Saturday?', ['I’d love to! See you tonight!', 'I can’t. Sunday?'], '„I can’t“ ist die Absage. Der Tag als kurze Frage reicht schon für den Gegenvorschlag.'),
+      choice(w.phone, ['die Telefonzelle', 'das Festnetz'], 'Falscher Freund: Dein Handy heißt „cell phone“ oder kurz „phone“. „Cell“ steht für die Funkzellen des Netzes. „Handy“ bedeutet auf Englisch „praktisch“.'),
+      scene('dialogue', [
+        pair('Saturday works! At seven thirty?', 'Samstag passt! Um halb acht?'),
+        pair('Yes. Where should we meet?', 'Ja. Wo treffen wir uns?'),
+        pair('In front of the pizza place.', 'Vor der Pizzeria.'),
+      ], 'Bestätige das Treffen am vereinbarten Tag.', w.seeYou.phrase, ['See you on Sunday!', 'I’m sorry, I can’t.'], 'Ihr habt euch auf „Saturday“, also Samstag, geeinigt.'),
+      { ...speak(w.seeYou, 'Vor Wochentagen steht „on“: „on Saturday“. Im Alltag lassen Amerikaner es oft weg.'), alternatives: ['See you Saturday!'] },
+    ]),
+    lesson('plans-review', 'Ein Abend mit Freunden', 'trophy', [
+      match([w.invite, w.love, w.sorry, w.later], 'Auf „Do you want to …?“ passt „I’d love to!“. Mit „I’m sorry“ leitest du eher eine Absage ein.'),
+      gap(pair('Emma likes the movies.', 'Emma mag das Kino.'), 'likes', ['like', 'liking'], 'Bei Emma, also „she“, hängst du ein -s an: „likes“.'),
+      listen(pair('Friday at eight at the movies.', 'Freitag um acht im Kino.'), ['Saturday', 'park'], 'Du hörst zuerst den Tag, dann die Uhrzeit und zuletzt den Ort.'),
+      write(w.where, '„Where“ fragt nach dem Treffpunkt. Auch „Where do we meet?“ ist möglich.', 'Where do we meet?', 'Where are we meeting?', 'Where shall we meet?', 'Where can we meet?'),
+      bank(pair('Let’s meet in front of the pizza place.', 'Treffen wir uns vor der Pizzeria.'), ['at', 'on'], '„In front of“ heißt „vor“. Die drei Wörter gehören zusammen.'),
+      { ...speak(pair('Sounds good, see you later!', 'Klingt gut, bis später!'), '„Sounds good“ bestätigt den Plan, „See you later!“ ist ein lockerer Abschied.'),
+        alternatives: ['That sounds good, see you later!'] },
+    ]),
+  ],
+}

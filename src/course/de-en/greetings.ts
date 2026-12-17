@@ -1,0 +1,105 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  hello: pair('Hello!', 'Hallo!'),
+  thanks: pair('Thank you!', 'Danke!'),
+  morning: pair('Good morning!', 'Guten Morgen!'),
+  bye: pair('Goodbye!', 'Auf Wiedersehen!'),
+  name: pair('What’s your name?', 'Wie heißt du?'),
+  emma: pair('My name is Emma.', 'Ich heiße Emma.'),
+  pino: pair('I’m Pino.', 'Ich bin Pino.'),
+  nice: pair('Nice to meet you!', 'Freut mich!'),
+  you: pair('And you?', 'Und du?'),
+  how: pair('How are you?', 'Wie geht es dir?'),
+  fine: pair('Fine, thanks!', 'Gut, danke!'),
+  great: pair('Great!', 'Super!'),
+  notBad: pair('Not bad.', 'Nicht schlecht.'),
+  evening: pair('Good evening!', 'Guten Abend!'),
+  night: pair('Good night!', 'Gute Nacht!'),
+  tomorrow: pair('See you tomorrow!', 'Bis morgen!'),
+  soon: pair('See you soon!', 'Bis bald!'),
+  sorry: pair('Sorry!', 'Tut mir leid!'),
+  yes: pair('Yes.', 'Ja.'),
+  no: pair('No.', 'Nein.'),
+  please: pair('Please.', 'Bitte.'),
+  welcome: pair('You’re welcome!', 'Gern geschehen!'),
+}
+
+export const greetings: Unit = {
+  id: 'greetings',
+  title: 'Begrüße andere',
+  tips: [
+    { title: 'Hallo und tschüss', text: '„Hello!“ passt immer, „Hi!“ klingt lockerer und ist in den USA ganz alltäglich. Zum Abschied sagst du „Goodbye!“, im Alltag meist kurz „Bye!“.' },
+    { title: 'Kurz und bündig', text: 'Im Gespräch ziehen Amerikaner Wörter gern zusammen: „I’m“ steht für „I am“, „What’s“ für „What is“. Der Apostroph zeigt, wo Buchstaben fehlen. Beide Formen sind richtig.' },
+    { title: 'Zweimal bitte', text: 'Das deutsche „bitte“ hat im Englischen zwei Partner. Bittest du um etwas, sag „please“. Bedankt sich jemand bei dir, antworte mit „You’re welcome!“.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('greetings-hello', 'Sag Hallo', 'star', [
+      choice(w.hello, ['Danke!', 'Gute Nacht!'], 'Pino begrüßt dich mit „Hello!“. Das h am Anfang sprichst du wie im Deutschen.'),
+      choice(w.thanks, ['Hallo!', 'Bis morgen!'], 'Mit „Thank you!“ bedankst du dich. Für das th legst du die Zungenspitze leicht zwischen die Zähne.'),
+      choice(w.morning, ['Gute Nacht!', 'Auf Wiedersehen!'], '„Morning“ ist der Morgen. „Good morning!“ sagst du ungefähr bis zum Mittag.'),
+      choice(w.bye, ['Danke!', 'Guten Morgen!'], 'Mit „Goodbye!“ verabschiedest du dich. Im Alltag hörst du meist das kurze „Bye!“.'),
+      match([w.hello, w.thanks, w.morning, w.bye], '„Hello!“ und „Good morning!“ sagst du zur Begrüßung, „Goodbye!“ zum Abschied. Mit „Thank you!“ bedankst du dich.'),
+      bank(pair('Hello, Pino!', 'Hallo, Pino!'), ['good', 'you'], 'Setze den Namen direkt hinter den Gruß: „Hello, Pino!“'),
+    ]),
+    lesson('greetings-names', 'Stell dich vor', 'star', [
+      choice(w.name, ['Wie geht es dir?', 'Wo wohnst du?'], 'Wörtlich fragst du „Was ist dein Name?“. „What’s“ ist die Kurzform von „What is“.'),
+      choice(w.emma, ['Das ist Emma.', 'Wie heißt du, Emma?'], 'Auf „What’s your name?“ antwortest du mit „My name is …“ und deinem Namen.'),
+      gap(w.emma, 'is', ['are', 'am'], '„My name is Emma“ heißt wörtlich „Mein Name ist Emma“. Zu „my name“ gehört „is“.'),
+      choice(w.pino, ['Hallo, Pino!', 'Das ist Pino.'], '„I’m“ ist die Kurzform von „I am“: „ich bin“. Das Wort „I“ schreibst du immer groß.'),
+      choice(w.nice, ['Tut mir leid!', 'Bis bald!'], '„Nice to meet you!“ sagst du, wenn du jemanden kennenlernst. Auf Deutsch passt „Freut mich!“.'),
+      { ...speak(w.emma, 'In „name“ klingt das a wie „ej“: „nejm“. Das s in „is“ summt weich.'), alternatives: ['My name’s Emma.', 'I’m Emma.'] },
+    ]),
+    lesson('greetings-feelings', 'Frag nach dem Befinden', 'headphones', [
+      choice(w.how, ['Wie heißt du?', 'Wer ist das?'], '„How“ heißt „wie“. In den USA ist „How are you?“ oft einfach ein freundlicher Gruß.'),
+      choice(w.fine, ['Super!', 'Nein, danke!'], '„Fine“ heißt hier „gut“. Mit „thanks“ bedankst du dich für die Nachfrage.'),
+      listen(w.how, ['is', 'name'], 'Hör genau hin: Schnell gesprochen verschmelzen „are“ und „you“ fast zu einem Wort.'),
+      choice(w.notBad, ['Sehr gut!', 'Bis bald!'], '„Not bad“ heißt „nicht schlecht“. „Not“ steht wie im Deutschen vor dem Wort „bad“.'),
+      listen(pair('Fine, thanks! And you?', 'Gut, danke! Und dir?'), ['how', 'my'], 'Erst kommt die Antwort „Fine, thanks!“, dann die kurze Gegenfrage „And you?“.'),
+      { ...speak(w.how, 'Sprich „how“ wie „hau“ und „you“ wie „ju“. Am Ende der Frage geht die Stimme nach unten.'), alternatives: ['How are you doing?'] },
+    ]),
+    lesson('greetings-evening', 'Ein Abend mit Rosa', 'book', [
+      choice(w.evening, ['Guten Morgen!', 'Gute Nacht!'], '„Evening“ ist der Abend. Mit „Good evening!“ begrüßt du jemanden am Abend.'),
+      scene('story', [
+        pair('It’s a warm evening in Chicago.', 'Es ist ein warmer Abend in Chicago.'),
+        pair('Pino meets Rosa, his neighbor.', 'Pino trifft Rosa, seine Nachbarin.'),
+        pair('Good evening, Rosa! How are you?', 'Guten Abend, Rosa! Wie geht es dir?'),
+        pair('Great, thank you! And you?', 'Super, danke! Und dir?'),
+      ], 'Wie geht es Rosa?', 'Super.', ['Nicht schlecht.', 'Schlecht.'], 'Rosa antwortet „Great!“. Das ist mehr als nur „gut“: super!'),
+      choice(w.night, ['Guten Abend!', 'Bis morgen!'], '„Good night!“ ist kein Gruß zum Ankommen. Du sagst es nur zum Abschied am Abend oder vor dem Schlafengehen.'),
+      scene('story', [
+        pair('The next morning, Pino sees Rosa again.', 'Am nächsten Morgen sieht Pino Rosa wieder.'),
+        pair('Good night, Rosa!', 'Gute Nacht, Rosa!'),
+        pair('Good night? It’s nine in the morning, Pino!', 'Gute Nacht? Es ist neun Uhr morgens, Pino!'),
+        pair('Oops! Good morning!', 'Ups! Guten Morgen!'),
+      ], 'Was macht Pino falsch?', 'Er sagt am Morgen „Gute Nacht“.', ['Er vergisst Rosas Namen.', 'Er kommt zu spät.'], 'Am Morgen grüßt du mit „Good morning!“. „Good night!“ passt erst am Abend zum Abschied.'),
+      match([w.evening, w.night, w.tomorrow, w.great], 'Mit „Good evening!“ begrüßt du jemanden am Abend, mit „Good night!“ verabschiedest du dich.'),
+      bank(w.tomorrow, ['good', 'night'], 'Wörtlich heißt „See you tomorrow!“ „Wir sehen uns morgen!“. Hinter „See you“ steht, wann ihr euch wiederseht.'),
+    ]),
+    lesson('greetings-polite', 'Bleib höflich', 'talk', [
+      choice(w.sorry, ['Danke!', 'Freut mich!'], 'Mit „Sorry!“ entschuldigst du dich, zum Beispiel wenn du jemanden aus Versehen anrempelst.'),
+      scene('dialogue', [
+        pair('Hi! Are you Emma?', 'Hallo! Bist du Emma?'),
+        pair('No, I’m Mia. And you?', 'Nein, ich bin Mia. Und du?'),
+      ], 'Stell dich als Pino vor.', 'I’m Pino.', ['Hello, Pino!', 'Are you Pino?'], '„I’m“ heißt „ich bin“. Mit „Are you …?“ würdest du fragen: „Bist du …?“'),
+      choice(w.please, ['Tut mir leid!', 'Vielen Dank!'], '„Please“ macht eine Bitte höflicher. Meist steht es am Ende: „A coffee, please.“'),
+      scene('dialogue', [
+        pair('Can you say that again, please?', 'Kannst du das bitte noch mal sagen?'),
+        pair('Sure. My name is Pino.', 'Klar. Ich heiße Pino.'),
+        w.thanks,
+      ], 'Antworte mit „Gern geschehen!“.', 'You’re welcome!', ['Please!', 'Sorry!'], 'Auf „Thank you!“ antwortest du mit „You’re welcome!“. „Please“ gehört zur Bitte davor.'),
+      match([w.yes, w.no, w.please, w.welcome], 'Das deutsche „bitte“ hat zwei Partner: „Please“ für eine Bitte und „You’re welcome!“ als Antwort auf einen Dank.'),
+      choice(w.soon, ['Guten Tag!', 'Gute Nacht!'], 'Mit „See you soon!“ sagst du „Bis bald!“, ohne einen Tag zu nennen.'),
+    ]),
+    lesson('greetings-review', 'Vom Hallo zum Abschied', 'trophy', [
+      match([w.name, w.how, w.you, w.nice], '„What’s your name?“ fragt nach dem Namen, „How are you?“ nach dem Befinden.'),
+      listen(w.notBad, ['fine', 'great'], 'Du hörst nur zwei kurze Wörter. Das t am Ende von „not“ ist oft kaum zu hören.'),
+      gap(pair('And you? What’s your name?', 'Und du? Wie heißt du?'), 'your', ['my', 'you'], '„Your“ heißt „dein“. Du fragst nach dem Namen deines Gegenübers.'),
+      write(w.emma, 'Schreib „My name is“ vor den Namen. Auch „I’m Emma“ ist eine ganz natürliche Vorstellung.', 'My name’s Emma.', 'I’m Emma.'),
+      bank(w.fine, ['nice', 'how'], 'Nach „Fine“ bedankst du dich mit „thanks“.'),
+      speak(w.soon, 'Das s am Anfang ist scharf wie in „Bus“, das oo lang wie das u in „Schuh“.'),
+    ]),
+  ],
+}

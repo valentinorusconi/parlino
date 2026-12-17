@@ -1,0 +1,106 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  mother: pair('my mother', 'meine Mutter'),
+  father: pair('my father', 'mein Vater'),
+  sister: pair('my sister', 'meine Schwester'),
+  brother: pair('my brother', 'mein Bruder'),
+  family: pair('family', 'die Familie'),
+  who: pair('Who’s that?', 'Wer ist das?'),
+  lena: pair('This is Lena.', 'Das ist Lena.'),
+  jake: pair('This is Jake, my brother.', 'Das ist Jake, mein Bruder.'),
+  friend: pair('a friend', 'ein Freund, eine Freundin'),
+  his: pair('His name is Jake.', 'Er heißt Jake.'),
+  house: pair('house', 'das Haus'),
+  apartment: pair('apartment', 'die Wohnung'),
+  where: pair('Where do you live?', 'Wo wohnst du?'),
+  chicago: pair('I live in Chicago.', 'Ich wohne in Chicago.'),
+  origin: pair('Where are you from?', 'Woher kommst du?'),
+  berlin: pair('I’m from Berlin.', 'Ich komme aus Berlin.'),
+  photo: pair('photo', 'das Foto'),
+  grandparents: pair('grandparents', 'die Großeltern'),
+  dog: pair('dog', 'der Hund'),
+  english: pair('Do you speak English?', 'Sprichst du Englisch?'),
+  little: pair('a little', 'ein bisschen'),
+  german: pair('I speak German.', 'Ich spreche Deutsch.'),
+  slowly: pair('More slowly, please.', 'Langsamer, bitte.'),
+}
+
+export const people: Unit = {
+  id: 'people',
+  title: 'Stell Menschen vor',
+  tips: [
+    { title: 'Fragen mit do', text: 'Viele Fragen brauchen im Englischen das Hilfswort „do“: „Where do you live?“ Wörtlich heißt das „Wo tust du wohnen?“. Bei „are“, „is“ und „can“ fällt es weg: „Where are you from?“' },
+    { title: 'Das -s bei he und she', text: 'Bei „he“, „she“ und „it“ bekommt das Verb ein -s: „I live“, aber „she lives“. So ist es bei fast allen Verben.' },
+    { title: 'Wer ist wo?', text: 'Vorsicht, Verwechslungsgefahr: „who“ heißt „wer“, „where“ heißt „wo“. Sprachen schreibst du groß: „English“, „German“.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('people-family', 'Sprich über deine Familie', 'star', [
+      choice(w.mother, ['mein Vater', 'meine Schwester'], '„Mother“ ist die Mutter. „My“ heißt „mein“ oder „meine“ und bleibt immer gleich.'),
+      choice(w.father, ['mein Bruder', 'meine Mutter'], '„Father“ ist der Vater. Im Alltag sagen viele Amerikaner einfach „mom“ und „dad“.'),
+      choice(w.sister, ['meine Mutter', 'mein Bruder'], '„Sister“ ist die Schwester. Das s am Anfang sprichst du scharf wie in „Bus“.'),
+      choice(w.brother, ['mein Vater', 'meine Schwester'], 'In „brother“ hörst du das weiche th wie in „the“. Es bedeutet „Bruder“.'),
+      match([w.mother, w.father, w.sister, w.brother], 'Ein Wort für alle: „my mother“, „my father“, „my sister“, „my brother“. Im Deutschen wechselst du zwischen „mein“ und „meine“.'),
+      gap(pair('Kate is my sister.', 'Kate ist meine Schwester.'), 'my', ['me', 'mine'], '„My“ steht vor einem Nomen: „my sister“. „Mine“ steht allein: „It’s mine.“'),
+    ]),
+    lesson('people-introductions', 'Wer ist das?', 'star', [
+      choice(w.who, ['Wo ist das?', 'Wie geht es dir?'], 'Vorsicht, Verwechslungsgefahr: „who“ heißt „wer“, nicht „wo“!'),
+      choice(w.lena, ['Ich bin Lena.', 'Wie heißt Lena?'], 'Mit „This is …“ stellst du jemanden vor, egal ob Mann oder Frau.'),
+      choice(pair('Lena is a friend.', 'Lena ist eine Freundin.'), ['Lena ist meine Schwester.', 'Lena hat eine Freundin.'], '„Friend“ passt für Frauen und Männer. Bei Lena heißt es auf Deutsch „eine Freundin“.'),
+      choice(pair('Sam is a friend.', 'Sam ist ein Freund.'), ['Sam ist mein Bruder.', 'Sam hat einen Freund.'], 'Dasselbe Wort für Sam: „a friend“ heißt hier „ein Freund“.'),
+      gap(w.jake, 'This', ['These', 'Those'], '„This“ zeigt auf eine einzelne Person. „These“ und „those“ stehen für mehrere.'),
+      bank(pair('This is my brother.', 'Das ist mein Bruder.'), ['me', 'sister'], 'Erst stellst du vor: „This is …“. Dann sagst du, wer die Person ist: „my brother“.'),
+    ]),
+    lesson('people-cities', 'Wo wohnst du?', 'headphones', [
+      image('home', w.house, ['family', 'photo'], '„House“ ist ein Haus. Das ou klingt wie das au in „Haus“.'),
+      choice(w.apartment, ['das Haus', 'das Zimmer'], 'Ein „apartment“ ist eine ganz normale Wohnung. In Großbritannien sagt man „flat“.'),
+      choice(w.where, ['Woher kommst du?', 'Wen besuchst du?'], '„Where“ heißt „wo“, nicht „wer“! In der Frage brauchst du das Hilfswort „do“.'),
+      listen(w.chicago, ['from', 'lives'], 'Du hörst „I live“ ohne s. Vor dem Städtenamen steht „in“.'),
+      choice(w.origin, ['Wo wohnst du?', 'Wer bist du?'], 'Mit „Where … from?“ fragst du nach der Herkunft. „From“ steht am Ende der Frage.'),
+      listen(w.berlin, ['in', 'live'], '„I’m from“ und der Stadtname sagen, woher du kommst. Berlin klingt auf Englisch fast gleich.'),
+    ]),
+    lesson('people-photo', 'Ein Foto von Thanksgiving', 'book', [
+      choice(w.family, ['die Freunde', 'das Haus'], 'Bei „family“ liegt die Betonung auf der ersten Silbe: „FÄ-mi-li“.'),
+      scene('story', [
+        pair('Emma shows Pino a photo of her family.', 'Emma zeigt Pino ein Foto von ihrer Familie.'),
+        pair('This is Thanksgiving at my grandparents’ house.', 'Das ist Thanksgiving bei meinen Großeltern.'),
+        pair('The tall man is my father.', 'Der große Mann ist mein Vater.'),
+        pair('And the boy with the dog?', 'Und der Junge mit dem Hund?'),
+        pair('That’s Jake, my brother.', 'Das ist Jake, mein Bruder.'),
+      ], 'Wer ist der Junge mit dem Hund?', 'Emmas Bruder.', ['Emmas Vater.', 'Emmas Großvater.'], '„That’s Jake, my brother“: Emma zeigt auf ihren Bruder. „The tall man“ ist ihr Vater.'),
+      gap(pair('Kate lives in an apartment.', 'Kate wohnt in einer Wohnung.'), 'lives', ['live', 'living'], 'Nach „Kate“, also „she“, bekommt das Verb ein -s: „she lives“.'),
+      scene('story', [
+        pair('Who’s that under the table?', 'Wer ist das unter dem Tisch?'),
+        pair('That’s our dog. His name is Buddy.', 'Das ist unser Hund. Er heißt Buddy.'),
+        pair('He loves turkey!', 'Er liebt Truthahn!'),
+      ], 'Was mag Buddy besonders?', 'Truthahn.', ['Kuchen.', 'Pizza.'], 'Zu Thanksgiving gibt es in den USA traditionell Truthahn, auf Englisch „turkey“. Buddy liebt ihn.'),
+      match([w.photo, w.grandparents, w.dog, w.family], '„Grandparents“ sind die Großeltern. Oma und Opa heißen oft „grandma“ und „grandpa“.'),
+      bank(w.his, ['he', 'my'], '„His“ heißt „sein“, wörtlich also „Sein Name ist Jake“. So sagst du, wie jemand heißt.', 'Jake is his name.'),
+    ]),
+    lesson('people-languages', 'Sprich über Sprachen', 'talk', [
+      choice(w.english, ['Sprichst du Deutsch?', 'Kommst du aus England?'], 'Auch hier hilft „do“ beim Fragen: „Do you speak …?“. Sprachen schreibst du auf Englisch groß.'),
+      scene('dialogue', [
+        pair('Hi, I’m Jake. Where are you from?', 'Hallo, ich bin Jake. Woher kommst du?'),
+        w.berlin,
+        w.english,
+      ], 'Sag, dass du ein bisschen Englisch sprichst.', 'Yes, a little.', ['No, only German.', 'Yes, I’m from Berlin.'], '„A little“ heißt „ein bisschen“. Kurz und freundlich: „Yes, a little.“'),
+      choice(w.german, ['Sprichst du Deutsch?', 'Ich spreche Englisch.'], '„German“ heißt „Deutsch“. Das Land Deutschland heißt „Germany“.'),
+      scene('dialogue', [
+        pair('Am I talking too fast?', 'Rede ich zu schnell?'),
+        pair('Yes, a little.', 'Ja, ein bisschen.'),
+      ], 'Bitte Jake, langsamer zu sprechen.', w.slowly.phrase, ['Faster, please.', 'Fine, thanks.'], '„More slowly“ heißt „langsamer“. Mit „faster“ würdest du um mehr Tempo bitten.'),
+      { ...speak(w.slowly, 'In „slowly“ klingt das ow wie „ou“: „SLOU-li“. Mit „please“ klingt die Bitte freundlich.'), alternatives: ['Slower, please.'] },
+      bank(pair('I speak English and German.', 'Ich spreche Englisch und Deutsch.'), ['speaks', 'do'], 'Das kleine „and“ verbindet die beiden Sprachen.', 'I speak German and English.'),
+    ]),
+    lesson('people-review', 'Ein neues Gesicht', 'trophy', [
+      match([w.who, w.where, w.origin, w.english], 'Fragewörter im Überblick: „who“ heißt „wer“, „where“ heißt „wo“. Mit „from“ fragst du nach der Herkunft.'),
+      gap(w.where, 'do', ['does', 'are'], 'Bei „you“ steht in der Frage „do“. „Does“ gehört zu „he“, „she“ und „it“.'),
+      listen(w.origin, ['live', 'is'], 'Bei „Where are you from?“ kommt „from“ ganz am Ende. Im Deutschen steht „woher“ vorne.'),
+      write(w.chicago, 'Vor dem Städtenamen steht „in“. Das Hilfswort „do“ brauchst du nur in der Frage, nicht in der Antwort.', 'I’m living in Chicago.'),
+      bank(pair('This is my mother.', 'Das ist meine Mutter.'), ['me', 'his'], '„This is“ stellt die Person vor, „my mother“ sagt, wer sie ist.'),
+      speak(w.father, 'Das th in „father“ ist weich und summend, wie in „the“.'),
+    ]),
+  ],
+}
