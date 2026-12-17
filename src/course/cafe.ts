@@ -1,0 +1,105 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from './author'
+import type { Unit } from './types'
+
+const w = {
+  coffee: pair('il caffè', 'der Kaffee'),
+  water: pair("l'acqua", 'das Wasser'),
+  tea: pair('il tè', 'der Tee'),
+  milk: pair('il latte', 'die Milch'),
+  order: pair('Vorrei un caffè.', 'Ich hätte gern einen Kaffee.'),
+  teaPlease: pair('Un tè, per favore.', 'Einen Tee, bitte.'),
+  pastry: pair('il cornetto', 'das Hörnchen'),
+  ice: pair('il gelato', 'das Eis'),
+  withMilk: pair('con latte', 'mit Milch'),
+  noSugar: pair('senza zucchero', 'ohne Zucker'),
+  sugar: pair('lo zucchero', 'der Zucker'),
+  mine: pair('per me', 'für mich'),
+  cappuccino: pair('il cappuccino', 'der Cappuccino'),
+  cup: pair('la tazza', 'die Tasse'),
+  table: pair('il tavolo', 'der Tisch'),
+  still: pair('acqua naturale', 'stilles Wasser'),
+  sparkling: pair('acqua frizzante', 'Wasser mit Kohlensäure'),
+  bill: pair('Il conto, per favore.', 'Die Rechnung, bitte.'),
+  price: pair('Quanto costa?', 'Wie viel kostet das?'),
+  two: pair('due euro', 'zwei Euro'),
+  card: pair('Posso pagare con la carta?', 'Kann ich mit Karte bezahlen?'),
+}
+
+export const cafe: Unit = {
+  id: 'cafe',
+  title: 'Bestelle im Café',
+  tips: [
+    { title: 'Ein Kaffee an der Bar', text: 'In Italien bekommst du für „un caffè“ meist einen Espresso. Möchtest du einen Cappuccino, bestell direkt „un cappuccino“.' },
+    { title: 'Ein Wunsch', text: '„Vorrei“ heißt „ich hätte gern“. Dahinter kommt deine Bestellung: „Vorrei un tè.“ Noch kürzer geht es mit „Un tè, per favore.“' },
+    { title: 'Mit oder ohne?', text: '„Con“ heißt „mit“, „senza“ heißt „ohne“. Probier beide mit „zucchero“ für Zucker oder „latte“ für Milch.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('cafe-drinks', 'Erkenne die Getränke', 'star', [
+      image('coffee', w.coffee, ['il tè', 'il latte'], 'In „caffè“ trägt das letzte e den Akzent. Darauf liegt die Betonung.'),
+      choice(w.tea, ['der Kaffee', 'die Milch'], 'Auch „tè“ trägt einen Akzent. Ohne Akzent bedeutet „te“ etwas anderes, zum Beispiel „dich“.'),
+      choice(w.milk, ['das Wasser', 'der Zucker'], '„Latte“ allein heißt Milch. Für Milchkaffee sagst du „caffellatte“.'),
+      image('water', w.water, ['il caffè', 'il latte'], 'Vor dem a von „acqua“ wird der Artikel „la“ zu „l’“.'),
+      match([w.coffee, w.milk, w.water, w.tea], 'Lern den Artikel gleich mit: „il latte“ ist im Italienischen männlich, „die Milch“ im Deutschen weiblich.'),
+      speak(w.coffee, 'Halte das doppelte f in „caffè“ einen Moment lang.'),
+    ]),
+    lesson('cafe-order', 'Sag, was du möchtest', 'star', [
+      choice(w.order, ['Ich bezahle den Kaffee.', 'Ich hätte gern einen Tee.'], '„Vorrei“ ist eine höfliche Art zu sagen, was du möchtest.'),
+      gap(w.order, 'un', ['una', 'uno'], 'Vor dem normalen k-Laut von „caffè“ steht „un“: „un caffè“.'),
+      choice(w.teaPlease, ['Einen Kaffee, bitte.', 'Einen Tee mit Milch.'], 'Beim Bestellen reicht das Getränk mit „per favore“ dahinter.'),
+      choice(w.pastry, ['die Tasse', 'das Eis'], 'Ein „cornetto“ ist ein gebogenes Frühstücksgebäck, ähnlich einem Croissant.'),
+      image('ice', w.ice, ['il cornetto', 'il caffè'], '„Gelato“ ist Speiseeis. Das g vor dem e klingt wie „dsch“.'),
+      bank(pair('Vorrei un cornetto.', 'Ich hätte gern ein Hörnchen.'), ['tè', 'il'], 'Nach „vorrei“ kannst du das Getränk einfach durch „un cornetto“ ersetzen.'),
+    ]),
+    lesson('cafe-extras', 'Mit Milch oder ohne?', 'headphones', [
+      choice(w.withMilk, ['ohne Milch', 'mit Zucker'], '„Con“ verbindet das Getränk mit einer Zutat.'),
+      choice(w.noSugar, ['mit Zucker', 'ohne Milch'], '„Senza“ lässt etwas weg. „Senza zucchero“ bedeutet also „ohne Zucker“.'),
+      listen(pair('Un tè con latte.', 'Einen Tee mit Milch.'), ['senza', 'zucchero'], 'Nach „tè“ hörst du das kurze Wort „con“.'),
+      choice(w.mine, ['für dich', 'für uns'], 'Bei einer gemeinsamen Bestellung markiert „per me“ deinen eigenen Wunsch.'),
+      listen(pair('Per me un cappuccino senza zucchero.', 'Für mich einen Cappuccino ohne Zucker.'), ['con', 'latte'], '„Per me“ steht hier vor der Bestellung. In „cappuccino“ hörst du den Laut „tsch“.'),
+      speak(pair('Un caffè senza zucchero.', 'Einen Kaffee ohne Zucker.'), 'In „zucchero“ klingt „cch“ wie ein kräftiges k.'),
+    ]),
+    lesson('cafe-cups', 'Die falsche Tasse', 'book', [
+      choice(w.table, ['die Tasse', 'der Zucker'], '„Il tavolo“ ist das Möbelstück, an dem du im Café sitzt.'),
+      scene('story', [
+        pair('Anna e Pino sono al bar.', 'Anna und Pino sind im Café.'),
+        pair('Sul tavolo ci sono due tazze.', 'Auf dem Tisch stehen zwei Tassen.'),
+        pair('Il cappuccino è per Anna.', 'Der Cappuccino ist für Anna.'),
+        pair('Il tè è per Pino.', 'Der Tee ist für Pino.'),
+      ], 'Was hat Pino bestellt?', 'Tee.', ['Cappuccino.', 'Kaffee.'], '„Per Pino“ heißt „für Pino“. Sein Getränk ist „il tè“.'),
+      choice(w.cup, ['der Tisch', 'das Glas'], 'Eine Tasse heißt „la tazza“, zwei Tassen „due tazze“.'),
+      scene('story', [
+        pair('Pino prende la tazza di Anna.', 'Pino nimmt Annas Tasse.'),
+        pair('Pino, quello è il mio cappuccino!', 'Pino, das ist mein Cappuccino!'),
+        pair('Oh, scusa! Ecco la tua tazza.', 'Oh, entschuldige! Hier ist deine Tasse.'),
+      ], 'Warum entschuldigt sich Pino?', 'Er hat Annas Tasse genommen.', ['Er hat den Tee verschüttet.', 'Er hat zu spät bestellt.'], '„La tazza di Anna“ ist die Tasse von Anna. „Di“ zeigt hier, wem etwas gehört.'),
+      match([w.cup, w.table, w.cappuccino, w.sugar], 'Vor dem z in „zucchero“ steht bei diesem männlichen Wort „lo“ statt „il“.'),
+      bank(pair('Un cappuccino per me.', 'Einen Cappuccino für mich.'), ['tu', 'il'], '„Per me“ kann auch vor dem Getränk stehen.', 'Per me un cappuccino.'),
+    ]),
+    lesson('cafe-bill', 'Frag nach der Rechnung', 'talk', [
+      choice(w.still, ['Wasser mit Kohlensäure', 'kalte Milch'], '„Naturale“ bedeutet bei Wasser „still“.'),
+      scene('dialogue', [
+        pair("Vorrei dell'acqua.", 'Ich hätte gern Wasser.'),
+        pair('Naturale o frizzante?', 'Still oder mit Kohlensäure?'),
+      ], 'Bestelle Wasser mit Kohlensäure.', 'Acqua frizzante, per favore.', ['Acqua naturale, per favore.', 'Un tè, per favore.'], '„Frizzante“ bedeutet „sprudelnd“. „O“ verbindet zwei Möglichkeiten wie „oder“.'),
+      choice(w.price, ['Wann öffnen Sie?', 'Kann ich bezahlen?'], 'Bei einem einzelnen Getränk fragst du mit „Quanto costa?“ nach dem Preis.'),
+      choice(w.bill, ['Die Karte, bitte.', 'Ein Glas, bitte.'], 'Mit „il conto“ verlangst du die Rechnung.'),
+      scene('dialogue', [
+        w.bill,
+        pair('Sono due euro.', 'Das macht zwei Euro.'),
+        pair('In contanti o con la carta?', 'Bar oder mit Karte?'),
+      ], 'Du möchtest mit Karte zahlen. Was sagst du?', 'Con la carta, grazie.', ['In contanti, grazie.', 'Il conto, per favore.'], '„Con la carta“ heißt „mit Karte“. „In contanti“ wäre eine Barzahlung.'),
+      speak(w.card, 'Mit „Posso …?“ fragst du, ob du etwas tun kannst. „Pagare“ heißt „bezahlen“.'),
+    ]),
+    lesson('cafe-review', 'Deine Kaffeepause', 'trophy', [
+      match([w.still, w.sparkling, w.withMilk, w.noSugar], '„Frizzante“ beschreibt Wasser mit Bläschen. „Naturale“ ist die stille Variante.'),
+      listen(w.teaPlease, ['con', 'latte'], '„Per favore“ hörst du hier als zwei Wörter am Ende.'),
+      write(w.order, '„Vorrei“ funktioniert schon ohne „io“. Bei „caffè“ steht der Akzent auf dem letzten e.',
+        'Io vorrei un caffè.', 'Prenderei un caffè.', 'Un caffè, per favore.', 'Un caffè, grazie.',
+        'Vorrei un caffè, per favore.', 'Vorrei un caffè, grazie.', 'Mi piacerebbe un caffè.'),
+      gap(w.card, 'pagare', ['pago', 'paghi'], 'Nach „posso“ steht die Grundform des zweiten Verbs: „pagare“.'),
+      bank(w.bill, ['un', 'tè'], '„Il conto“ ist die Rechnung. „Per favore“ macht die Bitte höflich.', 'Per favore, il conto.'),
+      speak(w.price, 'Sprich „quanto“ mit einem kurzen u nach dem k-Laut.'),
+    ]),
+  ],
+}
