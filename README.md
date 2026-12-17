@@ -56,7 +56,7 @@ Guest progress stays in the browser; export a backup before clearing site data. 
 - **problem reports:** the exercise, the expected and given answer and an optional comment.
 - **reminder subscriptions:** the browser's push address, the reminder time and time zone. Reminders carry no content.
 
-See [server/README.md](server/README.md) for details. Deleting an account removes it and its reminders from the server and keeps the progress on the device as a guest. XP is reported by the client, so leaderboards are meant for friendly groups.
+See [server/README.md](server/README.md) for details. Deleting an account removes it, its problem reports and its reminders from the server and keeps the progress on the device as a guest. XP is reported by the client, so leaderboards are meant for friendly groups.
 
 ## Develop
 
