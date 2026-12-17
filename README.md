@@ -1,16 +1,36 @@
-<img src="public/pino.webp" width="122" alt="Pino, the Parlino fox">
+<img src="public/logo.webp" width="96" alt="Pino, the Parlino fox">
 
-# Parlino · Deutsch → Italienisch
+# Parlino
 
-An open-source, self-hosted web app for German speakers learning Italian with Pino. Start on the orange star, say hello, put a short sentence together and get feedback in German. No login, API key or subscription is needed for the course.
+A free, open-source language-learning app with Pino the fox. Short lessons, everyday conversations and personal practice, in a web app you can install on your phone, use offline and host yourself. No account, API key or subscription is needed to learn.
 
-[Desktop preview](tasks/desktop.png) · [Phone preview](tasks/phone.png)
+| Course | Interface | Variety |
+| --- | --- | --- |
+| Italian for German speakers (`de-it`) | Deutsch | Italian |
+| German for Italian speakers (`it-de`) | Italiano | German (Germany) |
+| German for English speakers (`en-de`) | English | German (Germany) |
+| English for German speakers (`de-en`) | Deutsch | American English |
+| Spanish for English speakers (`en-es`) | English | Mexican Spanish |
 
-## Start
+Each course is an original A1 beginner course with 8 units, 48 lessons, about 300 exercises, 180 words and six guided conversations: greetings, cafés, people, markets, directions, travel, hotels and making plans. Every phrase has offline audio.
 
-Use **Node.js 22.13+**. If you have a release ZIP with `dist/index.html` included, extract it, open the `parlino` directory in a terminal and run `node server/index.mjs`. The prebuilt app uses only Node's built-in modules.
+**The courses are a beta.** They were written with the help of AI and checked by a second, independent AI review, but **native speakers and teachers have not reviewed them yet**. Expect the odd unnatural sentence or missing alternative answer, and please [report it](CONTRIBUTING.md): every exercise has a **Report a problem** button.
 
-To build from source with npm, run these commands in this directory:
+![Parlino in light and dark mode](docs/screenshots.png)
+
+## Learn
+
+- **Welcome:** pick a course, a daily goal and a reminder. Beginners start with the first lesson; learners with some knowledge take a short placement test.
+- **Path:** eight units with guides, six lessons each and a treasure chest. Lessons mix translation choices, pictures, word tiles, typing, gaps, matching pairs, listening, speaking, stories and dialogues. Number keys choose an option, Enter checks and continues, Escape leaves.
+- **Feedback:** Pino reacts to every answer and explains the correct one. Missing accents and umlauts or a single slip in a longer word are accepted with a hint; wrong endings and other words are not. Every exercise has a **Report a problem** button.
+- **Practice:** review due items with spaced repetition, fix earlier mistakes, browse and search the vocabulary, star favorites, flip flashcards, replay stories, practice listening and speaking, play timed pairs and talk with Pino in six branching conversations.
+- **Progress:** XP, daily goals, streaks with a celebration and streak freezes, gems, hearts that refill over time, daily quests, monthly badges, gold levels and a shop that only takes earned gems. Practice is always free. Progress is kept for each course; XP, streaks and gems are shared.
+- **Settings:** light, dark or system appearance, sound, automatic audio, microphone, a daily reminder (also as a notification when the app is closed, with the optional server), backup and restore.
+- **Optional accounts:** sync between devices, weekly leaderboards, invitation links, following, cheering, shared weekly goals, password change and account deletion.
+
+## Try it
+
+Use **Node.js 22.13+**:
 
 ```sh
 npm ci
@@ -18,51 +38,38 @@ npm run build
 npm start
 ```
 
-Open **[http://127.0.0.1:4317](http://127.0.0.1:4317)**. Node 22 may print an experimental SQLite warning. For development, run `npm run dev` and use the URL Vite prints. Use the built version for offline testing. The development and production URLs have different browser storage.
+Open **[http://127.0.0.1:4317](http://127.0.0.1:4317)**. Node 22 may print an experimental SQLite warning. `npm run dev` starts a development server with hot reload.
 
-The Node server serves `dist/` and the optional accounts API. To change the address, set `HOST` and `PORT`. For a guest-only installation, serve `dist/` at the root of a static origin. For accounts, use the same-origin Node API and keep `data/` outside the public web root. See [server setup and API](server/README.md).
-
-## Learn
-
-- **Lernen:** 48 six-question lessons in eight introductory A1 units. Learn greetings, café orders, introductions, market shopping, directions, trains, hotels and making plans. The book opens each unit's guide. The Italian flag opens the course list, daily goal and placement tests. Score at least 80% to skip ahead.
-- **Exercises:** translation choices, pictures, word banks, typed answers, gaps, matching, listening, speaking, stories and dialogues. Use number keys for options, Enter to check or continue and Escape to leave. Tap a story line for its German translation. Select **Antwort erklären** for the rule behind a correction.
-- **Üben:** review due items, fix earlier mistakes, search 181 vocabulary entries, star favorites, flip flashcards, replay stories, practice listening and speaking or match pairs against a 90-second clock. Six guided conversations accept authored choices and common typed variants.
-- **Progress:** earn XP, streaks, gems, daily rewards and monthly badges. Open each chest after three lessons. Replay a completed lesson or aim for a flawless **Goldstufe**. Hearts regenerate every 30 minutes. Standard practice rounds restore a heart and can always be started for free. The shop uses earned gems only.
-- **Profil, Ranglisten and Einstellungen:** choose a name and avatar, set an in-app reminder and export or restore a JSON backup. Optional accounts add synchronization, weekly rankings, invitations, follows, cheers and shared weekly goals. Rankings show real accounts registered on the same server.
+To use Parlino on your phone, install it from an HTTPS address: [deploy/README.md](deploy/README.md) walks you through a small server with Docker and automatic HTTPS. You can also serve `dist/` from any static host; everything except accounts, leaderboards, reports and push reminders then works too.
 
 ## Install and use offline
 
-On a supported browser, choose **Install app** or **Share → Add to Home Screen**. Use localhost/loopback for this computer or an HTTPS address reachable from the phone. A laptop's `127.0.0.1` URL only works on that laptop.
+Choose **Install app**, or **Share → Add to Home Screen** on iPhone. The app, its fonts and illustrations are stored on the first visit; the audio of the course you're learning (6–7 MB) is stored in the background. **More → About Parlino** shows when everything is ready offline. When a new version is deployed, the app offers to reload.
 
-The production service worker downloads a versioned copy of the course, illustrations, fonts and audio (about 7 MB). Wait for **Mehr → Über Parlino → Offline bereit** before going offline. Close all open copies and reopen after deploying an update. API responses stay out of the cache.
+Each course comes with synthetic speech for every phrase at normal and slow speed, generated with open [Piper](https://github.com/OHF-Voice/piper1-gpl) voices; a local system voice is the fallback, and listening exercises offer a transcript. Speaking exercises use the browser's speech recognition, which may send audio to the browser vendor; they can be skipped or turned off. Parlino never stores recordings.
 
-The 511 synthetic Italian clips include normal and slow playback. A local Italian system voice is a fallback. Listening exercises offer a transcript. Speaking is optional: use **Ich kann gerade nicht sprechen** or disable the microphone in settings. Speech recognition is provided by the browser, which may send audio to its own service. Parlino does not store recordings.
+## Data and privacy
 
-## Data and limits
+Guest progress stays in the browser; export a backup before clearing site data. Creating an account transfers it. The optional server stores, in SQLite:
 
-Guest progress is saved in this browser. Clearing site data removes it, so export a backup first. Registration transfers the guest progress to the new account. Signing in to an existing account loads that account's separate progress. Accounts use a session cookie and SQLite (`data/parlino.sqlite`). Pending edits are queued locally and retried on reconnect. Starting a new session while offline opens the guest profile until the server can confirm the account.
+- **accounts:** username, password hash, synced progress, follows and cheers. Names and weekly XP are visible to other signed-in learners.
+- **problem reports:** the exercise, the expected and given answer and an optional comment.
+- **reminder subscriptions:** the browser's push address, the reminder time and time zone. Reminders carry no content.
 
-This first release covers **one language pair** and a beginner curriculum. The conversations follow written branches; answers outside the supported variants may be marked wrong. Speech exercises compare recognized words, without phonetic scoring. Reminders work while the app is open. Accounts are designed for small groups: XP is client-reported, registration is open, and password recovery is not included. Personal days use the device calendar; shared rankings use the server's Monday–Sunday week.
+See [server/README.md](server/README.md) for details. Deleting an account removes it and its reminders from the server and keeps the progress on the device as a guest. XP is reported by the client, so leaderboards are meant for friendly groups.
 
-## Develop and test
+## Develop
 
 ```sh
-npm test
+npm test                    # unit, course, speech-pack and server tests
 npx playwright install chromium
-npm run test:e2e
+npm run test:e2e            # builds the app and plays through every course in a browser
 ```
 
-If desktop Chrome is already installed, run `CHROME_CHANNEL=chrome npm run test:e2e` instead of installing Chromium. Browser tests build the product and start a disposable in-memory server at `127.0.0.1:4398`. They run through the entire path using the course as an answer key, plus the user journeys in [the verification record](tasks/verification.md).
-
-### Change the course
-
-1. See [the data contract](src/course/types.ts), [authoring helpers](src/course/author.ts) and [greetings](src/course/greetings.ts). Add a unit to [the course](src/course/index.ts), with German tips, vocabulary and lessons. Keep existing unit and lesson IDs stable. Review keys use `lesson-id:zero-based-exercise-index` and `word:Italian text`, so migrate saved progress before reordering old exercises or changing keys.
-2. Add guided interactions in [scenarios.ts](src/conversation/scenarios.ts). Include accepted variants, a helpful explanation for a wrong reply, and a reachable ending on each branch.
-3. Regenerate changed audio following [the speech pack instructions](audio/README.md). Update the content expectations and run both suites. Normal builds use the committed MP3s and do not need Python or a model.
-4. For the next language pair, separate the language-specific fields, interface strings, speech locale, grading and storage keys before adding another course. Keep `de-it` progress intact. The current version deliberately ships only German → Italian.
+With Google Chrome installed, `CHROME_CHANNEL=chrome npm run test:e2e` skips the Chromium download. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the project layout, the [course guide](src/course/README.md) to write or correct a course, and [audio/README.md](audio/README.md) to regenerate speech.
 
 ## License and credits
 
-[MIT](LICENSE) for Parlino's source and original course materials. Pino and the travel illustrations were made for this project with Higgsfield; the pictograms are in [Art.tsx](src/Art.tsx). The app uses React, Zod, Lucide icons, and the locally bundled Fredoka and Nunito fonts. The production build includes their license notices at `/licenses.txt`. See [audio credits](audio/README.md#source-and-licensing) for the Piper voice and tooling.
+[MIT](LICENSE) for the source code and the original course materials. Pino and the illustrations were generated for this project with the AI image service Higgsfield; the pictograms are drawn in [Art.tsx](src/Art.tsx). The app uses React, Zod, Lucide icons and the Fredoka and Nunito fonts; the production build lists their licenses at `/licenses.txt`, together with the credits of the Piper voices (see [audio/README.md](audio/README.md#source-and-licensing)).
 
-Parlino is an independent project. The [implementation plan](tasks/plan.md) lists public references for familiar language-learning mechanics.
+Parlino is an independent project and not affiliated with any other language-learning app. [tasks/plan.md](tasks/plan.md) lists the public references for familiar language-learning mechanics, and [tasks/verification.md](tasks/verification.md) records how each release was tested.
