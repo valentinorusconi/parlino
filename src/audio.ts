@@ -1,4 +1,33 @@
 let cancelPlayback: (() => void) | undefined
+type ClipIndex = Record<string, [file: string, start: number, end: number]>
+let index: ClipIndex | undefined
+const packs = new Map<string, Blob>()
+
+async function clipFor(text: string, signal: AbortSignal) {
+  if (!index) {
+    const response = await fetch('/voice/index.json', { signal })
+    if (!response.ok) return
+    index = await response.json() as ClipIndex
+  }
+  if (!Object.hasOwn(index, text)) return
+  const [file, start, end] = index[text]
+  if (!/^[a-z0-9-]+$/.test(file)) return
+  let pack = packs.get(file)
+  if (!pack) {
+    const response = await fetch(`/voice/${file}.mp3`, { signal })
+    if (!response.ok) return
+    pack = await response.blob()
+    packs.set(file, pack)
+  }
+  // Each slice is a complete MP3, even on offline servers without range support.
+  if (start >= 0 && end > start && end <= pack.size) return pack.slice(start, end, 'audio/mpeg')
+}
+
+function player() {
+  if (typeof window === 'undefined' || typeof window.Audio !== 'function') return
+  const audio = new window.Audio()
+  if (audio.canPlayType('audio/mpeg')) return audio
+}
 
 function engine() {
   try {
@@ -31,8 +60,9 @@ function italianVoice(synth: SpeechSynthesis) {
   return best
 }
 
-/** Snapshot only: some browsers populate their voice list asynchronously. */
+/** Can play the course pack or use an installed Italian voice. */
 export function hasSpeech(): boolean {
+  if (player()) return true
   const synth = engine()
   return !!synth && !!italianVoice(synth)
 }
@@ -44,9 +74,45 @@ export function stopSpeech(): void {
 /** Call from the listen button. A new request replaces both queued and playing speech. */
 export function speak(text: string, slow = false): void {
   stopSpeech()
-  text = text.trim()
+  text = text.trim().normalize('NFC')
   if (!text || typeof window === 'undefined') return
+  const audio = player()
+  if (!audio) return speakNative(text, slow)
 
+  const request = new AbortController()
+  const cancel = () => {
+    if (cancelPlayback !== cancel) return
+    cancelPlayback = undefined
+    clearTimeout(timer)
+    request.abort()
+    audio.onended = audio.onerror = null
+    audio.pause()
+    if (audio.src) URL.revokeObjectURL(audio.src)
+  }
+  const fallback = () => {
+    if (cancelPlayback !== cancel) return
+    cancel()
+    speakNative(text, slow)
+  }
+  cancelPlayback = cancel
+  let timer = setTimeout(fallback, 6000)
+  void clipFor(text, request.signal).then(async clip => {
+    if (request.signal.aborted) return
+    if (!clip) return fallback()
+    audio.onended = cancel
+    audio.onerror = fallback
+    audio.src = URL.createObjectURL(clip)
+    audio.playbackRate = slow ? 0.7 : 1
+    audio.preservesPitch = true
+    await audio.play()
+    if (request.signal.aborted) return
+    clearTimeout(timer)
+    const duration = Number.isFinite(audio.duration) ? audio.duration : 15
+    timer = setTimeout(fallback, 3000 + duration * 1000 / audio.playbackRate)
+  }).catch(fallback)
+}
+
+function speakNative(text: string, slow: boolean) {
   const report = (reason: string) => {
     window.dispatchEvent(new CustomEvent('parlino:speech-error', { detail: { text, reason } }))
   }
