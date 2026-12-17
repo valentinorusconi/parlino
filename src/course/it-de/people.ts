@@ -1,0 +1,107 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  mother: pair('meine Mutter', 'mia madre'),
+  father: pair('mein Vater', 'mio padre'),
+  sister: pair('meine Schwester', 'mia sorella'),
+  brother: pair('mein Bruder', 'mio fratello'),
+  family: pair('die Familie', 'la famiglia'),
+  who: pair('Wer ist das?', 'Chi è?'),
+  jonas: pair('Das ist Jonas.', 'Questo è Jonas.'),
+  friend: pair('ein Freund', 'un amico'),
+  friendF: pair('eine Freundin', 'un’amica'),
+  name: pair('Er heißt Jonas.', 'Si chiama Jonas.'),
+  house: pair('das Haus', 'la casa'),
+  where: pair('Wo wohnst du?', 'Dove abiti?'),
+  vienna: pair('Ich wohne in Wien.', 'Abito a Vienna.'),
+  origin: pair('Woher kommst du?', 'Di dove sei?'),
+  italy: pair('Ich komme aus Italien.', 'Vengo dall’Italia.'),
+  photo: pair('das Foto', 'la foto'),
+  grandparents: pair('die Großeltern', 'i nonni'),
+  dog: pair('der Hund', 'il cane'),
+  german: pair('Sprichst du Deutsch?', 'Parli tedesco?'),
+  little: pair('ein bisschen', 'un po’'),
+  italian: pair('Ich spreche Italienisch.', 'Parlo italiano.'),
+  slowly: pair('Langsamer, bitte.', 'Più piano, per favore.'),
+}
+
+export const people: Unit = {
+  id: 'people',
+  title: 'Presenta le persone',
+  tips: [
+    { title: 'Mein o meine?', text: '«Mein» va con le parole maschili e neutre («mein Bruder»), «meine» con quelle femminili e con il plurale («meine Schwester», «meine Großeltern»). Prima di «mein» non si mette l’articolo: «mia madre» è «meine Mutter».' },
+    { title: 'Wo, woher, wer', text: '«Wo wohnst du?» chiede dove abiti, «Woher kommst du?» da dove vieni. Attenzione: «wer» vuol dire «chi», non «dove».' },
+    { title: 'Generi diversi', text: '«Das Foto» è neutro, anche se «la foto» è femminile. Così «die Sonne» (il sole) è femminile e «der Mond» (la luna) è maschile. Impara ogni nome con il suo articolo.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('people-family', 'La famiglia', 'star', [
+      choice(w.mother, ['mio padre', 'mia sorella'], '«Mutter» assomiglia a «madre». Con le parole femminili si usa «meine».'),
+      choice(w.father, ['mio fratello', 'mia madre'], '«Vater» si legge «fàter»: la v tedesca di solito suona come una f.'),
+      choice(w.sister, ['mia madre', 'mio fratello'], '«Sch» si legge come «sc» in «scena»: «Schwester» suona «sc-vèster».'),
+      choice(w.brother, ['mio padre', 'mia sorella'], '«Bruder» è maschile, quindi «mein Bruder», senza la e finale.'),
+      match([w.mother, w.father, w.sister, w.brother], '«Meine» va con «Mutter» e «Schwester», «mein» con «Vater» e «Bruder».'),
+      gap(pair('Lena ist meine Schwester.', 'Lena è mia sorella.'), 'meine', ['mein', 'meinen'], '«Schwester» è femminile, quindi ci vuole «meine».'),
+      speak(w.father, 'La v di «Vater» suona come una f. La r finale si sente appena.'),
+    ]),
+    lesson('people-friends', 'Chi è?', 'star', [
+      choice(w.who, ['Dov’è?', 'Come stai?'], '«Wer» vuol dire «chi». «Das» qui significa «questo», «quello».'),
+      choice(w.jonas, ['Sono Jonas.', 'Come si chiama Jonas?'], 'Con «Das ist …» presenti qualcuno: va bene sia per un uomo che per una donna.'),
+      choice(pair('Mia ist eine Freundin.', 'Mia è un’amica.'), ['Mia è mia sorella.', 'Mia ha un’amica.'], '«Freundin» è la forma femminile di «Freund»: basta aggiungere -in.'),
+      choice(pair('Jonas ist ein Freund.', 'Jonas è un amico.'), ['Jonas è mio fratello.', 'Jonas ha un amico.'], '«Ein Freund» è un amico. Con «mein Freund» qualcuno può anche intendere il suo ragazzo.'),
+      gap(pair('Das ist Jonas, mein Bruder.', 'Questo è Jonas, mio fratello.'), 'mein', ['meine', 'meinen'], '«Bruder» è maschile: «mein Bruder».'),
+      bank(pair('Das ist meine Mutter.', 'Questa è mia madre.'), ['mein', 'wer'], 'Comincia con «Das ist», poi aggiungi «meine Mutter».'),
+    ]),
+    lesson('people-cities', 'Dove abiti?', 'headphones', [
+      image('home', w.house, ['der Tisch', 'die Tasse'], '«Das Haus» è la casa. «Zu Hause» vuol dire «a casa».'),
+      choice(w.where, ['Di dove sei?', 'Chi è?'], '«Wo» chiede il luogo. «Wohnst» è la forma di «wohnen» (abitare) per «du».'),
+      listen(w.vienna, ['wohnst', 'aus'], 'Con «ich» il verbo finisce in -e: «ich wohne». Vienna in tedesco è «Wien», si legge «vin».'),
+      choice(w.origin, ['Dove abiti?', 'Chi sei?'], '«Woher» chiede da dove vieni, non dove abiti adesso.'),
+      listen(w.italy, ['in', 'kommst'], '«Aus» vuol dire «da», per la provenienza. «Italien» si legge «itàlien».'),
+      speak(w.where, 'La w si pronuncia come una v: «vo vonst du».'),
+    ]),
+    lesson('people-photo', 'Una foto di famiglia', 'book', [
+      choice(w.family, ['l’amica', 'la casa'], '«Familie» si legge «famìlie», con l’accento sulla i.'),
+      scene('story', [
+        pair('Jonas zeigt Pino ein Foto.', 'Jonas mostra una foto a Pino.'),
+        pair('Das ist meine Familie.', 'Questa è la mia famiglia.'),
+        pair('Hier sind meine Großeltern und meine Schwester.', 'Qui ci sono i miei nonni e mia sorella.'),
+        pair('Sie heißt Lena.', 'Si chiama Lena.'),
+      ], 'Chi è Lena?', 'La sorella di Jonas.', ['La nonna di Jonas.', 'La sorella di Pino.'], 'Jonas dice «meine Schwester»: Lena è sua sorella.'),
+      gap(w.name, 'heißt', ['heiße', 'heißen'], 'Per «lui» si usa «er» e il verbo finisce in -t, come con «du»: «er heißt».'),
+      scene('story', [
+        pair('Und wer ist das?', 'E questo chi è?'),
+        pair('Das ist Bello, unser Hund!', 'Questo è Bello, il nostro cane!'),
+        pair('Bello liebt Würstchen.', 'Bello adora i würstel.'),
+        pair('Auf dem Foto isst er die Würstchen von Opa!', 'Nella foto mangia i würstel del nonno!'),
+      ], 'Che cosa fa Bello nella foto?', 'Mangia i würstel del nonno.', ['Dorme sotto il tavolo.', 'Gioca con Lena.'], '«Isst» viene da «essen», mangiare. «Opa» è il nonno, «Oma» la nonna.'),
+      match([w.photo, w.grandparents, w.dog, w.family], '«Die Großeltern» sono i nonni. «Groß» vuol dire «grande» e si scrive con la ß.'),
+      bank(pair('Meine Schwester heißt Lena.', 'Mia sorella si chiama Lena.'), ['Bruder', 'heiße'], 'Dopo «Meine Schwester» viene subito il verbo: «heißt».'),
+    ]),
+    lesson('people-languages', 'Parla di lingue', 'talk', [
+      choice(w.german, ['Parli italiano?', 'Sei tedesco?'], 'Nelle domande il verbo viene prima: «Sprichst du …?». «Deutsch» si legge «dòi» seguito dalla c di «ciao».'),
+      choice(w.little, ['molto', 'per niente'], '«Ein bisschen» vuol dire «un po’»: «Ich spreche ein bisschen Deutsch» è «parlo un po’ di tedesco».'),
+      scene('dialogue', [
+        pair('Hallo, ich bin Jonas. Und du?', 'Ciao, sono Jonas. E tu?'),
+        pair('Freut mich, ich bin Pino.', 'Piacere, sono Pino.'),
+        w.german,
+      ], 'Di’ che parli un po’ di tedesco.', 'Ja, ein bisschen.', ['Nein, nur Italienisch.', 'Ja, sehr gut.'], '«Ein bisschen» vuol dire «un po’». «Ja, sehr gut» sarebbe un po’ esagerato!'),
+      choice(w.italian, ['Parli tedesco?', 'Sono italiano.'], 'Le lingue in tedesco si scrivono con la maiuscola: «Italienisch», «Deutsch».'),
+      choice(w.slowly, ['Più veloce, per favore.', 'Più forte, per favore.'], '«Langsam» vuol dire «lento», «langsamer» «più lento». È la frase da dire quando qualcuno parla troppo veloce.'),
+      scene('dialogue', [
+        pair('Spreche ich zu schnell?', 'Parlo troppo veloce?'),
+        pair('Ja, ein bisschen.', 'Sì, un po’.'),
+      ], 'Chiedi a Jonas di parlare più piano.', 'Langsamer, bitte.', ['Schneller, bitte.', 'Sehr gut, danke.'], '«Schneller» vuol dire «più veloce»: proprio il contrario di quello che ti serve!'),
+      bank(pair('Ich spreche Italienisch und Deutsch.', 'Parlo italiano e tedesco.'), ['sprichst', 'aus'], 'Con «und» colleghi le due lingue.', 'Ich spreche Deutsch und Italienisch.'),
+    ]),
+    lesson('people-review', 'Un nuovo amico', 'trophy', [
+      match([w.friend, w.friendF, w.sister, w.brother], '«Freund» e «Freundin» sono come «amico» e «amica». Per il femminile si aggiunge -in.'),
+      gap(pair('Und wo wohnst du?', 'E tu dove abiti?'), 'wohnst', ['wohne', 'wohnt'], 'Con «du» il verbo finisce in -st: «du wohnst».'),
+      listen(w.origin, ['wo', 'komme'], '«Woher» è una parola sola: unisce «wo» e «her».'),
+      write(w.vienna, 'Davanti alle città si usa «in»: «in Wien». Va bene anche il verbo «leben».', 'Ich lebe in Wien.'),
+      bank(pair('Das ist mein Vater.', 'Questo è mio padre.'), ['meine', 'wer'], '«Vater» è maschile, quindi «mein» senza la e.'),
+      speak(w.slowly, '«Langsamer» ha l’accento sulla prima sillaba: «làng-samer». La s davanti a vocale è dolce.'),
+    ]),
+  ],
+}
