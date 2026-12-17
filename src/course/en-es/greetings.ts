@@ -1,0 +1,105 @@
+import { bank, choice, gap, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  hello: pair('¡Hola!', 'Hello!'),
+  thanks: pair('¡Gracias!', 'Thank you!'),
+  morning: pair('¡Buenos días!', 'Good morning!'),
+  afternoon: pair('¡Buenas tardes!', 'Good afternoon!'),
+  evening: pair('¡Buenas noches!', 'Good evening!'),
+  bye: pair('¡Adiós!', 'Goodbye!'),
+  name: pair('¿Cómo te llamas?', 'What’s your name?'),
+  ana: pair('Me llamo Ana.', 'My name is Ana.'),
+  pino: pair('Soy Pino.', 'I’m Pino.'),
+  pleased: pair('¡Mucho gusto!', 'Nice to meet you!'),
+  you: pair('¿Y tú?', 'And you?'),
+  how: pair('¿Cómo estás?', 'How are you?'),
+  fine: pair('Bien, gracias.', 'Fine, thanks.'),
+  great: pair('¡Muy bien!', 'Very well!'),
+  soSo: pair('Más o menos.', 'So-so.'),
+  tomorrow: pair('¡Hasta mañana!', 'See you tomorrow!'),
+  later: pair('¡Hasta luego!', 'See you later!'),
+  sorry: pair('¡Perdón!', 'Sorry!'),
+  yes: pair('Sí.', 'Yes.'),
+  no: pair('No.', 'No.'),
+  please: pair('Por favor.', 'Please.'),
+  welcome: pair('¡De nada!', 'You’re welcome!'),
+}
+
+export const greetings: Unit = {
+  id: 'greetings',
+  title: 'Greet people',
+  tips: [
+    { title: 'Upside-down marks', text: 'Spanish questions and exclamations also start with a mark, turned upside down: “¿Cómo estás?”, “¡Hola!”. That way you know the tone from the very first word.' },
+    { title: 'Tú or usted?', text: 'Spanish has two words for “you”. Use “tú” with friends, family and children: “¿Cómo estás?” With strangers, older people and staff, the polite “usted” is safer: “¿Cómo está?” In Mexican shops and cafés, you’ll hear “usted” all the time.' },
+    { title: 'Five clear vowels', text: 'Spanish vowels are short and always sound the same: a as in “father”, e as in “bed”, i as in “machine”, o as in “no” (but shorter), u as in “rule”. On its own, the h is always silent: “hola” sounds like “OH-lah”.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('greetings-hello', 'Say hello', 'star', [
+      choice(w.hello, ['Thank you!', 'Good evening!'], 'Pino greets you with “¡Hola!”. The h is silent: “OH-lah”.'),
+      choice(w.thanks, ['Hello!', 'See you tomorrow!'], 'You say “¡Gracias!” to thank someone. Tap the r quickly, like the tt in “butter”.'),
+      choice(w.morning, ['Good evening!', 'Goodbye!'], '“Días” means “days”. Say “¡Buenos días!” until about noon.'),
+      choice(w.bye, ['Thank you!', 'Good morning!'], '“¡Adiós!” is a goodbye. The accent on the o shows the stress: “ah-DYOHS”.'),
+      match([w.hello, w.thanks, w.morning, w.bye], '“¡Hola!” works with everyone, any time of day. “¡Adiós!” is for leaving.'),
+      bank(pair('¡Hola, Pino!', 'Hello, Pino!'), ['Gracias', 'Ana'], 'Put the name right after the greeting: “¡Hola, Pino!”'),
+    ]),
+    lesson('greetings-names', 'Introduce yourself', 'star', [
+      choice(w.name, ['How are you?', 'Where do you live?'], '“¿Cómo te llamas?” literally means “How do you call yourself?”. The question opens with an upside-down “¿”.'),
+      choice(w.ana, ['This is Ana.', 'Is your name Ana?'], 'Answer “¿Cómo te llamas?” with “Me llamo” and your name.'),
+      gap(pair('Yo me llamo Ana.', 'My name is Ana.'), 'llamo', ['llamas', 'llaman'], '“Yo” means “I”. “Me llamo” goes with “yo”, “te llamas” goes with “tú” (you).'),
+      choice(w.pino, ['Hello, Pino!', 'Are you Pino?'], '“Soy” means “I am”. You don’t need “yo”: the verb already tells who is speaking.'),
+      choice(w.pleased, ['Sorry!', 'See you later!'], 'Say “¡Mucho gusto!” when you meet someone. Word for word, it’s “much pleasure”.'),
+      speak(w.ana, 'In Mexico, the double l in “llamo” sounds like the y in “yes”: “YAH-moh”.', 'Yo me llamo Ana.'),
+    ]),
+    lesson('greetings-feelings', 'Ask how someone is', 'headphones', [
+      choice(w.how, ['What’s your name?', 'Who is that?'], 'Ask “¿Cómo estás?” to someone you call “tú”: a friend, a child or family. With “usted”, it’s “¿Cómo está?”.'),
+      choice(w.fine, ['Very well!', 'No, thanks.'], '“Bien” means “fine” or “well”. Add “gracias” to thank them for asking.'),
+      listen(w.how, ['llamas', 'soy'], 'Listen for the stress at the end: “ehs-TAHS”. The accent on the á marks it.'),
+      choice(w.you, ['And me?', 'Excuse me?'], 'On its own, “y” means “and”. “¿Y tú?” passes the question back.'),
+      listen(pair('Bien, gracias. ¿Y tú?', 'Fine, thanks. And you?'), ['cómo', 'me'], 'First the answer, “Bien, gracias”, then the short question back: “¿Y tú?”'),
+      speak(w.how, 'Stress the last syllable of “estás” and say “cómo estás” smoothly, as one phrase.'),
+    ]),
+    lesson('greetings-evening', 'An evening with Ana', 'book', [
+      choice(w.evening, ['Good morning!', 'See you tomorrow!'], '“Noches” means “nights”. After dark, “¡Buenas noches!” means “Good evening!” when you arrive and “Good night!” when you leave.'),
+      scene('story', [
+        pair('Es de noche.', 'It’s nighttime.'),
+        pair('Pino ve a Ana.', 'Pino sees Ana.'),
+        pair('¡Buenas noches, Ana! ¿Cómo estás?', 'Good evening, Ana! How are you?'),
+        w.great,
+      ], 'How is Ana?', 'Very well.', ['So-so.', 'Tired.'], 'Ana says “¡Muy bien!”. “Muy” makes “bien” stronger: very well.'),
+      choice(w.soSo, ['Very well!', 'See you later!'], '“Más o menos” literally means “more or less”. Use it when you feel just okay.'),
+      scene('story', [
+        pair('¿Y tú, Pino?', 'And you, Pino?'),
+        pair('Más o menos. Estoy cansado.', 'So-so. I’m tired.'),
+        pair('¡Buenas noches, Pino!', 'Good night, Pino!'),
+        pair('¡Hasta mañana, Ana!', 'See you tomorrow, Ana!'),
+      ], 'When will they see each other again?', 'Tomorrow.', ['Tonight.', 'Next week.'], '“Mañana” means “tomorrow”, and “hasta” means “until”. “¡Hasta mañana!” is “until tomorrow”.'),
+      choice(w.afternoon, ['Good morning!', 'Good evening!'], '“Tardes” means “afternoons”. Say “¡Buenas tardes!” from noon until it gets dark.'),
+      match([w.morning, w.afternoon, w.evening, w.tomorrow], '“Día” is masculine even though it ends in -a, so it’s “buenos días”. “Tardes” and “noches” are feminine: “buenas tardes”, “buenas noches”.'),
+    ]),
+    lesson('greetings-polite', 'Be polite', 'talk', [
+      choice(w.sorry, ['Thank you!', 'Nice to meet you!'], '“¡Perdón!” is a quick “Sorry!”, for example when you bump into someone.'),
+      scene('dialogue', [
+        pair('Perdón, ¿eres Ana?', 'Sorry, are you Ana?'),
+        pair('No, soy Sofía. ¿Y tú?', 'No, I’m Sofía. And you?'),
+      ], 'Introduce yourself as Pino.', 'Soy Pino.', ['¡Hola, Pino!', '¿Eres Pino?'], '“Soy” means “I am”, while “eres” means “you are”.'),
+      choice(w.please, ['Sorry!', 'Thank you very much!'], '“Por favor” makes a request polite. The two words always go together.'),
+      scene('dialogue', [
+        pair('¿Puedes repetir, por favor?', 'Can you repeat that, please?'),
+        pair('Sí. Me llamo Pino.', 'Yes. My name is Pino.'),
+        w.thanks,
+      ], 'Answer with “You’re welcome!”.', '¡De nada!', ['¡Por favor!', '¡Perdón!'], 'After “¡Gracias!”, say “¡De nada!”. Word for word, it’s “of nothing”.'),
+      match([w.yes, w.sorry, w.please, w.welcome], '“Sí” with an accent means “yes”. Without the accent, “si” means “if”.'),
+      choice(w.later, ['Good morning!', 'Good evening!'], '“¡Hasta luego!” is a very common goodbye, even if you won’t see each other again today.'),
+    ]),
+    lesson('greetings-review', 'From hello to goodbye', 'trophy', [
+      match([w.name, w.how, w.you, w.pleased], '“¿Cómo te llamas?” asks for a name, “¿Cómo estás?” asks how someone is.'),
+      listen(w.soSo, ['bien', 'muy'], 'You hear three short words: “más”, “o” and “menos”.'),
+      gap(pair('Y tú, ¿cómo te llamas?', 'And you, what’s your name?'), 'llamas', ['llamo', 'llama'], '“Llamas” ends in -as and goes with “tú”. That’s why it’s “te llamas”.'),
+      write(w.ana, 'Put “Me llamo” before the name. “Soy Ana” is just as natural.', 'Yo me llamo Ana.', 'Soy Ana.', 'Yo soy Ana.', 'Mi nombre es Ana.'),
+      bank(w.fine, ['gusto', 'estás'], 'After “Bien”, add “gracias” to thank them for asking.', 'Gracias, bien.'),
+      speak(w.later, 'Say “luego” as two syllables: “LWEH-goh”. ¡Hasta luego!'),
+    ]),
+  ],
+}

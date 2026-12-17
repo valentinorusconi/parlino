@@ -1,0 +1,105 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  apple: pair('la manzana', 'the apple'),
+  banana: pair('el plátano', 'the banana'),
+  tortillas: pair('las tortillas', 'the tortillas'),
+  cheese: pair('el queso', 'the cheese'),
+  tomato: pair('el jitomate', 'the tomato'),
+  avocado: pair('el aguacate', 'the avocado'),
+  one: pair('una manzana', 'one apple'),
+  two: pair('dos manzanas', 'two apples'),
+  three: pair('tres plátanos', 'three bananas'),
+  four: pair('cuatro aguacates', 'four avocados'),
+  kilo: pair('un kilo', 'a kilo'),
+  half: pair('medio kilo', 'half a kilo'),
+  market: pair('el mercado', 'the market'),
+  tianguis: pair('el tianguis', 'the street market'),
+  bag: pair('la bolsa', 'the bag'),
+  change: pair('el cambio', 'the change'),
+  price: pair('¿Cuánto cuestan?', 'How much are they?'),
+  twenty: pair('veinte pesos', 'twenty pesos'),
+  hundred: pair('cien pesos', 'a hundred pesos'),
+  more: pair('¿Algo más?', 'Anything else?'),
+  enough: pair('Es todo, gracias.', 'That’s all, thanks.'),
+  cash: pair('en efectivo', 'in cash'),
+}
+
+export const market: Unit = {
+  id: 'market',
+  title: 'Shop at the market',
+  tips: [
+    { title: 'One apple, two apples', text: 'To make a plural, add -s after a vowel and -es after a consonant: “manzana, manzanas”, “pan, panes”. The article changes too: “el” becomes “los”, “la” becomes “las”.' },
+    { title: 'Jitomate or tomate?', text: 'In much of Mexico, a red tomato is a “jitomate”, while “tomate” is the small green tomatillo for salsa verde. In other Spanish-speaking countries, “tomate” is the red one.' },
+    { title: 'Pesos and kilos', text: 'Mexican prices are in pesos and use the $ sign: $20 is “veinte pesos”. Fruit and vegetables are sold by the kilo. Put “de” between the amount and the food: “un kilo de manzanas”.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('market-stalls', 'At the stall', 'star', [
+      image('apple', w.apple, ['el plátano', 'el queso'], '“Manzana” is feminine, so it’s “la manzana”.'),
+      choice(w.banana, ['the apple', 'the cheese'], 'In Mexico, “plátano” means banana. Stress the first a: “PLAH-tah-noh”.'),
+      choice(w.tortillas, ['the bread', 'the cheese'], 'Corn tortillas come with almost every Mexican meal. The double l sounds like y: “tohr-TEE-yahs”.'),
+      choice(w.cheese, ['the bread', 'the banana'], '“Qu” sounds like k, so “queso” is “KEH-soh”.'),
+      match([w.apple, w.banana, w.tortillas, w.cheese], '“La manzana” and “las tortillas” are feminine. “El plátano” and “el queso” are masculine.'),
+      bank(pair('¿Me da tortillas y queso?', 'Can I have tortillas and cheese?'), ['leche', 'sin'], 'You can ask for two things with “¿Me da…?”. Join them with “y”.', '¿Me da queso y tortillas?'),
+    ]),
+    lesson('market-count', 'Count to four', 'star', [
+      choice(w.one, ['one banana', 'two apples'], '“Una” means “one” or “a” before feminine words like “manzana”.'),
+      choice(w.two, ['two bananas', 'three apples'], 'For more than one apple, add -s: “manzana”, “manzanas”.'),
+      gap(w.three, 'plátanos', ['plátano', 'manzana'], '“Tres” means three, so you need the plural: “plátanos”, with -s.'),
+      choice(w.avocado, ['the banana', 'the tomato'], '“Aguacate” comes from Nahuatl, the language of the Aztecs, which more than a million Mexicans still speak. The English “avocado” comes from the same word!'),
+      listen(w.four, ['tres', 'manzanas'], '“Cuatro” means four. “Aguacates” ends in -s: more than one avocado.'),
+      match([w.one, w.two, w.three, w.four], 'You count “uno, dos, tres, cuatro”. Before a feminine word, “uno” becomes “una”: “una manzana”.'),
+      speak(w.three, 'The r in “tres” is a quick tap right after the t. Keep it to one short syllable.'),
+    ]),
+    lesson('market-weight', 'Buy by weight', 'headphones', [
+      choice(w.kilo, ['half a kilo', 'one piece'], 'A kilo is about two pounds. In Mexico, fruit and vegetables are sold by the kilo.'),
+      choice(w.half, ['a quarter kilo', 'two kilos'], '“Medio” means half. Unlike English, there’s no “a”: just “medio kilo”.'),
+      listen(pair('Medio kilo de manzanas.', 'Half a kilo of apples.'), ['plátanos', 'con'], 'After “medio kilo” comes “de”, then the fruit.'),
+      choice(w.tomato, ['the avocado', 'the banana'], 'In much of Mexico, a red tomato is a “jitomate”. The j sounds like a strong h: “hee-toh-MAH-teh”.'),
+      listen(pair('Un kilo de jitomates, por favor.', 'A kilo of tomatoes, please.'), ['medio', 'queso'], 'Listen for “un kilo de”, then the vegetable.'),
+      bank(pair('¿Me da un kilo de tortillas?', 'Can I have a kilo of tortillas?'), ['medio', 'las'], 'Tortillas are sold by the kilo at a “tortillería”. Say the amount first, then “de tortillas”.'),
+    ]),
+    lesson('market-list', 'Diego’s shopping list', 'book', [
+      choice(w.market, ['the bag', 'the change'], '“El mercado” is a market hall full of food stalls. Many Mexican neighborhoods have one.'),
+      choice(w.tianguis, ['the supermarket', 'the bakery'], 'A “tianguis” is an open-air street market that sets up on the same day every week. The word comes from Nahuatl.'),
+      scene('story', [
+        pair('Diego está en el tianguis.', 'Diego is at the street market.'),
+        pair('En su lista: dos manzanas, tres plátanos y un kilo de tortillas.', 'On his list: two apples, three bananas and a kilo of tortillas.'),
+        pair('Las manzanas y los plátanos ya están en la bolsa.', 'The apples and the bananas are already in the bag.'),
+      ], 'What is still missing from Diego’s list?', 'Tortillas.', ['Bananas.', 'Apples.'], '“Ya” means “already”. The fruit is in the bag, so only the tortillas are missing.'),
+      choice(w.bag, ['the change', 'the list'], '“La bolsa” is the bag. “En la bolsa” means “in the bag”.'),
+      scene('story', [
+        pair('Las tortillas cuestan veinte pesos.', 'The tortillas cost twenty pesos.'),
+        pair('Diego paga con cien pesos.', 'Diego pays with a hundred pesos.'),
+        pair('Aquí está su cambio: ochenta pesos.', 'Here’s your change: eighty pesos.'),
+      ], 'How much money does Diego get back?', 'Eighty pesos.', ['Twenty pesos.', 'A hundred pesos.'], 'After “su cambio”, you hear what he gets back: “ochenta pesos”.'),
+      match([w.bag, w.change, w.twenty, w.hundred], '“Veinte” is twenty and “cien” is a hundred. “El cambio” is the money you get back.'),
+    ]),
+    lesson('market-sales', 'Pay at the stall', 'talk', [
+      choice(w.price, ['How many are there?', 'Where are they?'], 'The -n at the end of “cuestan” shows you’re asking about more than one thing.'),
+      choice(w.more, ['Anything cheaper?', 'How much more?'], 'Vendors ask “¿Algo más?” to find out if you need anything else.'),
+      scene('dialogue', [
+        pair('¡Buenos días! ¿Me da cuatro aguacates?', 'Good morning! Can I have four avocados?'),
+        pair('Aquí están los aguacates. ¿Algo más?', 'Here are the avocados. Anything else?'),
+      ], 'Say politely that that’s all.', w.enough.phrase, ['También dos manzanas, gracias.', '¿Cuánto cuestan?'], '“Es todo” means “That’s all”. With “gracias”, it sounds friendly.'),
+      choice(w.cash, ['by card', 'in pesos'], '“Efectivo” is cash, so “en efectivo” means “in cash”.'),
+      scene('dialogue', [
+        pair('¿Cuánto cuestan los plátanos?', 'How much are the bananas?'),
+        pair('Veinte pesos el kilo. ¿Paga con tarjeta?', 'Twenty pesos a kilo. Are you paying by card?'),
+      ], 'You’re paying cash. What do you say?', 'No, en efectivo.', ['Sí, con tarjeta.', 'No, es todo.'], 'At market stalls, most people pay “en efectivo”, in cash.'),
+      speak(w.enough, 'Say “es todo” as one quick phrase, then pause briefly before “gracias”.', 'Gracias, es todo.', 'Eso es todo, gracias.'),
+    ]),
+    lesson('market-review', 'Your shopping', 'trophy', [
+      match([w.cash, w.more, w.half, w.kilo], '“¿Algo más?” asks if you want anything else. “En efectivo” is how you pay.'),
+      gap(pair('¿Cuánto cuestan dos manzanas?', 'How much are two apples?'), 'cuestan', ['cuesta', 'cuestas'], '“Dos manzanas” is plural, so the verb is “cuestan”.'),
+      listen(pair('Tres plátanos y cuatro manzanas.', 'Three bananas and four apples.'), ['dos', 'aguacates'], 'The first number goes with the bananas, the second with the apples.'),
+      bank(pair('Medio kilo de queso, por favor.', 'Half a kilo of cheese, please.'), ['con', 'la'], '“De” links “medio kilo” and “queso”.', 'Por favor, medio kilo de queso.'),
+      write(w.enough, 'Answer “¿Algo más?” with “Es todo, gracias”. In Mexico, “Sería todo, gracias” and “Nada más, gracias” are common too.',
+        'Gracias, es todo.', 'Es todo.', 'No, es todo, gracias.', 'No, gracias, es todo.', 'Eso es todo, gracias.',
+        'Sería todo, gracias.', 'Eso sería todo, gracias.', 'Nada más, gracias.'),
+      speak(pair('¿Me da dos manzanas?', 'Can I have two apples?'), 'Stress “za” in “manzanas”: “mahn-SAH-nahs”.', '¿Me da dos manzanas, por favor?', '¿Me puede dar dos manzanas?'),
+    ]),
+  ],
+}

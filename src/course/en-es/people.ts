@@ -1,0 +1,107 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  mother: pair('mi mamá', 'my mom'),
+  father: pair('mi papá', 'my dad'),
+  sister: pair('mi hermana', 'my sister'),
+  brother: pair('mi hermano', 'my brother'),
+  family: pair('la familia', 'the family'),
+  who: pair('¿Quién es?', 'Who is that?'),
+  sofia: pair('Ella es Sofía.', 'This is Sofía.'),
+  diego: pair('Él es Diego, mi hermano.', 'This is Diego, my brother.'),
+  friend: pair('un amigo', 'a friend (male)'),
+  friendF: pair('una amiga', 'a friend (female)'),
+  name: pair('Se llama Diego.', 'His name is Diego.'),
+  house: pair('la casa', 'the house'),
+  where: pair('¿Dónde vives?', 'Where do you live?'),
+  live: pair('Vivo en Guadalajara.', 'I live in Guadalajara.'),
+  origin: pair('¿De dónde eres?', 'Where are you from?'),
+  from: pair('Soy de Chicago.', 'I’m from Chicago.'),
+  photo: pair('la foto', 'the photo'),
+  grandparents: pair('los abuelos', 'the grandparents'),
+  dog: pair('el perro', 'the dog'),
+  spanish: pair('¿Hablas español?', 'Do you speak Spanish?'),
+  little: pair('un poco', 'a little'),
+  english: pair('Hablo inglés.', 'I speak English.'),
+  slowly: pair('Más despacio, por favor.', 'Slower, please.'),
+}
+
+export const people: Unit = {
+  id: 'people',
+  title: 'Introduce people',
+  tips: [
+    { title: 'Mom, dad and “mi”', text: 'In Mexico, “mamá” and “papá” are the everyday words, stressed on the last syllable. “Mi” (my) is the same before male and female words: “mi mamá”, “mi hermano”. For more than one, add -s: “mis abuelos”.' },
+    { title: 'Who needs “I”?', text: 'The verb ending already tells you who is doing something, so Spanish usually drops “yo” (I) and “tú” (you): “Vivo en Guadalajara” means “I live in Guadalajara”. Compare “hablo” (I speak) and “hablas” (you speak).' },
+    { title: 'Tap or roll the r', text: 'A single r between vowels is a quick tap, like the tt in “butter”: “pero” (but). A double rr is rolled: “perro” (dog). An r at the start of a word is rolled too.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('people-family', 'Talk about family', 'star', [
+      choice(w.mother, ['my dad', 'my sister'], '“Mamá” is the everyday word for mom. The stress is on the last syllable: “mah-MAH”.'),
+      choice(w.father, ['my brother', 'my mom'], '“Papá” means “dad”. Keep the accent: without it, “papa” means “potato”!'),
+      choice(w.sister, ['my mom', 'my brother'], '“Hermana” means sister. The h is silent: “ehr-MAH-nah”.'),
+      choice(w.brother, ['my dad', 'my sister'], 'Change the -a of “hermana” to -o and you get “hermano”, brother.'),
+      match([w.mother, w.father, w.sister, w.brother], '“Mi” means “my”. It’s the same for men and women: “mi mamá”, “mi papá”, “mi hermano”.'),
+      gap(pair('Sofía es mi hermana.', 'Sofía is my sister.'), 'hermana', ['hermano', 'hermanos'], 'Sofía is a woman, so she is “mi hermana”, with -a.'),
+    ]),
+    lesson('people-introductions', 'Who is that?', 'star', [
+      choice(w.who, ['Where is it?', 'How are you?'], '“¿Quién?” asks about a person. “Es” means “is”.'),
+      choice(w.sofia, ['I’m Sofía.', 'Is she Sofía?'], 'To introduce a woman, say “Ella es…”, literally “She is…”.'),
+      choice(pair('Sofía es una amiga.', 'Sofía is a friend.'), ['Sofía is my sister.', 'Sofía has a friend.'], '“Amiga” ends in -a, so it takes “una”: “una amiga”.'),
+      choice(pair('Diego es un amigo.', 'Diego is a friend.'), ['Diego is my brother.', 'Diego has a friend.'], '“Amigo” is the male form, so it takes “un”: “un amigo”.'),
+      gap(w.diego, 'Él', ['Ella', 'Ellos'], 'Use “él” for a man and “ella” for a woman. With an accent, “él” means “he”; without it, “el” means “the”.'),
+      bank(pair('Él es mi hermano.', 'This is my brother.'), ['ella', 'hermana'], 'Introduce the person with “Él es…”, then add “mi hermano”.'),
+    ]),
+    lesson('people-cities', 'Share where you live', 'headphones', [
+      image('home', w.house, ['la familia', 'la foto'], '“La casa” is the house. “En casa” means “at home”.'),
+      choice(w.where, ['Where are you from?', 'Who do you live with?'], '“¿Dónde?” asks about a place. “Vives” is the “tú” form: “you live”.'),
+      listen(w.live, ['vives', 'de'], 'You hear “vivo” with -o at the end: that’s “I live”.'),
+      choice(w.origin, ['Where do you live?', 'Who are you?'], '“¿De dónde?” asks where someone comes from, not where they live now.'),
+      listen(w.from, ['en', 'eres'], '“Soy de” plus a city tells where you come from.'),
+      speak(w.where, 'In Spanish, v sounds like a soft b, so “vives” sounds close to “BEE-behs”.', '¿En dónde vives?', '¿Dónde vives tú?'),
+    ]),
+    lesson('people-photo', 'A family photo', 'book', [
+      choice(w.family, ['the friend', 'the house'], '“Familia” looks like “family”. Stress the “mi”: “fah-MEE-lyah”.'),
+      scene('story', [
+        pair('Sofía le enseña una foto a Pino.', 'Sofía shows Pino a photo.'),
+        pair('Esta es mi familia.', 'This is my family.'),
+        pair('Aquí están mis abuelos y mi hermano.', 'Here are my grandparents and my brother.'),
+        w.name,
+      ], 'Who is Diego?', 'Sofía’s brother.', ['Sofía’s grandfather.', 'Pino’s brother.'], '“Mi hermano” is Sofía’s brother. “Se llama” means “his name is” here.'),
+      gap(pair('Él se llama Diego.', 'His name is Diego.'), 'llama', ['llamo', 'llamas'], '“Me llamo” is “my name is”. For “his name is”, change both words: “se llama”.'),
+      scene('story', [
+        pair('¿Y quién está con tus abuelos?', 'And who is that with your grandparents?'),
+        pair('¡Es Firulais, mi perro!', 'It’s Firulais, my dog!'),
+        pair('Firulais mira el pastel.', 'Firulais is looking at the cake.'),
+        pair('¡El pastel es para los abuelos, Firulais!', 'The cake is for the grandparents, Firulais!'),
+      ], 'Who is the cake for?', 'The grandparents.', ['Firulais.', 'Diego.'], 'Firulais is looking at the cake, but Sofía says “para los abuelos”.'),
+      match([w.photo, w.grandparents, w.dog, w.family], '“La foto” is feminine even though it ends in -o: it’s short for “la fotografía”. Grandpa and grandma together are “los abuelos”.'),
+      bank(pair('Mi hermano se llama Diego.', 'My brother’s name is Diego.'), ['te', 'llamo'], 'After “mi hermano”, add “se llama” and the name.'),
+    ]),
+    lesson('people-languages', 'Talk about languages', 'talk', [
+      choice(w.spanish, ['Do you speak English?', 'Are you from Spain?'], '“Hablas” means “you speak”. Languages are lowercase in Spanish: “español”, “inglés”.'),
+      scene('dialogue', [
+        pair('Hola, soy Lucía. ¿Y tú?', 'Hello, I’m Lucía. And you?'),
+        pair('Mucho gusto, soy Pino.', 'Nice to meet you, I’m Pino.'),
+        w.spanish,
+      ], 'Say that you speak a little Spanish.', 'Sí, un poco.', ['No, solo inglés.', 'Sí, muy bien.'], '“Un poco” means “a little”. “Muy bien” would mean you speak it very well.'),
+      choice(w.english, ['Do you speak English?', 'I speak Spanish.'], 'The -o in “hablo” means “I”. “Inglés” is English.'),
+      scene('dialogue', [
+        w.spanish,
+        pair('Sí, un poco.', 'Yes, a little.'),
+        pair('¡Qué bien! ¿De dónde eres? ¿Dónde vives? ¿Hablas inglés?', 'Great! Where are you from? Where do you live? Do you speak English?'),
+      ], 'Lucía talks very fast. Ask her to speak more slowly.', 'Más despacio, por favor.', ['Más rápido, por favor.', 'Muy bien, gracias.'], '“Más despacio” means “slower”. “Más rápido” would ask her to speed up.'),
+      speak(w.slowly, 'Stress “pa” in “despacio”: “dehs-PAH-syoh”. “Por favor” keeps the request friendly.', 'Por favor, más despacio.', 'Más lento, por favor.'),
+      bank(pair('Hablo inglés y español.', 'I speak English and Spanish.'), ['hablas', 'de'], '“Y” means “and”. Before an “ee” sound, it turns into “e”: “español e inglés”.'),
+    ]),
+    lesson('people-review', 'A new face', 'trophy', [
+      match([w.friend, w.friendF, w.sister, w.brother], '“Amigo” and “hermano” end in -o for men; “amiga” and “hermana” end in -a for women.'),
+      gap(pair('Y tú, ¿dónde vives?', 'And you, where do you live?'), 'vives', ['vivo', 'vivimos'], 'Talking to one friend? Ask “¿Dónde vives?”: the -es ending goes with “tú”.'),
+      listen(w.origin, ['en', 'soy'], 'In “¿De dónde eres?”, the little word “de” comes before the question word.'),
+      write(w.live, 'Put “en” before the city. “Yo vivo en Guadalajara” is also correct.', 'Yo vivo en Guadalajara.'),
+      bank(pair('Ella es mi mamá.', 'This is my mom.'), ['él', 'papá'], 'Use “ella” for a woman, then add “mi mamá”.'),
+      speak(w.father, 'Stress the last syllable: “pah-PAH”. Otherwise you’re talking about a potato!'),
+    ]),
+  ],
+}

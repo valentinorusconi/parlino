@@ -1,0 +1,107 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  zocalo: pair('el zócalo', 'the main square'),
+  pharmacy: pair('la farmacia', 'the pharmacy'),
+  museum: pair('el museo', 'the museum'),
+  book: pair('el libro', 'the book'),
+  bookstore: pair('la librería', 'the bookstore'),
+  library: pair('la biblioteca', 'the library'),
+  excuse: pair('¡Disculpe!', 'Excuse me!'),
+  where: pair('¿Dónde está el museo?', 'Where is the museum?'),
+  looking: pair('Busco la farmacia.', 'I’m looking for the pharmacy.'),
+  far: pair('¿Está lejos?', 'Is it far?'),
+  near: pair('Está cerca.', 'It’s nearby.'),
+  right: pair('a la derecha', 'to the right'),
+  left: pair('a la izquierda', 'to the left'),
+  straight: pair('todo derecho', 'straight ahead'),
+  turn: pair('Da vuelta a la derecha.', 'Turn right.'),
+  light: pair('el semáforo', 'the traffic light'),
+  corner: pair('la esquina', 'the corner'),
+  blocks: pair('a dos cuadras', 'two blocks away'),
+  nextTo: pair('al lado de la librería', 'next to the bookstore'),
+  across: pair('enfrente del museo', 'across from the museum'),
+  walk: pair('a pie', 'on foot'),
+  minutes: pair('cinco minutos', 'five minutes'),
+  thanks: pair('¡Muchas gracias!', 'Thank you very much!'),
+}
+
+export const directions: Unit = {
+  id: 'directions',
+  title: 'Ask for directions',
+  tips: [
+    { title: 'Excuse me!', text: 'Use “¡Disculpe!” (usted) to politely get a stranger’s attention, and “¡Disculpa!” (tú) with friends. Then ask your question: “¿Dónde está el museo?”' },
+    { title: 'Estar for places', text: 'Spanish has two verbs for “to be”. To say where something is, use “estar”: “¿Dónde está la farmacia?”, “Está cerca.” Use “ser” for who or what something is: “Soy Pino.”' },
+    { title: 'Right or straight?', text: '“A la derecha” means “to the right”, but “todo derecho” means “straight ahead”. And “de” plus “el” merge into “del”: “enfrente del museo”. “A” plus “el” merge the same way: “al lado de”.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('directions-places', 'Places in town', 'star', [
+      choice(w.zocalo, ['the museum', 'the library'], 'In Mexico City and many other towns, the main square is called the “zócalo”. It usually has a church, trees and benches.'),
+      choice(w.pharmacy, ['the museum', 'the bookstore'], 'You buy medicine at a “farmacia”. Spanish writes f where English has ph.'),
+      choice(w.museum, ['the pharmacy', 'the main square'], '“Museo” looks like “museum”. Stress the e: “moo-SEH-oh”.'),
+      image('book', w.book, ['el queso', 'el museo'], '“Libro” means book. More than one: “libros”.'),
+      choice(w.bookstore, ['the library', 'the pharmacy'], 'Careful: a “librería” is a bookstore, where you buy “libros”. It’s not a library!'),
+      match([w.zocalo, w.pharmacy, w.museum, w.bookstore], '“Farmacia” and “librería” are feminine and take “la”. “Museo” and “zócalo” are masculine.'),
+    ]),
+    lesson('directions-ask', 'Where is the museum?', 'star', [
+      choice(w.excuse, ['Thank you!', 'You’re welcome!'], '“¡Disculpe!” is the polite way to get a stranger’s attention.'),
+      choice(w.where, ['Is the museum far?', 'Where is the main square?'], '“¿Dónde está…?” asks where something is. “Está” comes from “estar”, the verb for locations.'),
+      choice(w.looking, ['I found the pharmacy.', 'I’m looking for the museum.'], '“Busco” means “I’m looking for”. No extra word for “for”: “busco la farmacia”.'),
+      bank(pair('Disculpe, busco el museo.', 'Excuse me, I’m looking for the museum.'), ['farmacia', 'la'], '“Disculpe” gets attention, then “busco” says what you’re looking for.'),
+      choice(w.far, ['Is it expensive?', 'Is it nearby?'], '“Lejos” means “far”. You’re asking about the distance.'),
+      speak(w.near, '“Cerca” means “near”, the opposite of “lejos”. In Latin America, c before e sounds like s: “SEHR-kah”.'),
+    ]),
+    lesson('directions-turns', 'Left or right?', 'headphones', [
+      choice(w.right, ['to the left', 'straight ahead'], '“Derecha” is the right side. “A la derecha” means “to the right”.'),
+      choice(w.left, ['to the right', 'back'], '“Izquierda” is left. Say “ees-KYEHR-dah”.'),
+      listen(w.turn, ['izquierda', 'de'], '“Da vuelta” means “turn”. This is how you’d say it to a friend.'),
+      choice(w.straight, ['to the right', 'to the left'], '“Todo derecho” means straight ahead. Don’t mix it up with “a la derecha”!'),
+      choice(w.light, ['the corner', 'the main square'], '“El semáforo” is the traffic light. “En el semáforo” means “at the traffic light”.'),
+      listen(pair('En el semáforo, da vuelta a la izquierda.', 'At the traffic light, turn left.'), ['derecha', 'todo'], 'First you hear the landmark, then the instruction and the direction.'),
+    ]),
+    lesson('directions-book', 'A book for Ana', 'book', [
+      choice(w.library, ['the bookstore', 'the pharmacy'], 'At the “biblioteca”, you borrow books. At the “librería”, you buy them.'),
+      scene('story', [
+        pair('Pino quiere comprar un libro para Ana.', 'Pino wants to buy a book for Ana.'),
+        pair('Entra a la biblioteca.', 'He goes into the library.'),
+        pair('Disculpe, ¿cuánto cuesta este libro?', 'Excuse me, how much is this book?'),
+        pair('¡Aquí no vendemos libros!', 'We don’t sell books here!'),
+      ], 'Why can’t Pino buy the book there?', 'He’s in a library.', ['He doesn’t have enough money.', 'The store is closed.'], '“No vendemos libros” means “we don’t sell books”. Pino needs a “librería”.'),
+      choice(w.across, ['inside the museum', 'next to the museum'], '“Enfrente de” means “across from”, and sometimes “in front of”. “De” and “el” join to make “del”.'),
+      scene('story', [
+        pair('¿Dónde está la librería?', 'Where is the bookstore?'),
+        pair('Está enfrente del museo.', 'It’s across from the museum.'),
+        pair('Al lado de la librería hay un café.', 'Next to the bookstore, there’s a café.'),
+        pair('¡Por fin! Un libro para Ana y un café para mí.', 'Finally! A book for Ana and a coffee for me.'),
+      ], 'What is right next to the bookstore?', 'A café.', ['A museum.', 'A library.'], '“Al lado de la librería” means “next to the bookstore”. “Un café” can be a café or a cup of coffee: Pino gets both!'),
+      gap(pair('Está enfrente del museo.', 'It’s across from the museum.'), 'del', ['de la', 'de los'], '“Museo” is masculine and singular. “De” and “el” join to make “del”.'),
+      bank(pair('La librería está al lado de la farmacia.', 'The bookstore is next to the pharmacy.'), ['del', 'derecha'], 'Name the place first, then say where it is with “está”.', 'Al lado de la farmacia está la librería.'),
+    ]),
+    lesson('directions-walk', 'On foot through town', 'talk', [
+      choice(w.corner, ['the traffic light', 'the block'], '“La esquina” is the corner. “En la esquina” means “on the corner”.'),
+      choice(w.blocks, ['two minutes away', 'two streets to the left'], 'In Latin America, distances in town are often given in blocks: “a dos cuadras”.'),
+      scene('dialogue', [
+        pair('Disculpe, busco la farmacia.', 'Excuse me, I’m looking for the pharmacy.'),
+        pair('Siga todo derecho hasta la esquina.', 'Go straight ahead to the corner.'),
+      ], 'Ask if it’s far.', w.far.phrase, ['¿Está a la derecha?', '¿Cuánto cuesta?'], '“Siga” is a polite “keep going”. To ask about the distance, use “¿Está lejos?”.'),
+      choice(w.walk, ['by bus', 'by car'], '“A pie” means “on foot”. In Mexico, you’ll also hear “caminando”, walking.'),
+      scene('dialogue', [
+        w.far,
+        pair('No, está a cinco minutos a pie.', 'No, it’s five minutes on foot.'),
+      ], 'Say “Thank you very much!”.', w.thanks.phrase, ['¡De nada!', '¡Disculpe!'], '“Muchas gracias” is a warm thank you. “De nada” is the reply to it.'),
+      listen(pair('¡Muchas gracias y hasta luego!', 'Thank you very much and see you later!'), ['disculpe', 'nada'], 'First a warm thank you, then a friendly goodbye.'),
+    ]),
+    lesson('directions-review', 'Show the way', 'trophy', [
+      match([w.left, w.right, w.straight, w.walk], '“A la derecha” and “a la izquierda” are directions. “A pie” is how you travel.'),
+      listen(pair('Todo derecho hasta el semáforo.', 'Straight ahead to the traffic light.'), ['derecha', 'esquina'], '“Hasta” means “until” or “as far as”.'),
+      gap(pair('¿Dónde está la farmacia?', 'Where is the pharmacy?'), 'la', ['el', 'los'], '“Farmacia” ends in -a and is feminine, so it takes “la”.'),
+      write(w.where, '“¿Dónde está…?” asks where something is. In Mexico, “¿Dónde queda…?” is common too.',
+        '¿Dónde queda el museo?', '¿En dónde está el museo?', '¿En dónde queda el museo?', '¿Dónde se encuentra el museo?',
+        'El museo, ¿dónde está?'),
+      bank(pair('Da vuelta a la izquierda en el semáforo.', 'Turn left at the traffic light.'), ['derecha', 'del'], 'You can say “en el semáforo” before or after the instruction.', 'En el semáforo da vuelta a la izquierda.'),
+      speak(pair('Disculpe, ¿dónde está el zócalo?', 'Excuse me, where is the main square?'), 'Stress “cul” in “disculpe” and “zó” in “zócalo”.', 'Disculpe, ¿dónde queda el zócalo?'),
+    ]),
+  ],
+}
