@@ -1,0 +1,40 @@
+name: Course content
+description: A wrong translation, an answer that should be accepted, a confusing explanation or bad audio.
+labels: [content]
+body:
+  - type: dropdown
+    id: course
+    attributes:
+      label: Course
+      options:
+        - German → Italian (de-it)
+        - Italian → German (it-de)
+        - English → German (en-de)
+        - German → English (de-en)
+        - English → Spanish (en-es)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Unit and lesson
+      description: For example "Unit 2, Sag, was du möchtest" or the exercise key shown in the report.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Include the prompt, the expected answer and your answer if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested correction
+  - type: checkboxes
+    id: native
+    attributes:
+      label: About you
+      options:
+        - label: I am a native speaker or teacher of this language

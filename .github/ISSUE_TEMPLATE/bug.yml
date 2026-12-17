@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the app or the server doesn't work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Select …
+        3. See …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: environment
+    attributes:
+      label: Device, browser and version
+      placeholder: e.g. iPhone 15, Safari 18, installed as an app
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: How do you run Parlino?
+      options:
+        - A public instance
+        - Self-hosted with Docker
+        - npm start
+        - npm run dev
