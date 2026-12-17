@@ -1,0 +1,108 @@
+import { bank, choice, gap, image, lesson, listen, match, pair, scene, speak, write } from '../author'
+import type { Unit } from '../types'
+
+const w = {
+  square: pair('der Platz', 'the square'),
+  station: pair('der Bahnhof', 'the train station'),
+  pharmacy: pair('die Apotheke', 'the pharmacy'),
+  book: pair('das Buch', 'the book'),
+  bookstore: pair('die Buchhandlung', 'the bookstore'),
+  where: pair('Wo ist der Bahnhof?', 'Where is the train station?'),
+  looking: pair('Ich suche den Bahnhof.', 'I’m looking for the train station.'),
+  how: pair('Wie komme ich zum Museum?', 'How do I get to the museum?'),
+  far: pair('Ist es weit?', 'Is it far?'),
+  near: pair('Das ist ganz nah.', 'It’s really close.'),
+  right: pair('rechts', 'right'),
+  left: pair('links', 'left'),
+  straight: pair('geradeaus', 'straight ahead'),
+  light: pair('die Ampel', 'the traffic light'),
+  street: pair('die Straße', 'the street'),
+  museum: pair('das Museum', 'the museum'),
+  church: pair('die Kirche', 'the church'),
+  bridge: pair('die Brücke', 'the bridge'),
+  bus: pair('der Bus', 'the bus'),
+  walk: pair('zu Fuß', 'on foot'),
+  minutes: pair('zehn Minuten', 'ten minutes'),
+  thanks: pair('Vielen Dank!', 'Thanks a lot!'),
+}
+
+export const directions: Unit = {
+  id: 'directions',
+  title: 'Ask for directions',
+  tips: [
+    { title: 'Asking a stranger', text: 'Start with “Entschuldigung!” and use “Sie” with people you don’t know. Then ask “Wo ist …?” or say “Ich suche …” (“I’m looking for …”).' },
+    { title: 'Short directions', text: 'Germans often give directions without a verb: “Immer geradeaus.” “An der Ampel links.” “Die erste Straße rechts.” Just listen for “links,” “rechts,” and “geradeaus.”' },
+    { title: 'St, sp and ß', text: 'At the start of a word, st and sp sound like “sht” and “shp,” so “Straße” sounds like “SHTRAH-suh.” The letter ß is simply a sharp s.' },
+  ],
+  words: Object.values(w),
+  lessons: [
+    lesson('directions-places', 'Places in town', 'star', [
+      choice(w.square, ['the train station', 'the bridge'], '“Der Platz” is a town square. Many towns have a “Marktplatz,” a market square, right in the center.'),
+      choice(w.station, ['the pharmacy', 'the square'], '“Bahn” means “railway” and “Hof” means “yard.” Together they make the train station.'),
+      choice(w.pharmacy, ['the train station', 'the bookstore'], 'Look for a big red A: that’s the sign of a German “Apotheke.”'),
+      image('book', w.book, ['das Brot', 'das Haus'], '“Buch” is a cousin of “book.” The ch after u is a throaty sound, as in Scottish “loch.”'),
+      choice(w.bookstore, ['the pharmacy', 'the train station'], 'A “Buchhandlung” sells books. One “Buch,” two “Bücher.”'),
+      match([w.square, w.station, w.pharmacy, w.bookstore], 'Learn the places with their articles: “der Platz,” “der Bahnhof,” “die Apotheke,” “die Buchhandlung.”'),
+    ]),
+    lesson('directions-ask', 'Where is the station?', 'star', [
+      choice(w.where, ['How far is the train station?', 'Where is the square?'], '“Wo ist …?” asks where something is. Remember: “wo” is where, “wer” is who.'),
+      choice(w.looking, ['I’m at the train station.', 'I’m looking for the pharmacy.'], '“Ich suche” means “I’m looking for.” Here “der Bahnhof” becomes “den Bahnhof,” just like “einen Kaffee.”'),
+      bank(pair('Entschuldigung, ich suche die Apotheke.', 'Excuse me, I’m looking for the pharmacy.'), ['der', 'wo'], '“Die Apotheke” doesn’t change after “suche.” Only der words do.'),
+      choice(w.how, ['Where is the museum?', 'Is the museum far?'], '“Wie komme ich …?” means “How do I get …?” “Zum” means “to the.”'),
+      choice(w.far, ['Is it expensive?', 'Is it close?'], '“Weit” means “far.” It’s related to the English word “wide.”'),
+      choice(w.near, ['Is it far?', 'It’s on the right.'], '“Nah” means “near,” and “ganz” makes it stronger: “ganz nah” is really close.'),
+      speak(w.near, '“Nah” sounds like “nah,” with a long a. Let your voice drop at the end.'),
+    ]),
+    lesson('directions-turns', 'Left or right?', 'headphones', [
+      choice(w.right, ['left', 'straight ahead'], '“Rechts” means “right.” Both words start with r.'),
+      choice(w.left, ['right', 'back'], '“Links” means “left.” Both words start with l.'),
+      choice(w.light, ['the bridge', 'the square'], '“Die Ampel” is the traffic light. Germans wait for green, even when no cars are coming.'),
+      listen(pair('An der Ampel links.', 'Left at the traffic light.'), ['rechts', 'die'], 'Germans often skip the verb in directions: first the place, then the direction.'),
+      choice(w.straight, ['right away', 'always left'], '“Geradeaus” means “straight ahead.” “Immer geradeaus” means “keep going straight.”'),
+      listen(pair('Immer geradeaus und dann rechts.', 'Keep going straight and then right.'), ['links', 'an'], '“Immer” means “always,” and “dann” means “then.”'),
+      speak(pair('An der Ampel rechts.', 'Right at the traffic light.'), 'In “rechts,” the ch is the soft hiss from “ich,” and the ts at the end is crisp.'),
+    ]),
+    lesson('directions-lost', 'Pino gets lost', 'book', [
+      choice(w.museum, ['the church', 'the bookstore'], '“Museum” is the same word in English, but in German the stress is on the e: moo-ZAY-um.'),
+      scene('story', [
+        pair('Pino sucht das Museum.', 'Pino is looking for the museum.'),
+        pair('Ein Mann sagt: Erst links, dann rechts, dann wieder links.', 'A man says: First left, then right, then left again.'),
+        pair('Pino geht links, rechts, links …', 'Pino goes left, right, left …'),
+        pair('Und jetzt ist er wieder am Bahnhof!', 'And now he’s back at the train station!'),
+      ], 'Where does Pino end up?', 'Back at the train station.', ['At the museum.', 'At the pharmacy.'], '“Wieder am Bahnhof” means “back at the station.” Those directions didn’t work!'),
+      choice(w.church, ['the museum', 'the square'], '“Kirche” and “church” are cousins. Many towns have one right on the main square.'),
+      scene('story', [
+        pair('Eine Frau hilft Pino.', 'A woman helps Pino.'),
+        pair('Das Museum? Das ist ganz nah, hinter der Kirche.', 'The museum? It’s really close, behind the church.'),
+        pair('Zu Fuß sind es nur zwei Minuten.', 'It’s only two minutes on foot.'),
+      ], 'Where is the museum?', 'Behind the church.', ['Next to the train station.', 'Over the bridge.'], '“Hinter der Kirche” means “behind the church.” Finally, Pino finds it!'),
+      gap(w.looking, 'den', ['der', 'dem'], 'After “suche,” “der Bahnhof” becomes “den Bahnhof.” Die and das words stay the same.'),
+      match([w.museum, w.church, w.street, w.square], 'You’ll find all of these in a German town: “das Museum,” “die Kirche,” “die Straße,” “der Platz.”'),
+    ]),
+    lesson('directions-walk', 'On foot through town', 'talk', [
+      choice(w.bridge, ['the square', 'the traffic light'], '“Brücke” and “bridge” are related. The ü is “ee” said with rounded lips.'),
+      choice(w.walk, ['by train', 'by car'], '“Fuß” means “foot,” so “zu Fuß” means “on foot.”'),
+      choice(w.bus, ['the train', 'the bridge'], '“Bus” is the same word in German. It’s a der word: “der Bus.”'),
+      scene('dialogue', [
+        pair('Entschuldigung, wo ist das Museum?', 'Excuse me, where is the museum?'),
+        pair('Immer geradeaus, dann die erste Straße rechts.', 'Keep going straight, then take the first street on the right.'),
+      ], 'Ask if it’s far.', 'Ist es weit?', ['Wie bitte?', 'Wer ist das?'], '“Ist es weit?” asks about the distance. “Weit” means “far.”'),
+      scene('dialogue', [
+        w.far,
+        pair('Nein, gar nicht. Ich gehe auch zum Museum.', 'No, not at all. I’m going to the museum too.'),
+        pair('Kommen Sie mit!', 'Come along with me!'),
+      ], 'Accept the offer and say thanks warmly.', 'Super, vielen Dank!', ['Nein, danke.', 'Gern geschehen!'], '“Vielen Dank!” is a warm “thanks a lot.” “Gern geschehen!” is what you’ll hear back.'),
+      listen(pair('Zu Fuß sind es zehn Minuten.', 'It’s ten minutes on foot.'), ['fünf', 'rechts'], '“Zehn Minuten” is ten minutes. “Zu Fuß” tells you that you’ll walk.'),
+      speak(w.thanks, 'The v in “vielen” sounds like f: FEE-len.'),
+    ]),
+    lesson('directions-review', 'Show the way', 'trophy', [
+      match([w.left, w.right, w.straight, w.walk], '“Links,” “rechts,” and “geradeaus” are directions. “Zu Fuß” tells you how you get there.'),
+      listen(pair('Nach der Brücke links.', 'Left after the bridge.'), ['rechts', 'die'], 'Here “nach” means “after.” The direction comes last.'),
+      gap(pair('Wo ist die Apotheke?', 'Where is the pharmacy?'), 'die', ['der', 'das'], '“Apotheke” is a die word: “die Apotheke.”'),
+      write(w.where, '“Wo ist der Bahnhof?” is all you need. Add “bitte” to sound extra polite.',
+        'Wo ist bitte der Bahnhof?', 'Wo ist der Bahnhof, bitte?', 'Wo ist hier der Bahnhof?', 'Entschuldigung, wo ist der Bahnhof?'),
+      bank(pair('Die erste Straße links.', 'The first street on the left.'), ['rechts', 'der'], '“Straße” is a die word: “die erste Straße.” St at the start of a word sounds like “sht”: SHTRAH-suh.'),
+      speak(pair('Entschuldigung, wo ist die Kirche?', 'Excuse me, where is the church?'), 'The ch in “Kirche” is the soft one from “ich,” not a k.'),
+    ]),
+  ],
+}
