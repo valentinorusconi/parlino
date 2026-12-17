@@ -16,15 +16,18 @@ export async function readBody(req, path) {
   if (type !== 'application/json') throw new ApiError(415, 'Bitte sende JSON-Daten.')
   const limit = path === '/api/progress' ? 1024 * 1024 : 4096
   const tooLarge = new ApiError(413, 'Die gesendeten Daten sind zu groß.')
-  if (length > limit) throw tooLarge
+  // Closing a socket mid-upload can turn a 413 into a transport error.
+  // Discard modest overflows without storing them, but reject huge bodies early.
+  if (length > limit * 2) throw tooLarge
 
   const chunks = []
   let bytes = 0
   for await (const chunk of req.iterator({ destroyOnReturn: false })) {
     bytes += chunk.length
-    if (bytes > limit) throw tooLarge
-    chunks.push(chunk)
+    if (bytes > limit && !length) throw tooLarge
+    if (length <= limit && bytes <= limit) chunks.push(chunk)
   }
+  if (bytes > limit) throw tooLarge
   try {
     const text = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks))
     const body = JSON.parse(text)

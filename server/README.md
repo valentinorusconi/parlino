@@ -10,7 +10,7 @@ npm run build
 node server/index.mjs
 ```
 
-`npm start` runs the same entry point. Open `http://127.0.0.1:4173/`; override `HOST` and `PORT` to change the listener. The server serves `dist/` only, with SPA fallback for extensionless routes, MIME types for PWA assets and cache revalidation for HTML, manifests and service workers. Keep the build directory read-only to untrusted users. Exclude `/api/` from service-worker caching and navigation fallback.
+`npm start` runs the same entry point. Open `http://127.0.0.1:4317/`; override `HOST` and `PORT` to change the listener. The server serves `dist/` only, with SPA fallback for extensionless routes, MIME types for PWA assets and cache revalidation for HTML, manifests and service workers. Keep the build directory read-only to untrusted users. Exclude `/api/` from service-worker caching and navigation fallback.
 
 Run `node --test server/*.test.mjs` independently of the frontend build. The tests use loopback HTTP, temporary SQLite databases and disposable static assets. They cover sessions, invalid input, conflicts across devices, week rollover, social actions, path handling and disconnected clients.
 
