@@ -1,64 +1,8 @@
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
-import { mkdtempSync, rmSync } from 'node:fs'
-import { createServer, request } from 'node:http'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { request } from 'node:http'
 import { test } from 'node:test'
-import { createApi } from './api.mjs'
-
-const credentials = { username: 'Lina_7', password: 'il caffè ☕' }
-const firstLogin = { user: { username: 'Lina_7' }, progress: null, revision: 0 }
-
-async function fixture(t, options = {}) {
-  const dir = mkdtempSync(join(tmpdir(), 'parlino-api-'))
-  const dbPath = join(dir, 'data', 'test.sqlite')
-  let time = new Date(2027, 0, 3, 23, 59).getTime() // Sunday, local time
-  const settings = { dbPath, now: () => time, secureCookies: false, ...options }
-  let api = createApi(settings)
-  const server = createServer((req, res) => api(req, res, () => res.end('Vite')))
-  t.after(async () => {
-    await new Promise(resolve => server.close(resolve))
-    api.close()
-    rmSync(dir, { recursive: true, force: true })
-  })
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  const origin = `http://127.0.0.1:${server.address().port}`
-
-  async function call(path, { body, cookie, method, status = 200, headers } = {}) {
-    const response = await fetch(`${origin}/api/${path}`, {
-      method: method ?? (body === undefined ? 'GET' : 'POST'),
-      headers: {
-        ...(cookie && { cookie }),
-        ...(body !== undefined && { 'Content-Type': 'application/json' }),
-        ...headers,
-      },
-      body: typeof body === 'string' ? body : JSON.stringify(body),
-    })
-    assert.match(response.headers.get('content-type'), /^application\/json/)
-    assert.equal(response.headers.get('cache-control'), 'no-store')
-    const data = await response.json()
-    assert.equal(response.status, status, `${path}: ${JSON.stringify(data).slice(0, 160)}`)
-    if (status >= 400) {
-      assert.deepEqual(Object.keys(data), ['error'])
-      assert.equal(typeof data.error, 'string')
-      assert.ok(data.error.length > 0)
-    }
-    const setCookie = response.headers.get('set-cookie')
-    return { data, setCookie, cookie: setCookie?.split(';')[0] }
-  }
-
-  async function register(username) {
-    return (await call('register', { body: { ...credentials, username } })).cookie
-  }
-
-  function restart() {
-    api.close()
-    api = createApi(settings)
-  }
-  return { call, origin, register, advance: ms => { time += ms }, restart, server }
-}
+import { credentials, firstLogin, fixture } from './testing.mjs'
 
 test('Connect falls through only outside /api and rejects cross-origin requests', async t => {
   const { origin, call } = await fixture(t)
@@ -101,14 +45,39 @@ test('sessions are device-specific, rotated on login, revocable and expire', asy
   await call('logout', { body: {} })
 })
 
-test('secure-cookie mode checks HTTPS origins and uses a host-only secure cookie', async t => {
+test('secure-cookie mode checks HTTPS origins and uses a __Host- cookie', async t => {
   const { origin, call } = await fixture(t, { secureCookies: true })
   await call('me', { headers: { Origin: origin }, status: 403 })
   const headers = { Origin: origin.replace('http:', 'https:') }
-  const { setCookie, cookie } = await call('register', { body: credentials, headers })
-  assert.match(setCookie, /;\s*Secure/i)
+  const { setCookie, cookie, headers: response } = await call('register', { body: credentials, headers })
+  const [session, legacy] = response.getSetCookie()
+  assert.match(session, /^__Host-parlino_session=[\w-]{43}; Path=\/; Max-Age=2592000; HttpOnly; SameSite=Strict; Secure$/)
+  assert.equal(legacy, 'parlino_session=; Path=/api; Max-Age=0; HttpOnly; SameSite=Strict; Secure')
   assert.doesNotMatch(setCookie, /Domain=/i)
   assert.deepEqual((await call('me', { headers, cookie })).data, firstLogin)
+  // The cookie name of earlier versions no longer signs anyone in over HTTPS.
+  const token = cookie.split('=')[1]
+  assert.deepEqual((await call('me', { headers, cookie: `parlino_session=${token}` })).data, { user: null })
+  assert.deepEqual((await call('me', { headers, cookie: `parlino_session=${token}; ${cookie}` })).data, firstLogin)
+  const logout = await call('logout', { method: 'POST', headers, cookie })
+  assert.match(logout.headers.getSetCookie()[0], /^__Host-parlino_session=; Path=\/; Max-Age=0;/)
+})
+
+test('requests with two session cookies are refused', async t => {
+  for (const secureCookies of [false, true]) {
+    const { origin, call, register } = await fixture(t, { secureCookies })
+    const headers = secureCookies ? { Origin: origin.replace('http:', 'https:') } : {}
+    const name = secureCookies ? '__Host-parlino_session' : 'parlino_session'
+    const cookie = secureCookies
+      ? (await call('register', { body: credentials, headers })).cookie
+      : await register(credentials.username)
+    const other = `${name}=${'b'.repeat(43)}`
+    for (const pair of [`${cookie}; ${other}`, `${other}; ${cookie}`, `${cookie}; ${cookie}`]) {
+      const { data } = await call('me', { headers: { ...headers, 'Accept-Language': 'en' }, cookie: pair, status: 400 })
+      assert.equal(data.error, 'Your browser sent more than one session cookie. Please delete this site’s cookies and sign in again.')
+    }
+    assert.deepEqual((await call('me', { headers, cookie })).data, firstLogin)
+  }
 })
 
 test('JSON, credential and request-size limits are enforced before hashing', async t => {
