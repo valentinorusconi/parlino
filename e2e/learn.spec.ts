@@ -322,9 +322,19 @@ test('an installed app offers a new version and a reminder notification in its l
       if (found) resolve(found.registrationId)
     }))
     await expect.poll(() => page.evaluate(async () => !!await caches.open('parlino-prefs').then(c => c.match('/__prefs')))).toBe(true)
+    // Record what the worker shows: headless browsers on Linux don't display notifications.
+    const worker = context.serviceWorkers()[0] ?? await context.waitForEvent('serviceworker')
+    await worker.evaluate(() => {
+      const scope = self as any
+      const show = scope.registration.showNotification.bind(scope.registration)
+      scope.shown = []
+      scope.registration.showNotification = (title: string, options: object) => {
+        scope.shown.push(title)
+        return show(title, options).catch(() => {})
+      }
+    })
     await cdp.send('ServiceWorker.deliverPushMessage', { origin, registrationId: registration, data: '' })
-    await expect.poll(() => page.evaluate(async () =>
-      (await (await navigator.serviceWorker.ready).getNotifications()).map(n => n.title))).toEqual([m.reminder.title('it')])
+    await expect.poll(() => worker.evaluate(() => (self as any).shown)).toEqual([m.reminder.title('it')])
     // Deploy a new version.
     writeFileSync(join(dist, 'sw.js'), readFileSync(join(dist, 'sw.js'), 'utf8') + '\n// next version\n')
     await page.evaluate(async () => { await (await navigator.serviceWorker.ready).update() })
