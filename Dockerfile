@@ -2,7 +2,7 @@
 # Parlino: the built app and the optional accounts API on port 4317.
 # Deployment guide: deploy/README.md
 
-FROM node:24-slim AS deps
+FROM node:26-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -11,7 +11,7 @@ FROM deps AS build
 COPY . .
 RUN npm run build
 
-FROM node:24-slim
+FROM node:26-slim
 # Password hashing and file serving share libuv's threadpool; the server uses at most half of it for hashing.
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=4317 UV_THREADPOOL_SIZE=8
 WORKDIR /app
